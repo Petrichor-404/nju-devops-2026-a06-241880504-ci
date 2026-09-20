@@ -1,0 +1,26 @@
+# A06 项目 Backlog
+
+状态取值：`TODO`、`IN_PROGRESS`、`BLOCKED`、`DONE`。
+
+## E2：需求与接口契约
+
+| ID | 优先级 | 任务 | 负责人 | 产物 | 验收条件 | 状态 |
+|---|---|---|---|---|---|---|
+| E2-01 | P0 | 建立仓库与真实协作规则 | 蔡利扬 | README、TEAM_TASKS | 三位成员职责、分支、文件边界明确 | DONE |
+| E2-02 | P0 | 定义公共异步 Job 模型 | 蔡利扬 | `common.schema.json` | 四类任务、六种终态、输入输出与错误可表达 | TODO |
+| E2-03 | P0 | 定义 HTTP 接口 | 蔡利扬 | `openapi.yaml` | 四个创建端点返回 202，一个查询端点返回任务状态 | TODO |
+| E2-04 | P0 | 定义 FULL_CHECK 契约 | 王胜晟 | Schema、样例、说明 | 固定提交与配置，可返回实际图、声明图和 MD/RD | TODO |
+| E2-05 | P0 | 定义 INCREMENTAL_CHECK 契约 | 王自宽 | Schema、样例、ADR | 缺基线或基线不匹配时拒绝，可返回变化报告 | TODO |
+| E2-06 | P0 | 定义错误报告与证据 | 王胜晟 | `error-report.schema.json` | MD/RD 与系统失败分离，发现绑定提交和证据 | TODO |
+| E2-07 | P0 | 定义增量变化报告 | 王自宽 | `delta-report.schema.json` | 新增、消除、保持发现可区分 | TODO |
+| E2-08 | P0 | 实现契约校验 | 蔡利扬 | `scripts/validate.py` | 有效样例通过；错误 job_type、缺基线、配置不匹配被拒绝 | TODO |
+| E2-09 | P0 | 联系并评审 B06 | 蔡利扬 | 交接记录、ADR 更新 | 双方确认产物 URI、状态、错误码和版本策略 | BLOCKED |
+| E2-10 | P1 | 整理个人贡献证据 | 全员 | CONTRIBUTIONS | 每人提交 SHA、作者、产物和验证结果可追溯 | IN_PROGRESS |
+
+## E3：并行测试基线
+
+| ID | 优先级 | 任务 | 负责人 | 产物 | 验收条件 | 状态 |
+|---|---|---|---|---|---|---|
+| E3-01 | P1 | MD/RD 人工样本 | 王胜晟 | fixtures、人工报告 | config.h 为 MD，unused.h 为 RD，行为可复现 | TODO |
+| E3-02 | P1 | C0/C1/C2 增量样本 | 王自宽 | 三次真实提交、预期变化 | SHA、配置、增量与 clean 输出完整保存 | TODO |
+| E3-03 | P1 | 基线运行器与证据目录 | 蔡利扬 | 脚本、README、日志结构 | 新目录运行，不覆盖历史证据 | TODO |
