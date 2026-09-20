@@ -7,7 +7,7 @@
 | ID | 优先级 | 任务 | 负责人 | 产物 | 验收条件 | 状态 |
 |---|---|---|---|---|---|---|
 | E2-01 | P0 | 建立仓库与真实协作规则 | 蔡利扬 | README、TEAM_TASKS | 三位成员职责、分支、文件边界明确 | DONE |
-| E2-02 | P0 | 定义公共异步 Job 模型 | 蔡利扬 | `common.schema.json` | 四类任务、六种终态、输入输出与错误可表达 | TODO |
+| E2-02 | P0 | 定义公共异步 Job 模型 | 蔡利扬 | `common.schema.json` | 四类任务、六种终态、输入输出与错误可表达 | DONE |
 | E2-03 | P0 | 定义 HTTP 接口 | 蔡利扬 | `openapi.yaml` | 四个创建端点返回 202，一个查询端点返回任务状态 | TODO |
 | E2-04 | P0 | 定义 FULL_CHECK 契约 | 王胜晟 | Schema、样例、说明 | 固定提交与配置，可返回实际图、声明图和 MD/RD | TODO |
 | E2-05 | P0 | 定义 INCREMENTAL_CHECK 契约 | 王自宽 | Schema、样例、ADR | 缺基线或基线不匹配时拒绝，可返回变化报告 | TODO |

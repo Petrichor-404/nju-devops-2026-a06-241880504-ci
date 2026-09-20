@@ -25,3 +25,14 @@
 ## 后续记录模板
 
 每次使用 AI 产生或修改设计时补充：日期、使用者、任务、提示摘要、AI 建议、采纳/修改/拒绝理由、人工验证方式、关联提交 SHA。
+
+## 记录 003：公共异步 Job 与 Artifact 契约
+
+- 日期：2026-09-20
+- 使用者：蔡利扬
+- 工具：OpenAI Codex
+- 任务：定义四类服务共享的状态、仓库版本、构建配置、产物、finding 和系统错误结构。
+- AI 建议摘要：完整 SHA 使用严格正则；`configuration_id` 作为图可比较性的必要条件；终态通过 Schema 约束 `SUCCEEDED` 有输出，`FAILED`/`TIMED_OUT` 有系统错误；所有大文件使用可追溯 Artifact 引用。
+- 人工判断：采纳；Artifact 下载协议仍需 B06 确认，因此只约定 `artifact://` 语义和必要元数据，不虚构具体服务地址。
+- 验证方式：使用 Python 解析 JSON，遍历检查本地 `$ref`、正则表达式和四种任务枚举；运行 `git diff --check`。
+- 关联产物：`contracts/schemas/common.schema.json`、`docs/e2/INTERFACE_CONTRACT.md`、`docs/e2/adr/0001-asynchronous-job-and-artifact-reference.md`。
