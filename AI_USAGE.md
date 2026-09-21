@@ -40,21 +40,10 @@
 ## 记录 004：BuildChecker FULL_CHECK 接口契约与样例
 
 - 日期：2026-09-21。
-- 使用者：王胜晟（当前操作者确认其 Git 身份为 `duomaameng <duomaameng@qq.com>`）。
+- 使用者：王胜晟。
 - 工具：OpenAI Codex；按 Superpowers 的设计、计划、测试先行和独立代码复核流程工作。
 - 提示摘要：在独立 Git 分支完成 A06 的 E2 BuildChecker 部分；设计和实施计划使用中文；定义可检查的请求、Job、图与错误报告样例，并说明 DRAFT 到 BuildChecker 的交接。
 - AI 建议摘要：`FULL_CHECK` 请求固定完整提交 SHA、镜像、构建配置和 clean/build 命令；成功 Job 引用实际图、声明图和错误报告；MD/RD 放在成功分析的报告中，执行失败放在系统 `error` 中；通过本地 JSON Schema 校验和跨文件检查验证样例。
 - 人工采纳与修改：设计经当前操作者确认；使用实际 Git 分支 `feat/full-check-contract`；流程文档改为中文。B06 尚未确认的镜像、命令和产物读取规则只写成提案，没有写成双方已达成的决定。
 - 验证方式与结果：Codex 检查源码、Schema 与样例之间的字段关系；运行 `& .\.venv\Scripts\python.exe contracts/examples/full-check/validate_examples.py`，最终 16 项通过；运行 `git diff --check cf0fe7d..HEAD` 通过。独立复核发现 `TIMED_OUT` 曾错误接受 `EXEC_4001`，回归检查先复现失败，再补充约束使其通过。样例中的图和发现为接口演示，不是真实项目检测结果。
 - 关联提交：`a2f9edc`、`64168a4`、`3c27647`、`ff56830`、`7062477`；关联文件：`contracts/schemas/full-check.schema.json`、`contracts/schemas/error-report.schema.json`、`contracts/examples/full-check/`、`docs/BUILDCHECKER_CONTRACT.md`、`docs/DRAFT_TO_BUILDCHECKER.md`。
-
-## 记录 005：精简流程文件与填写 E2 状态
-
-- 日期：2026-09-21。
-- 使用者：王胜晟（Git 身份映射由当前操作者确认）。
-- 工具：OpenAI Codex。
-- 提示摘要：检查目录中作业未要求的文件；将流程文件加入 `.gitignore`；根据实际工作填写贡献、Backlog 和 AI 使用记录。
-- AI 建议摘要：保留支持契约验收的样例与校验脚本；忽略本地 `.superpowers/` 和已提交的 `docs/superpowers/` 流程文档；按 Git 日志记录真实作者和提交；只把本分支已完成的 E2-04、E2-06 标为 `DONE`。
-- 人工采纳与修改：当前操作者要求忽略流程文件，并确认 `duomaameng` 对应王胜晟；没有将未创建的 PR、未联系的 B06 或其他成员任务写成已完成。
-- 验证方式：`git check-ignore -v` 确认忽略规则；`git log` 核对提交 SHA 与作者；专项样例校验和差异检查的结果记录于 `CONTRIBUTIONS.md`。本次文档填写仅记录可核对的状态。
-- 关联既有提交：`2b753d0`（忽略规则）；本次更新文件：`CONTRIBUTIONS.md`、`BACKLOG.md`、`AI_USAGE.md`。
