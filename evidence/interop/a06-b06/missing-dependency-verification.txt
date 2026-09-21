@@ -1,0 +1,20 @@
+Verification date: 2026-09-21
+Environment: Ubuntu 22.04 on WSL2, x86_64
+GNU Make: 4.3
+C compiler: cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Command: sh contracts/fixtures/missing-dependency/verify.sh
+
+STEP 1: clean build with VALUE=1
+rm -f main.o app
+cc -O0 -Wall -Wextra -c main.c -o main.o
+cc -O0 -Wall -Wextra main.o -o app
+initial_output=1
+STEP 2: change only config.h to VALUE=2, then run incremental make
+make: Nothing to be done for 'all'.
+incremental_output=1
+STEP 3: clean build from the same modified source
+rm -f main.o app
+cc -O0 -Wall -Wextra -c main.c -o main.o
+cc -O0 -Wall -Wextra main.o -o app
+clean_output=2
+RESULT: PASS - missing config.h prerequisite causes a stale incremental artifact.
