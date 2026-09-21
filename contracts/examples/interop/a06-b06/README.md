@@ -16,10 +16,12 @@ The provenance is deliberately not `BUILDCHECKER`: the fixture is a human-labell
 
 ```sh
 curl --fail --location \
-  https://gitee.com/yuisawe/nju-devops-2026-a06/raw/e2-missing-report-v1/contracts/examples/interop/a06-b06/missing-report.json
+  https://gitee.com/yuisawe/nju-devops-2026-a06/raw/e2-missing-report-v2/contracts/examples/interop/a06-b06/missing-report.json
 ```
 
-The tag in the URL is immutable by team policy. B06 should reject a REPAIR request when:
+Gitee serves raw JSON with the HTTP header `Content-Type: text/plain; charset=utf-8`; consumers must decode UTF-8 and parse the body as JSON. The tag in the URL is immutable by team policy. Version `v2` supersedes `v1`, which incorrectly expected an `application/json` response header.
+
+B06 should reject a REPAIR request when:
 
 - the finding type is changed to `REDUNDANT`;
 - the request repository commit differs from the report commit;

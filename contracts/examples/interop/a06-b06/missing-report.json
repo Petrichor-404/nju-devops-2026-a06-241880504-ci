@@ -73,7 +73,7 @@
   "report_artifact": {
     "artifact_id": "error-report-a06-md-001",
     "type": "ERROR_REPORT",
-    "uri": "https://gitee.com/yuisawe/nju-devops-2026-a06/raw/e2-missing-report-v1/contracts/examples/interop/a06-b06/missing-report.json",
+    "uri": "https://gitee.com/yuisawe/nju-devops-2026-a06/raw/e2-missing-report-v2/contracts/examples/interop/a06-b06/missing-report.json",
     "media_type": "application/json",
     "producer_job_id": "job-full-a06-001",
     "repository_commit": "f104b5bc7f4044a119d1b46aab5d64e70cf89de8",
@@ -81,10 +81,11 @@
   },
   "read_method": {
     "method": "HTTPS_GET",
-    "url": "https://gitee.com/yuisawe/nju-devops-2026-a06/raw/e2-missing-report-v1/contracts/examples/interop/a06-b06/missing-report.json",
+    "url": "https://gitee.com/yuisawe/nju-devops-2026-a06/raw/e2-missing-report-v2/contracts/examples/interop/a06-b06/missing-report.json",
     "authentication": "NONE",
     "expected_status": 200,
-    "response_media_type": "application/json",
+    "response_media_type": "text/plain; charset=utf-8",
+    "parse_as": "application/json",
     "encoding": "utf-8"
   }
 }
