@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "trace_id": "trace-full-001",
+  "idempotency_key": "full-check-c0-001",
+  "job_type": "FULL_CHECK",
+  "input": {
+    "repository": { "url": "https://example.org/a06/sample.git" },
+    "runtime_environment": { "configuration_id": "gcc-O0-linux-amd64", "image": "example.org/a06/build-env:1.0", "os": "linux", "architecture": "amd64" },
+    "build": { "clean": { "argv": ["make", "clean"] }, "build": { "argv": ["make", "-j1"] } },
+    "execution_policy": { "timeout_seconds": 600 }
+  }
+}

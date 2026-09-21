@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitee.com/yuisawe/nju-devops-2026-a06/raw/main/contracts/schemas/full-check.schema.json",
+  "title": "A06 BuildChecker FULL_CHECK Contract",
+  "description": "Request and asynchronous Job definitions for a clean-build dependency check.",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "input": {
+      "type": "object",
+      "required": ["repository", "runtime_environment", "build", "execution_policy"],
+      "properties": {
+        "repository": {
+          "$ref": "common.schema.json#/$defs/repository"
+        },
+        "runtime_environment": {
+          "allOf": [
+            { "$ref": "common.schema.json#/$defs/runtimeEnvironment" },
+            { "required": ["image"] }
+          ]
+        },
+        "build": {
+          "$ref": "common.schema.json#/$defs/buildSpec"
+        },
+        "execution_policy": {
+          "$ref": "common.schema.json#/$defs/executionPolicy"
+        }
+      },
+      "additionalProperties": false
+    },
+    "request": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/requestBase" },
+        {
+          "type": "object",
+          "required": ["job_type", "input"],
+          "properties": {
+            "job_type": { "const": "FULL_CHECK" },
+            "input": { "$ref": "#/$defs/input" }
+          }
+        }
+      ]
+    }
+  }
+}
