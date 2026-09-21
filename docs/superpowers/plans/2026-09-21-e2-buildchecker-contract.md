@@ -43,7 +43,7 @@
 
 ---
 
-### 任务 1：请求契约和首批样例
+### Task 1: 请求契约和首批样例
 
 **文件：**创建 `full-check.schema.json`、`requirements.txt`、`validate_examples.py`、`request-valid.json`、`request-invalid-job-type.json`、`request-invalid-commit.json`、`request-invalid-image.json`。
 
@@ -81,7 +81,7 @@
 
   预期：四份请求样例的实际有效性与预期一致；提交信息为 `feat: define BuildChecker full-check request contract`，仅暂存本任务文件。
 
-### 任务 2：Job 响应与图产物样例
+### Task 2: Job 响应与图产物样例
 
 **文件：**扩展 `full-check.schema.json` 和 `validate_examples.py`；创建 `job-queued.json`、`job-succeeded.json`、`job-failed.json`、`job-invalid-success-output.json`、`job-invalid-failed-no-error.json`、`actual-graph.json`、`declared-graph.json`。
 
@@ -113,7 +113,7 @@
 
 - [ ] **步骤 4：运行绿灯并提交。** 运行任务 1 的校验命令，预期请求与 Job 样例全部符合有效性预期；运行 `git diff --check`。提交信息为 `feat: add full-check job and graph examples`，仅暂存本任务文件。
 
-### 任务 3：错误报告与跨文件一致性
+### Task 3: 错误报告与跨文件一致性
 
 **文件：**创建 `error-report.schema.json`、`error-report.json`、`error-report-invalid-detector.json`；扩展 `validate_examples.py`。
 
@@ -136,7 +136,7 @@
 
 - [ ] **步骤 4：运行绿灯并提交。** 运行校验命令和 `git diff --check`，预期全部预期有效样例通过、预期无效样例被拒绝，跨文件核对通过。提交信息为 `feat: define BuildChecker error report contract`，仅暂存本任务文件。
 
-### 任务 4：说明文档、交接提案和最终核对
+### Task 4: 说明文档、交接提案和最终核对
 
 **文件：**创建 `contracts/examples/full-check/README.md`、`docs/BUILDCHECKER_CONTRACT.md`、`docs/DRAFT_TO_BUILDCHECKER.md`。
 
