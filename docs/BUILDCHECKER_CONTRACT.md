@@ -41,7 +41,7 @@ BuildChecker 要找的是构建时的**实际依赖**与 GNU Make 中的**声明
 
 每个产物引用都要带 `producer_job_id`、`repository_commit` 和 `configuration_id`。大图与日志保存在独立文件，Job 只返回引用；`artifact://` 如何读取还需双方商定。
 
-若环境不可用、clean/build 命令失败、分析失败或超时，Job 使用 `FAILED` 或 `TIMED_OUT`，并填写结构化的系统 `error`。例如 `job-failed.json` 中 clean build 失败使用 `EXEC_4001`。不能把未完成的检测写成一个成功的 MD/RD 报告。
+若环境不可用、clean/build 命令失败、分析失败或超时，Job 使用 `FAILED` 或 `TIMED_OUT`，并填写结构化的系统 `error`。例如 `job-failed.json` 中 clean build 失败使用 `EXEC_4001`；状态为 `TIMED_OUT` 时必须使用 `EXEC_4002`。不能把未完成的检测写成一个成功的 MD/RD 报告。
 
 ## 4. 图和报告怎样读
 

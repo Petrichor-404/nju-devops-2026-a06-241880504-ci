@@ -128,6 +128,19 @@ def main() -> None:
             detail = errors[0].message if errors else "unexpectedly valid"
             raise AssertionError(f"{name}: {detail}")
         print(f"PASS {name}: {'valid' if actual else 'rejected'}")
+    job_validator = Draft202012Validator(
+        {"$ref": f"{full['$id']}#/$defs/job"},
+        registry=registry,
+        format_checker=FormatChecker(),
+    )
+    timed_out = read_json(EXAMPLES / "job-failed.json")
+    timed_out["status"] = "TIMED_OUT"
+    if job_validator.is_valid(timed_out):
+        raise AssertionError("TIMED_OUT Job accepted EXEC_4001 instead of EXEC_4002")
+    timed_out["error"]["code"] = "EXEC_4002"
+    if not job_validator.is_valid(timed_out):
+        raise AssertionError("TIMED_OUT Job rejected EXEC_4002")
+    print("PASS TIMED_OUT error code: EXEC_4002 required")
     check_graphs()
     check_report_and_context()
 

@@ -97,6 +97,16 @@
         {
           "if": { "properties": { "status": { "const": "SUCCEEDED" } }, "required": ["status"] },
           "then": { "properties": { "output": { "$ref": "#/$defs/output" } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "TIMED_OUT" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "error": {
+                "properties": { "code": { "const": "EXEC_4002" } }
+              }
+            }
+          }
         }
       ]
     }
