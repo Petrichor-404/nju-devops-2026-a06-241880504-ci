@@ -22,10 +22,6 @@
 - 验证方式：检查 `TEAM_TASKS.md` 中三个任务包不存在主要文件重叠，并在 `CONTRIBUTIONS.md` 记录提交和校验结果。
 - 关联产物：`TEAM_TASKS.md`、`CONTRIBUTIONS.md`。
 
-## 后续记录模板
-
-每次使用 AI 产生或修改设计时补充：日期、使用者、任务、提示摘要、AI 建议、采纳/修改/拒绝理由、人工验证方式、关联提交 SHA。
-
 ## 记录 003：公共异步 Job 与 Artifact 契约
 
 - 日期：2026-09-20
@@ -36,3 +32,18 @@
 - 人工判断：采纳；Artifact 下载协议仍需 B06 确认，因此只约定 `artifact://` 语义和必要元数据，不虚构具体服务地址。
 - 验证方式：使用 Python 解析 JSON，遍历检查本地 `$ref`、正则表达式和四种任务枚举；运行 `git diff --check`。
 - 关联产物：`contracts/schemas/common.schema.json`、`docs/e2/INTERFACE_CONTRACT.md`、`docs/e2/adr/0001-asynchronous-job-and-artifact-reference.md`。
+
+## 记录 004：生成 A06 → B06 的真实 MISSING 交接样例
+
+- 日期：2026-09-21
+- 使用者：蔡利扬
+- 工具：OpenAI Codex
+- 任务：根据 B06 请求提供包含真实仓库、完整 SHA、构建配置、Makefile 位置、判断依据和可公开读取 URI 的 MISSING 报告。
+- AI 建议摘要：先提交可复现 fixture 固定被测 SHA，再提交报告；人工基线标记为 `INSTRUCTOR_ORACLE`；使用不可变 Git 标签发布 Raw URI；实际运行增量与 clean build 验证行为差异。
+- 人工判断：采纳。没有把人工答案写成 BuildChecker 实测结果；没有虚构 commit SHA、日志或可访问地址。
+- 验证方式：在 Ubuntu 22.04 WSL2 中运行 `verify.sh`，得到增量输出 1、clean 输出 2；通过公网 HTTPS 读取报告和证据。发现 Gitee Raw 返回 `text/plain` 后保留 v1 标签并发布修正后的 v2。
+- 关联提交：`f104b5bc7f4044a119d1b46aab5d64e70cf89de8`、`73c6a6f0a0f8c70c0e44d7fef5529514f8ff3eb4`、`34683cbf8ef126d2ce299aac4137b5613564e86c`。
+
+## 后续记录模板
+
+每次使用 AI 产生或修改设计时补充：日期、使用者、任务、提示摘要、AI 建议、采纳/修改/拒绝理由、人工验证方式、关联提交 SHA。
