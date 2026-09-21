@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "producer_job_id": "job-full01",
+  "repository_commit": "1111111111111111111111111111111111111111",
+  "configuration_id": "gcc-O0-linux-amd64",
+  "findings": [
+    {
+      "finding_id": "finding-config-missing",
+      "type": "MISSING",
+      "target": "main.o",
+      "dependency": "config.h",
+      "commit": "1111111111111111111111111111111111111111",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "BUILDCHECKER",
+      "evidence": [
+        {
+          "kind": "FILE_ACCESS",
+          "description": "The build process read config.h while producing main.o.",
+          "path": "config.h"
+        }
+      ]
+    },
+    {
+      "finding_id": "finding-unused-redundant",
+      "type": "REDUNDANT",
+      "target": "main.o",
+      "dependency": "unused.h",
+      "commit": "1111111111111111111111111111111111111111",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "BUILDCHECKER",
+      "evidence": [
+        {
+          "kind": "MAKE_DECLARATION",
+          "description": "Makefile declares unused.h for main.o, but the traced build did not read it.",
+          "path": "Makefile",
+          "line": 2
+        }
+      ]
+    }
+  ]
+}

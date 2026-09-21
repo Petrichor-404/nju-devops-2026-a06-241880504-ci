@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitee.com/yuisawe/nju-devops-2026-a06/raw/main/contracts/schemas/error-report.schema.json",
+  "title": "A06 BuildChecker Dependency Error Report",
+  "description": "Successful MD/RD findings from one FULL_CHECK Job, not a system execution error.",
+  "type": "object",
+  "required": ["schema_version", "producer_job_id", "repository_commit", "configuration_id", "findings"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "producer_job_id": { "$ref": "common.schema.json#/$defs/jobId" },
+    "repository_commit": { "$ref": "common.schema.json#/$defs/commitSha" },
+    "configuration_id": { "$ref": "common.schema.json#/$defs/configurationId" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          { "$ref": "common.schema.json#/$defs/finding" },
+          { "properties": { "detector": { "const": "BUILDCHECKER" } } }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

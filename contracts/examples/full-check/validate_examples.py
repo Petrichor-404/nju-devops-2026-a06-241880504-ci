@@ -1,5 +1,6 @@
 """Validate the BuildChecker E2 examples without fetching remote schemas."""
 
+import copy
 import json
 from pathlib import Path
 
@@ -20,6 +21,8 @@ CASES = [
     ("job", "job-failed.json", True),
     ("job", "job-invalid-success-output.json", False),
     ("job", "job-invalid-failed-no-error.json", False),
+    ("report", "error-report.json", True),
+    ("report", "error-report-invalid-detector.json", False),
 ]
 
 
@@ -59,18 +62,63 @@ def check_graphs() -> None:
         print(f"PASS {name}: metadata and expected edge")
 
 
+def check_context(job: dict, documents: list[dict]) -> None:
+    producer = job["job_id"]
+    commit = job["input"]["repository"]["commit"]
+    configuration = job["input"]["runtime_environment"]["configuration_id"]
+    for name, reference in job["output"].items():
+        if name == "finding_counts":
+            continue
+        if (reference["producer_job_id"], reference["repository_commit"], reference["configuration_id"]) != (
+            producer, commit, configuration
+        ):
+            raise AssertionError(f"{name}: Artifact reference does not match Job")
+    for document in documents:
+        if (document["producer_job_id"], document["repository_commit"], document["configuration_id"]) != (
+            producer, commit, configuration
+        ):
+            raise AssertionError("graph or report does not match Job")
+
+
+def check_report_and_context() -> None:
+    job = read_json(EXAMPLES / "job-succeeded.json")
+    report = read_json(EXAMPLES / "error-report.json")
+    actual = read_json(EXAMPLES / "actual-graph.json")
+    declared = read_json(EXAMPLES / "declared-graph.json")
+    check_context(job, [report, actual, declared])
+    counts = job["output"]["finding_counts"]
+    if counts != {
+        "missing": sum(f["type"] == "MISSING" for f in report["findings"]),
+        "redundant": sum(f["type"] == "REDUNDANT" for f in report["findings"]),
+    }:
+        raise AssertionError("finding counts do not match report")
+    for finding in report["findings"]:
+        if finding["commit"] != report["repository_commit"] or finding["configuration_id"] != report["configuration_id"]:
+            raise AssertionError("finding does not match report")
+    tampered = copy.deepcopy(job)
+    tampered["output"]["actual_graph"]["repository_commit"] = "2" * 40
+    try:
+        check_context(tampered, [report, actual, declared])
+    except AssertionError:
+        print("PASS changed Artifact commit: rejected")
+    else:
+        raise AssertionError("changed Artifact commit was accepted")
+    print("PASS report and Artifact context: consistent")
+
+
 def main() -> None:
     common = read_json(SCHEMAS / "common.schema.json")
     full = read_json(SCHEMAS / "full-check.schema.json")
-    for schema in (common, full):
+    report_schema = read_json(SCHEMAS / "error-report.schema.json")
+    for schema in (common, full, report_schema):
         Draft202012Validator.check_schema(schema)
 
     registry = Registry().with_resources(
         (schema["$id"], Resource.from_contents(schema))
-        for schema in (common, full)
+        for schema in (common, full, report_schema)
     )
     for definition, name, expected in CASES:
-        wrapper = {"$ref": f"{full['$id']}#/$defs/{definition}"}
+        wrapper = {"$ref": report_schema["$id"] if definition == "report" else f"{full['$id']}#/$defs/{definition}"}
         validator = Draft202012Validator(
             wrapper, registry=registry, format_checker=FormatChecker()
         )
@@ -81,6 +129,7 @@ def main() -> None:
             raise AssertionError(f"{name}: {detail}")
         print(f"PASS {name}: {'valid' if actual else 'rejected'}")
     check_graphs()
+    check_report_and_context()
 
 
 if __name__ == "__main__":
