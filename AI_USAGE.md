@@ -44,6 +44,17 @@
 - 验证方式：在 Ubuntu 22.04 WSL2 中运行 `verify.sh`，得到增量输出 1、clean 输出 2；通过公网 HTTPS 读取报告和证据。发现 Gitee Raw 返回 `text/plain` 后保留 v1 标签并发布修正后的 v2。
 - 关联提交：`f104b5bc7f4044a119d1b46aab5d64e70cf89de8`、`73c6a6f0a0f8c70c0e44d7fef5529514f8ff3eb4`、`34683cbf8ef126d2ce299aac4137b5613564e86c`。
 
+## 记录 005：独立评审 B06 REPAIR 契约包
+
+- 日期：2026-09-23
+- 使用者：蔡利扬
+- 工具：OpenAI Codex
+- 任务：验证 B06 固定标签的请求、成功结果、拒绝样例和产物，并决定是否作为联调基线。
+- AI 建议摘要：不得只采信 B06 的 21/21 声明；应锁定标签提交，独立下载全部资源，核对 SHA-256、大小、commit/configuration/finding 一致性，并将 Patch 应用到 A06 固定提交实际运行。
+- 人工判断：采纳 `input.configuration`、finding 摘要、`REPAIR_7001` 至 `REPAIR_7004`、匿名 Raw 访问及 `e2-contract-v1` 基线；接受 `MANUAL_REFERENCE` 与 `NOT_RUN` 的当前语义。
+- 验证方式：B06 原校验脚本独立重跑为 21/21；A06 的 `scripts/validate_b06_interop.py` 为 22/22；补丁在 Ubuntu 22.04、GNU Make 4.3、GCC 11.4.0 上使增量输出由旧值 1 修复为 2。
+- 发现与处理：B06 的 shell 验证脚本在 Windows 检出时可能为 CRLF；规范为 LF 后完整通过。该问题列为非阻塞建议，不改变契约接受结论。
+
 ## 后续记录模板
 
 每次使用 AI 产生或修改设计时补充：日期、使用者、任务、提示摘要、AI 建议、采纳/修改/拒绝理由、人工验证方式、关联提交 SHA。

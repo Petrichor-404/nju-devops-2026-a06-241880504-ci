@@ -14,7 +14,8 @@
 | E2-06 | P0 | 定义错误报告与证据 | 王胜晟 | `error-report.schema.json` | MD/RD 与系统失败分离，发现绑定提交和证据 | TODO |
 | E2-07 | P0 | 定义增量变化报告 | 王自宽 | `delta-report.schema.json` | 新增、消除、保持发现可区分 | TODO |
 | E2-08 | P0 | 实现契约校验 | 蔡利扬 | `scripts/validate.py` | 有效样例通过；错误 job_type、缺基线、配置不匹配被拒绝 | TODO |
-| E2-09 | P0 | 联系并评审 B06 | 蔡利扬 | 交接记录、ADR 更新 | 双方确认产物 URI、状态、错误码和版本策略 | IN_PROGRESS |
+| E2-09A | P0 | 评审 B06 REPAIR 契约 | 蔡利扬 | 基线清单、ADR、独立校验 | REPAIR 请求、成功结果、拒绝结果和产物全部验证 | DONE |
+| E2-09B | P0 | 评审 B06 DRAFT 交接 | 蔡利扬、王胜晟 | DRAFT 输入输出样例与 ADR | 镜像、构建命令、验证命令和日志访问方式确认 | TODO |
 | E2-10 | P1 | 整理个人贡献证据 | 全员 | CONTRIBUTIONS | 每人提交 SHA、作者、产物和验证结果可追溯 | IN_PROGRESS |
 
 ## E3：并行测试基线

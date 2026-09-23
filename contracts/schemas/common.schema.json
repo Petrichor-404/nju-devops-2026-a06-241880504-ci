@@ -71,6 +71,66 @@
       },
       "additionalProperties": false
     },
+    "argv": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "commands": {
+      "type": "object",
+      "required": ["clean", "build", "verify"],
+      "properties": {
+        "clean": {
+          "$ref": "#/$defs/argv"
+        },
+        "build": {
+          "$ref": "#/$defs/argv"
+        },
+        "verify": {
+          "$ref": "#/$defs/argv"
+        }
+      },
+      "additionalProperties": false
+    },
+    "configuration": {
+      "type": "object",
+      "description": "Canonical REPAIR configuration agreed with B06. It combines the build environment identity and executable commands.",
+      "required": [
+        "configuration_id",
+        "os",
+        "architecture",
+        "tool_versions",
+        "commands"
+      ],
+      "properties": {
+        "configuration_id": {
+          "$ref": "#/$defs/configurationId"
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "architecture": {
+          "type": "string",
+          "enum": ["amd64", "arm64"]
+        },
+        "tool_versions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "commands": {
+          "$ref": "#/$defs/commands"
+        }
+      },
+      "additionalProperties": false
+    },
     "command": {
       "type": "object",
       "required": ["argv"],
@@ -232,6 +292,89 @@
       },
       "additionalProperties": false
     },
+    "readMethod": {
+      "type": "object",
+      "required": [
+        "method",
+        "url",
+        "authentication",
+        "expected_status",
+        "response_media_type",
+        "parse_as",
+        "encoding"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "const": "HTTPS_GET"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://.+"
+        },
+        "authentication": {
+          "type": "string",
+          "const": "NONE"
+        },
+        "expected_status": {
+          "type": "integer",
+          "const": 200
+        },
+        "response_media_type": {
+          "type": "string",
+          "minLength": 3
+        },
+        "parse_as": {
+          "type": "string",
+          "const": "application/json"
+        },
+        "encoding": {
+          "type": "string",
+          "const": "utf-8"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reportReference": {
+      "type": "object",
+      "required": ["report_id", "artifact", "read_method"],
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "pattern": "^report-[a-z0-9][a-z0-9-]{2,63}$"
+        },
+        "artifact": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "read_method": {
+          "$ref": "#/$defs/readMethod"
+        }
+      },
+      "additionalProperties": false
+    },
+    "declarationLocation": {
+      "type": "object",
+      "required": ["path", "line_start", "line_end", "current_text"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "current_text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
     "evidence": {
       "type": "object",
       "required": ["kind", "description"],
@@ -303,12 +446,56 @@
           "type": "string",
           "enum": ["BUILDCHECKER", "ECHECKER", "INSTRUCTOR_ORACLE"]
         },
+        "declaration_location": {
+          "$ref": "#/$defs/declarationLocation"
+        },
         "evidence": {
           "type": "array",
           "minItems": 1,
           "items": {
             "$ref": "#/$defs/evidence"
           }
+        }
+      },
+      "additionalProperties": false
+    },
+    "repairFinding": {
+      "type": "object",
+      "description": "REPAIR selection snapshot. The referenced ERROR_REPORT remains authoritative for detector and evidence.",
+      "required": [
+        "finding_id",
+        "type",
+        "target",
+        "dependency",
+        "commit",
+        "configuration_id",
+        "declaration_location"
+      ],
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "pattern": "^finding-[a-z0-9][a-z0-9-]{2,63}$"
+        },
+        "type": {
+          "type": "string",
+          "const": "MISSING"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "$ref": "#/$defs/commitSha"
+        },
+        "configuration_id": {
+          "$ref": "#/$defs/configurationId"
+        },
+        "declaration_location": {
+          "$ref": "#/$defs/declarationLocation"
         }
       },
       "additionalProperties": false
@@ -330,6 +517,10 @@
             "EXEC_4002",
             "ANALYSIS_5001",
             "ARTIFACT_6001",
+            "REPAIR_7001",
+            "REPAIR_7002",
+            "REPAIR_7003",
+            "REPAIR_7004",
             "INTERNAL_9001"
           ]
         },

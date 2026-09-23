@@ -54,6 +54,10 @@ QUEUED/RUNNING → CANCELLED
 | `EXEC_4002` | 任务执行超时 | 是 |
 | `ANALYSIS_5001` | 检测器内部分析失败 | 是 |
 | `ARTIFACT_6001` | 产物不存在、不可读或校验失败 | 是 |
+| `REPAIR_7001` | REPAIR 收到非 MISSING finding | 否 |
+| `REPAIR_7002` | 请求、报告或 finding 的 commit 不一致 | 否 |
+| `REPAIR_7003` | 请求、报告或 finding 的 configuration 不一致 | 否 |
+| `REPAIR_7004` | 报告引用、读取地址或实际内容不一致 | 否 |
 | `INTERNAL_9001` | 未分类服务端错误 | 是 |
 
 错误响应必须包含可读 `message` 和布尔值 `retryable`，不得把完整敏感日志放入消息；日志应作为 Artifact 返回。
@@ -90,11 +94,19 @@ QUEUED/RUNNING → CANCELLED
 - 破坏性变更提升主版本号，并保留旧版本样例和迁移说明。
 - A06 与 B06 必须在同一次接口变更中同步 Schema、OpenAPI、有效样例、无效样例和 ADR。
 
-## 9. 待 B06 确认
+## 9. B06 确认状态
+
+2026-09-23，A06 接受 B06 固定标签 `e2-contract-v1`（提交 `2dd66f81840c3ba3701967349b21fe85ceff713c`）作为 REPAIR 联调基线：
+
+- 接受单一 `input.configuration` 和 finding 选择摘要结构；
+- 接受 `REPAIR_7001` 至 `REPAIR_7004`；
+- 已验证 GitHub Raw 可匿名读取；
+- 接受 `MANUAL_REFERENCE` 和 `recheck: NOT_RUN` 对当前 E2 状态的诚实表达；
+- A06 独立联网检查 22/22 通过，补丁应用与增量行为验证通过。
+
+仍待后续 DRAFT 交接确认：
 
 1. 产物使用共享目录、对象存储还是 HTTP 下载接口？
 2. DRAFT 返回镜像名称还是不可变镜像 digest？
 3. 构建与功能验证命令由请求方提供还是由 DRAFT 从 README 推断？
-4. REPAIR 返回统一 diff、Git Patch，还是两者都返回？
-5. Job 和 Artifact 的保存期限是多少？
-6. `artifact://` URI 由哪一方生成、怎样解析？
+4. Job 和 Artifact 的保存期限是多少？
