@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "partner": "B06",
+  "status": "ACCEPTED",
+  "accepted_at": "2026-09-23",
+  "repository": "https://github.com/smwy-cj/DevOps-Pro.git",
+  "development_branch": "dev",
+  "tag": "e2-contract-v1",
+  "tag_commit": "2dd66f81840c3ba3701967349b21fe85ceff713c",
+  "source_fixture_commit": "f104b5bc7f4044a119d1b46aab5d64e70cf89de8",
+  "configuration_id": "gcc-11.4.0-O0-ubuntu22.04-amd64",
+  "finding_id": "finding-a06-md-001",
+  "resources": {
+    "schema": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/schemas/task.schema.json",
+    "request": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/examples/repair/repair-request.json",
+    "success": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/examples/repair/repair-result-success.json",
+    "rejects": {
+      "redundant": {
+        "request": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/examples/repair/repair-request-reject-redundant.json",
+        "response": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/examples/repair/repair-response-reject-redundant.json",
+        "error_code": "REPAIR_7001"
+      },
+      "commit_mismatch": {
+        "request": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/examples/repair/repair-request-reject-commit-mismatch.json",
+        "response": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/examples/repair/repair-response-reject-commit-mismatch.json",
+        "error_code": "REPAIR_7002"
+      },
+      "configuration_mismatch": {
+        "request": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/examples/repair/repair-request-reject-configuration-mismatch.json",
+        "response": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/examples/repair/repair-response-reject-configuration-mismatch.json",
+        "error_code": "REPAIR_7003"
+      }
+    },
+    "artifacts": {
+      "patch": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/artifacts/a06-b06/fix-main-o-config-h.patch",
+      "repair_report": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/artifacts/a06-b06/repair-report.json",
+      "verification_log": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/artifacts/a06-b06/repair-verification.txt"
+    }
+  },
+  "accepted_decisions": {
+    "configuration_structure": true,
+    "finding_selection_structure": true,
+    "reject_codes": [
+      "REPAIR_7001",
+      "REPAIR_7002",
+      "REPAIR_7003",
+      "REPAIR_7004"
+    ],
+    "anonymous_raw_access": true,
+    "baseline_tag": "e2-contract-v1",
+    "success_provenance": "MANUAL_REFERENCE",
+    "detector_recheck": "NOT_RUN"
+  },
+  "review_evidence": {
+    "b06_validation": "21/21 checks passed",
+    "a06_independent_validation": "21/21 checks passed",
+    "patch_application_and_behavior": "PASS",
+    "non_blocking_issue": "B06 should add '*.sh text eol=lf' to .gitattributes so verify-patch.sh runs directly after a Windows checkout."
+  }
+}
