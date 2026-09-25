@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitee.com/yuisawe/nju-devops-2026-a06/raw/main/contracts/schemas/incremental-check.schema.json",
+  "title": "A06 EChecker INCREMENTAL_CHECK Contract",
+  "description": "Request and asynchronous Job definitions for an incremental dependency check. The task reuses the previous commit's actual dependency graph and error report as an explicit, verifiable baseline instead of repeating a clean build.",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "actualGraphArtifact": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/artifactRef" },
+        { "required": ["configuration_id"], "properties": { "type": { "const": "ACTUAL_GRAPH" } } }
+      ]
+    },
+    "errorReportArtifact": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/artifactRef" },
+        { "required": ["configuration_id"], "properties": { "type": { "const": "ERROR_REPORT" } } }
+      ]
+    },
+    "deltaReportArtifact": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/artifactRef" },
+        { "required": ["configuration_id"], "properties": { "type": { "const": "DELTA_REPORT" } } }
+      ]
+    },
+    "buildLogArtifact": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/artifactRef" },
+        { "required": ["configuration_id"], "properties": { "type": { "const": "BUILD_LOG" } } }
+      ]
+    },
+    "baseline": {
+      "type": "object",
+      "description": "Baseline of the previous commit C0. Both artifacts must be produced by the same detection task so that the comparison has one traceable origin.",
+      "required": ["commit", "configuration_id", "actual_graph", "error_report"],
+      "properties": {
+        "commit": {
+          "$ref": "common.schema.json#/$defs/commitSha",
+          "description": "Commit that produced the baseline; must equal input.base_commit."
+        },
+        "configuration_id": {
+          "$ref": "common.schema.json#/$defs/configurationId",
+          "description": "Build configuration of the baseline; must equal input.runtime_environment.configuration_id."
+        },
+        "actual_graph": {
+          "$ref": "#/$defs/actualGraphArtifact",
+          "description": "Actual dependency graph of the baseline commit, used to update edges incrementally."
+        },
+        "error_report": {
+          "$ref": "#/$defs/errorReportArtifact",
+          "description": "Detection report of the baseline commit, used to decide which findings disappeared."
+        }
+      },
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "required": [
+        "base_commit",
+        "repository",
+        "runtime_environment",
+        "build",
+        "execution_policy",
+        "baseline"
+      ],
+      "properties": {
+        "base_commit": {
+          "$ref": "common.schema.json#/$defs/commitSha",
+          "description": "Complete SHA of the previous commit C0. It must differ from repository.commit."
+        },
+        "repository": {
+          "$ref": "common.schema.json#/$defs/repository",
+          "description": "Repository and the current commit C1 under test."
+        },
+        "runtime_environment": {
+          "allOf": [
+            { "$ref": "common.schema.json#/$defs/runtimeEnvironment" },
+            { "required": ["image"] }
+          ]
+        },
+        "build": {
+          "$ref": "common.schema.json#/$defs/buildSpec",
+          "description": "build.clean removes build outputs; build.build is the incremental command run after switching to C1 and must not clean first."
+        },
+        "execution_policy": {
+          "$ref": "common.schema.json#/$defs/executionPolicy"
+        },
+        "baseline": {
+          "$ref": "#/$defs/baseline"
+        }
+      },
+      "additionalProperties": false
+    },
+    "request": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/requestBase" },
+        {
+          "type": "object",
+          "required": ["job_type", "input"],
+          "properties": {
+            "job_type": { "const": "INCREMENTAL_CHECK" },
+            "input": { "$ref": "#/$defs/input" }
+          }
+        }
+      ]
+    },
+    "output": {
+      "type": "object",
+      "required": ["actual_graph", "error_report", "delta_report", "finding_counts"],
+      "properties": {
+        "actual_graph": {
+          "$ref": "#/$defs/actualGraphArtifact",
+          "description": "Updated actual dependency graph of the current commit, reusable as the next baseline."
+        },
+        "error_report": {
+          "$ref": "#/$defs/errorReportArtifact",
+          "description": "MD/RD findings of the current commit."
+        },
+        "delta_report": {
+          "$ref": "#/$defs/deltaReportArtifact",
+          "description": "Added, removed and unchanged findings plus the graph update summary."
+        },
+        "build_log": {
+          "$ref": "#/$defs/buildLogArtifact"
+        },
+        "finding_counts": {
+          "$ref": "delta-report.schema.json#/$defs/findingCounts"
+        }
+      },
+      "additionalProperties": false
+    },
+    "job": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/jobEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "job_type": { "const": "INCREMENTAL_CHECK" },
+            "input": { "$ref": "#/$defs/input" }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "SUCCEEDED" } }, "required": ["status"] },
+          "then": { "properties": { "output": { "$ref": "#/$defs/output" } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "TIMED_OUT" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "error": {
+                "properties": { "code": { "const": "EXEC_4002" } }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": { "const": "FAILED" },
+              "error": {
+                "properties": {
+                  "code": { "enum": ["BASELINE_2001", "BASELINE_2002", "BASELINE_2003"] }
+                },
+                "required": ["code"]
+              }
+            },
+            "required": ["status", "error"]
+          },
+          "then": {
+            "description": "A rejected baseline must not be reported as a delta result; see ADR-0003.",
+            "properties": {
+              "output": { "type": "null" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
