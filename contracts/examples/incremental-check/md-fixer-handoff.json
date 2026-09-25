@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "handoff_type": "MD_FIXER_HANDOFF",
+  "producer_job_id": "job-inc-c1-001",
+  "repository_commit": "2222222222222222222222222222222222222222",
+  "configuration_id": "gcc-O0-linux-amd64",
+  "delta_report": {
+    "artifact_id": "delta-report-c1-01",
+    "type": "DELTA_REPORT",
+    "uri": "artifact://a06/c1/delta-report.json",
+    "media_type": "application/json",
+    "producer_job_id": "job-inc-c1-001",
+    "repository_commit": "2222222222222222222222222222222222222222",
+    "configuration_id": "gcc-O0-linux-amd64"
+  },
+  "current_error_report": {
+    "artifact_id": "error-report-c1-01",
+    "type": "ERROR_REPORT",
+    "uri": "artifact://a06/c1/error-report.json",
+    "media_type": "application/json",
+    "producer_job_id": "job-inc-c1-001",
+    "repository_commit": "2222222222222222222222222222222222222222",
+    "configuration_id": "gcc-O0-linux-amd64"
+  },
+  "findings": [
+    {
+      "finding_id": "finding-config-missing",
+      "type": "MISSING",
+      "target": "main.o",
+      "dependency": "config.h",
+      "commit": "2222222222222222222222222222222222222222",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "ECHECKER",
+      "declaration_location": {
+        "path": "Makefile",
+        "line_start": 4,
+        "line_end": 4,
+        "current_text": "main.o: main.c unused.h"
+      },
+      "evidence": [
+        {
+          "kind": "SOURCE_DIRECTIVE",
+          "path": "main.c",
+          "line": 2,
+          "description": "C1 的 main.c 仍然包含 config.h，该依赖依旧实际需要。"
+        },
+        {
+          "kind": "MAKE_DECLARATION",
+          "path": "Makefile",
+          "line": 4,
+          "description": "C1 的 Makefile 仍未为 main.o 声明 config.h。"
+        }
+      ]
+    },
+    {
+      "finding_id": "finding-util-h-missing",
+      "type": "MISSING",
+      "target": "util.o",
+      "dependency": "util.h",
+      "commit": "2222222222222222222222222222222222222222",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "ECHECKER",
+      "declaration_location": {
+        "path": "Makefile",
+        "line_start": 8,
+        "line_end": 8,
+        "current_text": "util.o: util.c legacy.h"
+      },
+      "evidence": [
+        {
+          "kind": "SOURCE_DIRECTIVE",
+          "path": "util.c",
+          "line": 2,
+          "description": "C1 新增的 util.c 第 2 行包含 util.h。"
+        },
+        {
+          "kind": "FILE_ACCESS",
+          "path": "util.h",
+          "description": "C1 增量构建追踪记录显示新目标 util.o 被构建时读取了 util.h。"
+        }
+      ]
+    }
+  ]
+}

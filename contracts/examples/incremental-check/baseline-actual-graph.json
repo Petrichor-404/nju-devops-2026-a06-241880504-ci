@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "graph_kind": "ACTUAL",
+  "repository_commit": "1111111111111111111111111111111111111111",
+  "configuration_id": "gcc-O0-linux-amd64",
+  "producer_job_id": "job-full-c0-001",
+  "edges": [
+    {
+      "target": "main.o",
+      "dependency": "main.c"
+    },
+    {
+      "target": "main.o",
+      "dependency": "config.h"
+    },
+    {
+      "target": "main.o",
+      "dependency": "old.h"
+    }
+  ]
+}

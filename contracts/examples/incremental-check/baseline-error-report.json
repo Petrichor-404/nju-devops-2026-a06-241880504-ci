@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "producer_job_id": "job-full-c0-001",
+  "repository_commit": "1111111111111111111111111111111111111111",
+  "configuration_id": "gcc-O0-linux-amd64",
+  "findings": [
+    {
+      "finding_id": "finding-config-missing",
+      "type": "MISSING",
+      "target": "main.o",
+      "dependency": "config.h",
+      "commit": "1111111111111111111111111111111111111111",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "BUILDCHECKER",
+      "declaration_location": {
+        "path": "Makefile",
+        "line_start": 4,
+        "line_end": 4,
+        "current_text": "main.o: main.c unused.h"
+      },
+      "evidence": [
+        {
+          "kind": "SOURCE_DIRECTIVE",
+          "path": "main.c",
+          "line": 2,
+          "description": "C0 的 main.c 第 2 行包含 config.h，生成 main.o 时必须读取它。"
+        },
+        {
+          "kind": "FILE_ACCESS",
+          "path": "config.h",
+          "description": "C0 的 clean build 追踪记录显示生成 main.o 时读取了 config.h。"
+        }
+      ]
+    },
+    {
+      "finding_id": "finding-old-missing",
+      "type": "MISSING",
+      "target": "main.o",
+      "dependency": "old.h",
+      "commit": "1111111111111111111111111111111111111111",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "BUILDCHECKER",
+      "declaration_location": {
+        "path": "Makefile",
+        "line_start": 4,
+        "line_end": 4,
+        "current_text": "main.o: main.c unused.h"
+      },
+      "evidence": [
+        {
+          "kind": "SOURCE_DIRECTIVE",
+          "path": "main.c",
+          "line": 3,
+          "description": "C0 的 main.c 第 3 行包含 old.h，生成 main.o 时必须读取它。"
+        },
+        {
+          "kind": "FILE_ACCESS",
+          "path": "old.h",
+          "description": "C0 的 clean build 追踪记录显示生成 main.o 时读取了 old.h。"
+        }
+      ]
+    },
+    {
+      "finding_id": "finding-unused-redundant",
+      "type": "REDUNDANT",
+      "target": "main.o",
+      "dependency": "unused.h",
+      "commit": "1111111111111111111111111111111111111111",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "BUILDCHECKER",
+      "declaration_location": {
+        "path": "Makefile",
+        "line_start": 4,
+        "line_end": 4,
+        "current_text": "main.o: main.c unused.h"
+      },
+      "evidence": [
+        {
+          "kind": "MAKE_DECLARATION",
+          "path": "Makefile",
+          "line": 4,
+          "description": "C0 的 Makefile 为 main.o 声明了 unused.h，但追踪记录显示构建没有读取它。"
+        }
+      ]
+    }
+  ]
+}
