@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "a06-review-b06-draft-e2-contract-v1",
+  "reviewed_at": "2026-09-26",
+  "reviewer_group": "A06",
+  "subject": {
+    "repository": "https://github.com/smwy-cj/DevOps-Pro",
+    "tag": "e2-contract-v1",
+    "tag_commit": "2dd66f81840c3ba3701967349b21fe85ceff713c",
+    "draft_repository_commit": "3828e6e5e6f7ea27c25b0d627edef9e06b433152"
+  },
+  "decision": "CHANGES_REQUESTED",
+  "repair_baseline_affected": false,
+  "resources": [
+    {
+      "path": "contracts/draft-request.json",
+      "url": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/draft-request.json",
+      "size_bytes": 481,
+      "sha256": "30b2503f9ff0fec08136be0ee3bd61724bc3f69655b1c72cedb095a1fc11cb4c"
+    },
+    {
+      "path": "contracts/draft-success.json",
+      "url": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/draft-success.json",
+      "size_bytes": 539,
+      "sha256": "fb9fd0c0323329e4a5be69837c72a7a81ced3ea70058047d7e0629f4938e17c1"
+    },
+    {
+      "path": "contracts/draft-failure.json",
+      "url": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/contracts/draft-failure.json",
+      "size_bytes": 398,
+      "sha256": "ae455f490e2610697f95ef2e18760eeb7f56a9aa5aca3ae53d3f20621d807449"
+    },
+    {
+      "path": "draft-baseline/Dockerfile.reference",
+      "url": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/draft-baseline/Dockerfile.reference",
+      "size_bytes": 268,
+      "sha256": "8dfcf35e3726f1252bd60e89c045f72a28f47ad2fa930e3269b4e0a5c15c1ba5"
+    },
+    {
+      "path": "draft-baseline/Makefile",
+      "url": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/draft-baseline/Makefile",
+      "size_bytes": 216,
+      "sha256": "86d55d5b335c178d5191ea36bc622ad75b0d28635673631aade4527ab1efb777"
+    },
+    {
+      "path": "draft-baseline/src/hello.c",
+      "url": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/draft-baseline/src/hello.c",
+      "size_bytes": 82,
+      "sha256": "69f3b7edb19a23edabb6fcf0123df8667c3c01e934d88d46baa29d830637eb39"
+    },
+    {
+      "path": "draft-baseline/artifacts/build-success.log",
+      "url": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/draft-baseline/artifacts/build-success.log",
+      "size_bytes": 41042,
+      "sha256": "fae7d95a831dd2b19f846b4c0aa3617fe057f2b519b8b03e68d130e7dd3bc0c9"
+    },
+    {
+      "path": "draft-baseline/artifacts/run-result.log",
+      "url": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/draft-baseline/artifacts/run-result.log",
+      "size_bytes": 30,
+      "sha256": "076e3d189b1f6880b6879aceabcc4880303f7c4d9a41346b579e02e50353d472"
+    },
+    {
+      "path": "draft-baseline/artifacts/image-id.txt",
+      "url": "https://raw.githubusercontent.com/smwy-cj/DevOps-Pro/e2-contract-v1/draft-baseline/artifacts/image-id.txt",
+      "size_bytes": 72,
+      "sha256": "e02dd16f2cdb83e338c81e95056029c8f314391dbe944a18256d2e74fc028c74"
+    }
+  ],
+  "checks": {
+    "tag_commit_matches_declared_repair_baseline": true,
+    "draft_commit_exists_and_is_fetchable": true,
+    "raw_resources_anonymously_readable": true,
+    "native_make_build_succeeds": true,
+    "native_program_output": "hello DevOps",
+    "docker_reproduction_performed_by_a06": false,
+    "draft_samples_covered_by_b06_validator": false,
+    "draft_samples_conform_to_shared_job_schema": false,
+    "success_output_matches_source_and_run_log": false,
+    "image_is_immutable_and_remotely_pullable": false,
+    "full_check_environment_mapping_complete": false
+  },
+  "blocking_findings": [
+    {
+      "id": "DRAFT_001",
+      "summary": "DRAFT samples do not conform to the shared asynchronous Job contract",
+      "evidence": "They use schema_version 1.0, draft-job/draft-trace identifiers, a string repository, and omit required idempotency/timestamps/input fields. The failure error code COMMAND_NOT_FOUND is outside the shared error model.",
+      "requested_change": "Add DRAFT-specific Schema definitions under the shared 1.0.0 envelope and include all three samples in automated validation."
+    },
+    {
+      "id": "DRAFT_002",
+      "summary": "The claimed functional output contradicts the fixed source and run log",
+      "evidence": "draft-request.json and draft-success.json say hello E3; src/hello.c, run-result.log, and an A06 native rebuild all produce hello DevOps.",
+      "requested_change": "Choose one expected output, update source/request/result consistently, and regenerate the immutable logs and image evidence."
+    },
+    {
+      "id": "DRAFT_003",
+      "summary": "The container image cannot be consumed reproducibly by A06",
+      "evidence": "image_name is draft-reference:latest and image-id.txt contains only a local manifest-list ID; no registry reference or pull/read method is provided.",
+      "requested_change": "Provide a pullable immutable image reference such as registry/repository@sha256:digest, or an OCI archive Artifact with URL, media type, SHA-256, size, and load instructions."
+    },
+    {
+      "id": "DRAFT_004",
+      "summary": "The DRAFT result lacks the environment identity required by FULL_CHECK",
+      "evidence": "No configuration_id, OS, architecture, tool versions, structured clean/build/verify commands, or repository commit is carried by the success output.",
+      "requested_change": "Return repository commit and a configuration block that maps unambiguously to FULL_CHECK runtime_environment and build fields."
+    },
+    {
+      "id": "DRAFT_005",
+      "summary": "Logs are local path strings without portable Artifact metadata",
+      "evidence": "The JSON points at repository-relative paths only; all three logs are UTF-16LE with CRLF and the encoding/read method is unspecified.",
+      "requested_change": "Publish logs as Artifact references with anonymous read method, logical media type, encoding, SHA-256, and size; UTF-8 is preferred."
+    }
+  ]
+}

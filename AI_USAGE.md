@@ -89,6 +89,17 @@
 - 验证方式：合并后的 FULL_CHECK 16 项、INCREMENTAL_CHECK 32 项检查全部通过；随后运行 `python scripts/validate.py` 与 `python scripts/validate.py --online` 做项目级回归。
 - 关联提交：`7e1f260488d053dd99ccde9a99d555d109c0a45a`、`9debd58e126907d5327740fbe111ddc0999c179b`；关联产物：`scripts/validate.py`、`requirements-dev.txt`、`CONTRIBUTIONS.md`。
 
+## 记录 009：独立评审 B06 DRAFT 交接样例
+
+- 日期：2026-09-26
+- 使用者：蔡利扬
+- 工具：OpenAI Codex
+- 任务：锁定 B06 固定标签，检查 DRAFT 请求、成功/失败结果、Dockerfile、构建与运行日志、镜像标识，并判断能否映射为 FULL_CHECK 输入。
+- AI 建议摘要：将 REPAIR 与 DRAFT 分开裁决；核对固定提交和 Raw 资源后，逐项检查公共 Job 格式、功能输出一致性、镜像可取得性、环境字段和日志读取方法。
+- 人工判断：采纳 `CHANGES_REQUESTED`。不因 REPAIR 已接受而自动接受同一标签中的 DRAFT；也不把 A06 没有 Docker 环境写成 B06 构建失败。
+- 验证方式：固定标签与提交可匿名克隆，九项 Raw 资源均返回 HTTP 200；A06 在 WSL2 执行 `make && ./hello` 得到 `hello DevOps`；对照公共 Schema 发现 DRAFT 文件未被 B06 校验器覆盖且结构不兼容；核对日志字节确认其为 UTF-16LE/CRLF。
+- 关联产物：`contracts/baselines/b06-draft-e2-contract-v1-review.json`、`docs/e2/adr/0004-request-changes-b06-draft-contract.md`、`docs/e2/PAIRING_LOG.md`。
+
 ## 后续记录模板
 
 每次使用 AI 产生或修改设计时补充：日期、使用者、任务、提示摘要、AI 建议、采纳/修改/拒绝理由、人工验证方式、关联提交 SHA。

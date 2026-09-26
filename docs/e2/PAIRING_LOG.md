@@ -47,3 +47,22 @@ B06 的 `.gitattributes` 已固定 Patch、Artifact JSON 和日志使用 LF，�
 ```
 
 该问题不影响 Schema、样例、产物或固定标签的接受结论。
+
+## 2026-09-26：A06 评审 B06 DRAFT 样例
+
+- 评审标签：`e2-contract-v1`
+- 标签提交：`2dd66f81840c3ba3701967349b21fe85ceff713c`
+- DRAFT 固定源码提交：`3828e6e5e6f7ea27c25b0d627edef9e06b433152`
+- 资源访问：请求、结果、Dockerfile、源码与日志的 GitHub Raw 地址均可匿名读取
+- A06 本机构建：`make && ./hello` 成功，实际输出 `hello DevOps`
+- 决定：`CHANGES_REQUESTED`，暂不接受当前 DRAFT 样例为 DRAFT → BuildChecker 基线
+
+### 阻塞问题
+
+1. DRAFT JSON 不符合公共 `1.0.0` Job Schema，且未被 B06 校验器覆盖；
+2. 请求和成功结果写 `hello E3`，源码、运行日志和 A06 重建均为 `hello DevOps`；
+3. 镜像只有本地 `latest` 名称和 image ID，没有可拉取的固定引用；
+4. 缺少 FULL_CHECK 所需的提交、配置、OS/架构、工具版本与结构化命令；
+5. 日志缺少 Artifact 完整性和读取方法，实际 UTF-16LE 编码未声明。
+
+完整结论见 ADR-0004 与 `contracts/baselines/b06-draft-e2-contract-v1-review.json`。REPAIR 的接受结论不变。

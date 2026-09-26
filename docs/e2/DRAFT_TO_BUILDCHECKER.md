@@ -1,6 +1,6 @@
 # DRAFT → BuildChecker 环境交接提案
 
-状态：A06 的 E2 提案，尚未与 B06 确认。此文档只约定 A06 的 `FULL_CHECK` 需要什么，以及 B06 的 DRAFT 结果可能怎样映射；不把假设写成 B06 已实现的接口。
+状态：A06 的 E2 提案。A06 已评审 B06 `e2-contract-v1` 中的 DRAFT 样例，但因公共 Job 格式、功能输出、镜像可取得性和环境字段存在阻塞问题，依据 [`adr/0004-request-changes-b06-draft-contract.md`](adr/0004-request-changes-b06-draft-contract.md) 请求修订，尚未接受为联调基线。
 
 ## 1. A06 为什么需要 DRAFT
 

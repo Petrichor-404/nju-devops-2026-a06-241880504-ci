@@ -61,4 +61,4 @@ E2 只定义可执行、可验证的接口契约，不要求部署 HTTP 服务�
 
 ## 配对组状态
 
-配对组为 B06。双方已接受 `e2-contract-v1` 作为 REPAIR 联调基线；固定提交、资源地址和 A06 独立验证结果见 `contracts/baselines/b06-repair-e2-contract-v1.json`。DRAFT 交接仍待单独评审。
+配对组为 B06。双方已接受 `e2-contract-v1` 作为 REPAIR 联调基线；固定提交、资源地址和 A06 独立验证结果见 `contracts/baselines/b06-repair-e2-contract-v1.json`。同一标签中的 DRAFT 样例已经单独评审，A06 依据 ADR-0004 请求修订，暂未接受为 DRAFT → BuildChecker 基线。
