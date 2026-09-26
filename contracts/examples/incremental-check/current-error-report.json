@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "producer_job_id": "job-inc-c1-001",
+  "repository_commit": "2222222222222222222222222222222222222222",
+  "configuration_id": "gcc-O0-linux-amd64",
+  "findings": [
+    {
+      "finding_id": "finding-config-missing",
+      "type": "MISSING",
+      "target": "main.o",
+      "dependency": "config.h",
+      "commit": "2222222222222222222222222222222222222222",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "ECHECKER",
+      "declaration_location": {
+        "path": "Makefile",
+        "line_start": 4,
+        "line_end": 4,
+        "current_text": "main.o: main.c unused.h"
+      },
+      "evidence": [
+        {
+          "kind": "SOURCE_DIRECTIVE",
+          "path": "main.c",
+          "line": 2,
+          "description": "C1 的 main.c 仍然包含 config.h，该依赖依旧实际需要。"
+        },
+        {
+          "kind": "MAKE_DECLARATION",
+          "path": "Makefile",
+          "line": 4,
+          "description": "C1 的 Makefile 仍未为 main.o 声明 config.h。"
+        }
+      ]
+    },
+    {
+      "finding_id": "finding-util-h-missing",
+      "type": "MISSING",
+      "target": "util.o",
+      "dependency": "util.h",
+      "commit": "2222222222222222222222222222222222222222",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "ECHECKER",
+      "declaration_location": {
+        "path": "Makefile",
+        "line_start": 8,
+        "line_end": 8,
+        "current_text": "util.o: util.c legacy.h"
+      },
+      "evidence": [
+        {
+          "kind": "SOURCE_DIRECTIVE",
+          "path": "util.c",
+          "line": 2,
+          "description": "C1 新增的 util.c 第 2 行包含 util.h。"
+        },
+        {
+          "kind": "FILE_ACCESS",
+          "path": "util.h",
+          "description": "C1 增量构建追踪记录显示新目标 util.o 被构建时读取了 util.h。"
+        }
+      ]
+    },
+    {
+      "finding_id": "finding-unused-redundant",
+      "type": "REDUNDANT",
+      "target": "main.o",
+      "dependency": "unused.h",
+      "commit": "2222222222222222222222222222222222222222",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "ECHECKER",
+      "declaration_location": {
+        "path": "Makefile",
+        "line_start": 4,
+        "line_end": 4,
+        "current_text": "main.o: main.c unused.h"
+      },
+      "evidence": [
+        {
+          "kind": "MAKE_DECLARATION",
+          "path": "Makefile",
+          "line": 4,
+          "description": "C1 的 Makefile 仍在第 4 行为 main.o 声明 unused.h；C1 未重建 main.o，基线的“声明但未使用”结论继续成立。"
+        }
+      ]
+    },
+    {
+      "finding_id": "finding-legacy-redundant",
+      "type": "REDUNDANT",
+      "target": "util.o",
+      "dependency": "legacy.h",
+      "commit": "2222222222222222222222222222222222222222",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "detector": "ECHECKER",
+      "declaration_location": {
+        "path": "Makefile",
+        "line_start": 8,
+        "line_end": 8,
+        "current_text": "util.o: util.c legacy.h"
+      },
+      "evidence": [
+        {
+          "kind": "MAKE_DECLARATION",
+          "path": "Makefile",
+          "line": 8,
+          "description": "C1 新增的 util.o 规则声明了 legacy.h，但 util.c 没有包含它。"
+        },
+        {
+          "kind": "FILE_ACCESS",
+          "path": "util.h",
+          "description": "同一目标的追踪记录只显示读取了 util.c 与 util.h，没有读取 legacy.h。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitee.com/yuisawe/nju-devops-2026-a06/raw/main/contracts/schemas/delta-report.schema.json",
+  "title": "A06 EChecker DELTA_REPORT Contract",
+  "description": "Change report of an INCREMENTAL_CHECK task: how the actual dependency graph was updated from the baseline commit to the current commit, and which MISSING/REDUNDANT findings were added, removed or left unchanged.",
+  "$ref": "#/$defs/report",
+  "$defs": {
+    "changeReason": {
+      "type": "object",
+      "description": "Why an edge or a finding changed between the baseline commit and the current commit.",
+      "required": ["kind", "description"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "SOURCE_INCLUDE_ADDED",
+            "SOURCE_INCLUDE_REMOVED",
+            "MAKE_COMMAND_CHANGED",
+            "TARGET_REBUILT",
+            "OTHER"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "edgeChange": {
+      "type": "object",
+      "required": ["target", "dependency", "reason"],
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "$ref": "#/$defs/changeReason"
+        }
+      },
+      "additionalProperties": false
+    },
+    "graphUpdate": {
+      "type": "object",
+      "description": "How the baseline graph was updated. retained_edges must equal baseline_edges minus removed_edges and current_edges minus added_edges.",
+      "required": [
+        "strategy",
+        "current_graph",
+        "baseline_edges",
+        "current_edges",
+        "retained_edges",
+        "added_edges",
+        "removed_edges"
+      ],
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "enum": ["INCREMENTAL_TRACE", "BASELINE_REBUILD"],
+          "description": "INCREMENTAL_TRACE reuses the baseline build state and traces the incremental build. BASELINE_REBUILD had to rebuild the baseline state first, and must state why in the reason fields or the build log."
+        },
+        "current_graph": {
+          "$ref": "incremental-check.schema.json#/$defs/actualGraphArtifact"
+        },
+        "baseline_edges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "current_edges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retained_edges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "added_edges": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/edgeChange" }
+        },
+        "removed_edges": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/edgeChange" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "currentFinding": {
+      "description": "A finding produced by EChecker on the current commit.",
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/finding" },
+        {
+          "properties": { "detector": { "const": "ECHECKER" } },
+          "required": ["detector"]
+        }
+      ]
+    },
+    "addedEntry": {
+      "type": "object",
+      "description": "A finding present in the current commit but absent from the baseline.",
+      "required": ["delta", "reason", "finding"],
+      "properties": {
+        "delta": { "const": "ADDED" },
+        "reason": { "$ref": "#/$defs/changeReason" },
+        "finding": { "$ref": "#/$defs/currentFinding" }
+      },
+      "additionalProperties": false
+    },
+    "removedEntry": {
+      "type": "object",
+      "description": "A finding present in the baseline but no longer reported for the current commit. Its finding keeps the baseline commit, because the finding only exists there.",
+      "required": ["delta", "reason", "finding"],
+      "properties": {
+        "delta": { "const": "REMOVED" },
+        "reason": { "$ref": "#/$defs/changeReason" },
+        "finding": { "$ref": "common.schema.json#/$defs/finding" }
+      },
+      "additionalProperties": false
+    },
+    "unchangedEntry": {
+      "type": "object",
+      "description": "A finding reported for both the baseline and the current commit. It carries no reason because nothing changed; it still holds a current finding with the current commit.",
+      "required": ["delta", "finding"],
+      "properties": {
+        "delta": { "const": "UNCHANGED" },
+        "finding": { "$ref": "#/$defs/currentFinding" }
+      },
+      "additionalProperties": false
+    },
+    "delta": {
+      "type": "object",
+      "required": ["added", "removed", "unchanged"],
+      "properties": {
+        "added": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/addedEntry" }
+        },
+        "removed": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/removedEntry" }
+        },
+        "unchanged": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/unchangedEntry" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "findingCounts": {
+      "type": "object",
+      "description": "Counts of the current commit's findings and of the three change categories. Both zero-count and non-zero-count results describe a normally completed check.",
+      "required": ["current", "delta"],
+      "properties": {
+        "current": {
+          "type": "object",
+          "required": ["missing", "redundant"],
+          "properties": {
+            "missing": { "type": "integer", "minimum": 0 },
+            "redundant": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "delta": {
+          "type": "object",
+          "required": ["added", "removed", "unchanged"],
+          "properties": {
+            "added": { "type": "integer", "minimum": 0 },
+            "removed": { "type": "integer", "minimum": 0 },
+            "unchanged": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "report": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "report_id",
+        "producer_job_id",
+        "base_commit",
+        "repository_commit",
+        "configuration_id",
+        "baseline",
+        "graph_update",
+        "delta",
+        "finding_counts"
+      ],
+      "properties": {
+        "schema_version": {
+          "$ref": "common.schema.json#/$defs/schemaVersion"
+        },
+        "report_id": {
+          "type": "string",
+          "pattern": "^report-[a-z0-9][a-z0-9-]{2,63}$"
+        },
+        "producer_job_id": {
+          "$ref": "common.schema.json#/$defs/jobId"
+        },
+        "base_commit": {
+          "$ref": "common.schema.json#/$defs/commitSha"
+        },
+        "repository_commit": {
+          "$ref": "common.schema.json#/$defs/commitSha",
+          "description": "Current commit C1, the commit this report describes."
+        },
+        "configuration_id": {
+          "$ref": "common.schema.json#/$defs/configurationId"
+        },
+        "baseline": {
+          "$ref": "incremental-check.schema.json#/$defs/baseline",
+          "description": "The same baseline the task consumed; repeated so a reader can recompute the comparison."
+        },
+        "graph_update": {
+          "$ref": "#/$defs/graphUpdate"
+        },
+        "delta": {
+          "$ref": "#/$defs/delta"
+        },
+        "finding_counts": {
+          "$ref": "#/$defs/findingCounts"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

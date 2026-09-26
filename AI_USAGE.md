@@ -66,6 +66,18 @@
 - 验证方式与结果：Codex 检查源码、Schema 与样例之间的字段关系；运行 `& .\.venv\Scripts\python.exe contracts/examples/full-check/validate_examples.py`，最终 16 项通过；运行 `git diff --check cf0fe7d..HEAD` 通过。独立复核发现 `TIMED_OUT` 曾错误接受 `EXEC_4001`，回归检查先复现失败，再补充约束使其通过。样例中的图和发现为接口演示，不是真实项目检测结果。
 - 关联提交：`a2f9edc`、`64168a4`、`3c27647`、`ff56830`、`7062477`；关联文件：`contracts/schemas/full-check.schema.json`、`contracts/schemas/error-report.schema.json`、`contracts/examples/full-check/`、`docs/e2/BUILDCHECKER_CONTRACT.md`、`docs/e2/DRAFT_TO_BUILDCHECKER.md`。
 
+## 记录 007：设计 EChecker 增量检测与基线拒绝契约
+
+- 日期：2026-09-25
+- 使用者：王自宽
+- 工具：ZCode 客户端（模型 `deepseek/deepseek-flash`）
+- 任务：从 EChecker 论文思路和 E2 课件提炼 `INCREMENTAL_CHECK` 的输入输出、基线校验条件、变化报告与 MDFixer 交接范围。
+- AI 建议摘要：基线必须同时携带上一提交的实际依赖图与检测报告；基线提交、基线配置与当前提交必须一致，否则返回 `BASELINE_2001` 至 `BASELINE_2003`，而不是降级为一次全量检测；变化报告用新增、消除、保持不变三个数组表达，消除的发现保留基线提交；只把当前提交上的 MISSING 发现交给 MDFixer。
+- 人工判断：采纳结构，并作两处修改。其一，课件用字符串 `actual_graph_uri` 表示基线图，本契约改为完整 Artifact 引用，使基线能绑定生产任务、提交与配置，否则“基线属于 C0”无法核对。其二，把“同一次基线任务的两个产物必须同源”单独列为拒绝条件。明确拒绝“基线不匹配时自动改为全量检测”的备选方案：同一端点返回两种来源的结果会让“消除的发现”无法被下游信任，理由记入 ADR-0003。
+- 验证方式：为三个 Schema 编写 `contracts/examples/incremental-check/validate_examples.py`，只从本仓库加载 Schema，不联网；样例中的发现由实际图与声明图的差集**重新推导**，变化三类与两份报告做集合核对，`32` 项检查全部通过；另用两次内存篡改（改动产物引用的配置、把一个新增发现挪进保持不变）确认这些一致性断言会真正失败，而不是恒真。
+- 关联提交：`159e2ccf93371ef1bb3cf1112b42745c2e8f44ff`、`d5758acbd36cf4d01c2c813cfeebfb5e81d3cddf`、`7ee8d39e389a898a685e43c3dc30235d4440c90e`、`466bb29999d337e1b7c03d366a1ceaa12fa72238`。
+- 关联产物：`contracts/schemas/incremental-check.schema.json`、`contracts/schemas/delta-report.schema.json`、`contracts/examples/incremental-check/`、`docs/e2/ECHECKER_CONTRACT.md`、`docs/e2/ECHECKER_TO_MDFIXER.md`、`docs/e2/adr/0003-baseline-compatibility.md`。
+
 ## 后续记录模板
 
 每次使用 AI 产生或修改设计时补充：日期、使用者、任务、提示摘要、AI 建议、采纳/修改/拒绝理由、人工验证方式、关联提交 SHA。

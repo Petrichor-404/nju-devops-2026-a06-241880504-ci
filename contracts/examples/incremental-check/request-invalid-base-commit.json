@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "trace_id": "trace-inc-c1-003",
+  "idempotency_key": "incremental-c1-short-base-commit",
+  "job_type": "INCREMENTAL_CHECK",
+  "input": {
+    "base_commit": "c0abc123",
+    "repository": {
+      "url": "https://example.org/a06/sample.git",
+      "commit": "2222222222222222222222222222222222222222",
+      "subdirectory": "."
+    },
+    "runtime_environment": {
+      "configuration_id": "gcc-O0-linux-amd64",
+      "image": "example.org/a06/build-env:1.0",
+      "os": "linux",
+      "architecture": "amd64",
+      "tool_versions": {
+        "gcc": "13.2",
+        "make": "4.3"
+      }
+    },
+    "build": {
+      "clean": {
+        "argv": [
+          "make",
+          "clean"
+        ],
+        "working_directory": "."
+      },
+      "build": {
+        "argv": [
+          "make",
+          "-j1"
+        ],
+        "working_directory": "."
+      },
+      "verify": {
+        "argv": [
+          "./app"
+        ],
+        "working_directory": "."
+      }
+    },
+    "baseline": {
+      "commit": "1111111111111111111111111111111111111111",
+      "configuration_id": "gcc-O0-linux-amd64",
+      "actual_graph": {
+        "artifact_id": "actual-graph-c0-01",
+        "type": "ACTUAL_GRAPH",
+        "uri": "artifact://a06/c0/actual-graph.json",
+        "media_type": "application/json",
+        "producer_job_id": "job-full-c0-001",
+        "repository_commit": "1111111111111111111111111111111111111111",
+        "configuration_id": "gcc-O0-linux-amd64"
+      },
+      "error_report": {
+        "artifact_id": "error-report-c0-01",
+        "type": "ERROR_REPORT",
+        "uri": "artifact://a06/c0/error-report.json",
+        "media_type": "application/json",
+        "producer_job_id": "job-full-c0-001",
+        "repository_commit": "1111111111111111111111111111111111111111",
+        "configuration_id": "gcc-O0-linux-amd64"
+      }
+    },
+    "execution_policy": {
+      "timeout_seconds": 900,
+      "network": "NONE"
+    }
+  }
+}
