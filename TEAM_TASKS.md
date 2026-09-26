@@ -43,8 +43,8 @@
 - `contracts/schemas/full-check.schema.json`
 - `contracts/schemas/error-report.schema.json`
 - `contracts/examples/full-check/`
-- `docs/BUILDCHECKER_CONTRACT.md`
-- `docs/DRAFT_TO_BUILDCHECKER.md`
+- `docs/e2/BUILDCHECKER_CONTRACT.md`
+- `docs/e2/DRAFT_TO_BUILDCHECKER.md`
 
 任务：
 
@@ -109,4 +109,4 @@ git push -u origin <自己的分支>
 
 ## 与 B06 的边界
 
-A06 可以先提出 DRAFT 和 REPAIR 的接口草案，但最终字段需要 B06 确认。联系上 B06 后，由蔡利扬记录会议结论；王胜晟确认 DRAFT → BuildChecker，王自宽确认 EChecker → MDFixer。
+A06 可以先提出 DRAFT 和 REPAIR 的接口草案，但最终字段需要 B06 确认。联系上 B06 后，由蔡利扬记录结论；王胜晟确认 DRAFT → BuildChecker，王自宽确认 EChecker → MDFixer。

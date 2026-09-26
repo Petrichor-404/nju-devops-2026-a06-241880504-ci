@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gitee.com/yuisawe/nju-devops-2026-a06/raw/main/contracts/schemas/full-check.schema.json",
+  "title": "A06 BuildChecker FULL_CHECK Contract",
+  "description": "Request and asynchronous Job definitions for a clean-build dependency check.",
+  "$ref": "#/$defs/request",
+  "$defs": {
+    "input": {
+      "type": "object",
+      "required": ["repository", "runtime_environment", "build", "execution_policy"],
+      "properties": {
+        "repository": {
+          "$ref": "common.schema.json#/$defs/repository"
+        },
+        "runtime_environment": {
+          "allOf": [
+            { "$ref": "common.schema.json#/$defs/runtimeEnvironment" },
+            { "required": ["image"] }
+          ]
+        },
+        "build": {
+          "$ref": "common.schema.json#/$defs/buildSpec"
+        },
+        "execution_policy": {
+          "$ref": "common.schema.json#/$defs/executionPolicy"
+        }
+      },
+      "additionalProperties": false
+    },
+    "request": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/requestBase" },
+        {
+          "type": "object",
+          "required": ["job_type", "input"],
+          "properties": {
+            "job_type": { "const": "FULL_CHECK" },
+            "input": { "$ref": "#/$defs/input" }
+          }
+        }
+      ]
+    },
+    "actualGraphArtifact": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/artifactRef" },
+        { "required": ["configuration_id"], "properties": { "type": { "const": "ACTUAL_GRAPH" } } }
+      ]
+    },
+    "declaredGraphArtifact": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/artifactRef" },
+        { "required": ["configuration_id"], "properties": { "type": { "const": "DECLARED_GRAPH" } } }
+      ]
+    },
+    "errorReportArtifact": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/artifactRef" },
+        { "required": ["configuration_id"], "properties": { "type": { "const": "ERROR_REPORT" } } }
+      ]
+    },
+    "buildLogArtifact": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/artifactRef" },
+        { "required": ["configuration_id"], "properties": { "type": { "const": "BUILD_LOG" } } }
+      ]
+    },
+    "output": {
+      "type": "object",
+      "required": ["actual_graph", "declared_graph", "error_report", "finding_counts"],
+      "properties": {
+        "actual_graph": { "$ref": "#/$defs/actualGraphArtifact" },
+        "declared_graph": { "$ref": "#/$defs/declaredGraphArtifact" },
+        "error_report": { "$ref": "#/$defs/errorReportArtifact" },
+        "build_log": { "$ref": "#/$defs/buildLogArtifact" },
+        "finding_counts": {
+          "type": "object",
+          "required": ["missing", "redundant"],
+          "properties": {
+            "missing": { "type": "integer", "minimum": 0 },
+            "redundant": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "job": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/jobEnvelope" },
+        {
+          "type": "object",
+          "properties": {
+            "job_type": { "const": "FULL_CHECK" },
+            "input": { "$ref": "#/$defs/input" }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "SUCCEEDED" } }, "required": ["status"] },
+          "then": { "properties": { "output": { "$ref": "#/$defs/output" } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "TIMED_OUT" } }, "required": ["status"] },
+          "then": {
+            "properties": {
+              "error": {
+                "properties": { "code": { "const": "EXEC_4002" } }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

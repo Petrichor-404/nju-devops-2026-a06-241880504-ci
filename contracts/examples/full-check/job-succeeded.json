@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0.0",
+  "job_id": "job-full01",
+  "trace_id": "trace-full-001",
+  "job_type": "FULL_CHECK",
+  "created_at": "2026-09-21T02:00:00Z",
+  "updated_at": "2026-09-21T02:01:00Z",
+  "input": {
+    "repository": {
+      "url": "https://example.org/a06/sample.git",
+      "commit": "1111111111111111111111111111111111111111",
+      "subdirectory": "."
+    },
+    "runtime_environment": {
+      "configuration_id": "gcc-O0-linux-amd64",
+      "image": "example.org/a06/build-env:1.0",
+      "os": "linux",
+      "architecture": "amd64",
+      "tool_versions": {
+        "gcc": "13.2",
+        "make": "4.3"
+      }
+    },
+    "build": {
+      "clean": {
+        "argv": [
+          "make",
+          "clean"
+        ],
+        "working_directory": "."
+      },
+      "build": {
+        "argv": [
+          "make",
+          "-j1"
+        ],
+        "working_directory": "."
+      }
+    },
+    "execution_policy": {
+      "timeout_seconds": 600,
+      "network": "NONE"
+    }
+  },
+  "status": "SUCCEEDED",
+  "output": {
+    "actual_graph": {
+      "artifact_id": "actual-graph-full01",
+      "type": "ACTUAL_GRAPH",
+      "uri": "artifact://a06/full01/actual-graph.json",
+      "media_type": "application/json",
+      "producer_job_id": "job-full01",
+      "repository_commit": "1111111111111111111111111111111111111111",
+      "configuration_id": "gcc-O0-linux-amd64"
+    },
+    "declared_graph": {
+      "artifact_id": "declared-graph-full01",
+      "type": "DECLARED_GRAPH",
+      "uri": "artifact://a06/full01/declared-graph.json",
+      "media_type": "application/json",
+      "producer_job_id": "job-full01",
+      "repository_commit": "1111111111111111111111111111111111111111",
+      "configuration_id": "gcc-O0-linux-amd64"
+    },
+    "error_report": {
+      "artifact_id": "error-report-full01",
+      "type": "ERROR_REPORT",
+      "uri": "artifact://a06/full01/error-report.json",
+      "media_type": "application/json",
+      "producer_job_id": "job-full01",
+      "repository_commit": "1111111111111111111111111111111111111111",
+      "configuration_id": "gcc-O0-linux-amd64"
+    },
+    "finding_counts": {
+      "missing": 1,
+      "redundant": 1
+    }
+  }
+}

@@ -1,7 +1,10 @@
 __pycache__/
 *.pyc
 .venv/
+/.superpowers/
+/docs/superpowers/
 .idea/
 .vscode/
 work/
 evidence/local/
+/docs/e2/INTERFACE_CONTRACT_explain.md

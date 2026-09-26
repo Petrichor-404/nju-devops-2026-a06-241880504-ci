@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "job_id": "job-full02",
+  "trace_id": "trace-full-001",
+  "job_type": "FULL_CHECK",
+  "created_at": "2026-09-21T02:00:00Z",
+  "updated_at": "2026-09-21T02:01:00Z",
+  "input": {
+    "repository": {
+      "url": "https://example.org/a06/sample.git",
+      "commit": "1111111111111111111111111111111111111111",
+      "subdirectory": "."
+    },
+    "runtime_environment": {
+      "configuration_id": "gcc-O0-linux-amd64",
+      "image": "example.org/a06/build-env:1.0",
+      "os": "linux",
+      "architecture": "amd64",
+      "tool_versions": {
+        "gcc": "13.2",
+        "make": "4.3"
+      }
+    },
+    "build": {
+      "clean": {
+        "argv": [
+          "make",
+          "clean"
+        ],
+        "working_directory": "."
+      },
+      "build": {
+        "argv": [
+          "make",
+          "-j1"
+        ],
+        "working_directory": "."
+      }
+    },
+    "execution_policy": {
+      "timeout_seconds": 600,
+      "network": "NONE"
+    }
+  },
+  "status": "FAILED"
+}
