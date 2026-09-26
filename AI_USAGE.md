@@ -78,6 +78,17 @@
 - 关联提交：`159e2ccf93371ef1bb3cf1112b42745c2e8f44ff`、`d5758acbd36cf4d01c2c813cfeebfb5e81d3cddf`、`7ee8d39e389a898a685e43c3dc30235d4440c90e`、`466bb29999d337e1b7c03d366a1ceaa12fa72238`。
 - 关联产物：`contracts/schemas/incremental-check.schema.json`、`contracts/schemas/delta-report.schema.json`、`contracts/examples/incremental-check/`、`docs/e2/ECHECKER_CONTRACT.md`、`docs/e2/ECHECKER_TO_MDFIXER.md`、`docs/e2/adr/0003-baseline-compatibility.md`。
 
+## 记录 008：集成两位成员分支并建立仓库级校验入口
+
+- 日期：2026-09-26
+- 使用者：蔡利扬
+- 工具：OpenAI Codex
+- 任务：审查并合并 `feat/full-check-contract` 与 `feat/incremental-contract`，保留真实作者历史，解决共享记录冲突并建立 E2 统一校验命令。
+- AI 建议摘要：使用非压缩合并保留组员提交；在合并后的公共 Schema 上重新运行两套专项校验；统一入口默认执行可重复的离线检查，仅在 `--online` 时验证 B06 固定标签和远端产物。
+- 人工判断：采纳。冲突处理同时保留三位成员记录和已接受的 B06 REPAIR 基线；修正 BuildChecker 文档移动后的相对链接，不改写组员原始提交。
+- 验证方式：合并后的 FULL_CHECK 16 项、INCREMENTAL_CHECK 32 项检查全部通过；随后运行 `python scripts/validate.py` 与 `python scripts/validate.py --online` 做项目级回归。
+- 关联提交：`7e1f260488d053dd99ccde9a99d555d109c0a45a`、`9debd58e126907d5327740fbe111ddc0999c179b`；关联产物：`scripts/validate.py`、`requirements-dev.txt`、`CONTRIBUTIONS.md`。
+
 ## 后续记录模板
 
 每次使用 AI 产生或修改设计时补充：日期、使用者、任务、提示摘要、AI 建议、采纳/修改/拒绝理由、人工验证方式、关联提交 SHA。

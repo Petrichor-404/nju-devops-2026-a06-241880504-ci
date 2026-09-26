@@ -56,7 +56,8 @@ E2 只定义可执行、可验证的接口契约，不要求部署 HTTP 服务�
 - 王胜晟使用 `feat/full-check-contract`。
 - 王自宽使用 `feat/incremental-contract`。
 - 蔡利扬使用 `feat/common-contract`，并负责合并。
-- 每次合并前运行 `python scripts/validate.py`；校验脚本完成前，在合并请求中记录人工检查结果。
+- 每次合并前运行 `python scripts/validate.py`；需要同时检查 B06 固定标签和公开产物时运行 `python scripts/validate.py --online`。
+- 校验环境要求 Python 3.9 或更新版本；首次运行先执行 `python -m pip install -r requirements-dev.txt`。
 
 ## 配对组状态
 
