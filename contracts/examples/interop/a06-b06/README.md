@@ -27,3 +27,7 @@ B06 should reject a REPAIR request when:
 - the request repository commit differs from the report commit;
 - the request configuration differs from the report configuration;
 - the referenced report cannot be read.
+
+## B06 DRAFT → A06 FULL_CHECK
+
+B06 `e2-draft-contract-v3` is the accepted DRAFT environment baseline. Its immutable GHCR image, configuration and argv commands are mapped into a concrete A06 request in `full-check-from-draft-v3.json`. The accepted tag, resource hashes, image manifest and layer descriptors are locked in `contracts/baselines/b06-draft-e2-contract-v3.json`.

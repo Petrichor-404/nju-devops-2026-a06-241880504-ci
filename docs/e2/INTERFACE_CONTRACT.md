@@ -1,6 +1,6 @@
 # E2 公共接口契约
 
-状态：A06 提案 v1.0.0，等待 B06 评审。
+状态：A06/B06 E2 基线 v1.0.0；REPAIR 与 DRAFT 交接已分别通过固定标签确认。
 
 ## 1. 适用范围
 
@@ -78,7 +78,7 @@ QUEUED/RUNNING → CANCELLED
 }
 ```
 
-`artifact://` 的解析或下载方法必须由 A06/B06 共同确认。若改为 HTTP 下载地址，需要说明认证方式、有效期和无法访问时的错误行为。
+`artifact://` 的解析或下载方法必须由 A06/B06 共同确认。使用 HTTP 下载时，可增加 `encoding` 与 `read_method`，明确匿名 HTTPS URL、预期状态和响应媒体类型；文本产物统一使用 UTF-8。无法读取或完整性不符时返回 `ARTIFACT_6001`。
 
 ## 7. Finding 语义
 
@@ -104,9 +104,12 @@ QUEUED/RUNNING → CANCELLED
 - 接受 `MANUAL_REFERENCE` 和 `recheck: NOT_RUN` 对当前 E2 状态的诚实表达；
 - A06 独立联网检查 22/22 通过，补丁应用与增量行为验证通过。
 
-仍待后续 DRAFT 交接确认：
+2026-09-26，A06 接受 B06 固定标签 `e2-draft-contract-v3`（提交 `f20ea569a43da1b23a0c93af8c943d2f0c02176c`）作为 DRAFT → BuildChecker 联调基线：
 
-1. 产物使用共享目录、对象存储还是 HTTP 下载接口？
-2. DRAFT 返回镜像名称还是不可变镜像 digest？
-3. 构建与功能验证命令由请求方提供还是由 DRAFT 从 README 推断？
-4. Job 和 Artifact 的保存期限是多少？
+- Dockerfile 和日志通过匿名 GitHub Raw Artifact 交接；
+- 镜像通过不可变 GHCR digest 交接；
+- 请求和结果携带完整 configuration 与 argv 命令；
+- A06 独立验证五份 Raw Artifact 及 GHCR manifest、config、六个 layer；
+- DRAFT 输出到 FULL_CHECK 输入的字段转换固定在 ADR-0005 和互操作样例中。
+
+Artifact 与镜像目前没有服务级保存期限承诺；固定资源不可取得时必须显式失败，不能换用同名可变版本。

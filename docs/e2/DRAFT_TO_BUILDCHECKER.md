@@ -1,6 +1,6 @@
 # DRAFT → BuildChecker 环境交接提案
 
-状态：A06 的 E2 提案。A06 已评审 B06 `e2-contract-v1` 中的 DRAFT 样例，但因公共 Job 格式、功能输出、镜像可取得性和环境字段存在阻塞问题，依据 [`adr/0004-request-changes-b06-draft-contract.md`](adr/0004-request-changes-b06-draft-contract.md) 请求修订，尚未接受为联调基线。
+状态：已确认。A06 依据 [`adr/0005-accept-b06-draft-contract-v3.md`](adr/0005-accept-b06-draft-contract-v3.md) 接受 B06 `e2-draft-contract-v3` 作为 DRAFT → BuildChecker 联调基线；ADR-0004 保留为上一轮请求修改的历史记录。
 
 ## 1. A06 为什么需要 DRAFT
 
@@ -23,12 +23,12 @@ BuildChecker 必须在固定提交、固定构建配置和可运行环境中执�
 
 调用方应核对镜像可读取、仓库提交准确、配置编号与镜像条件相符，并明确项目根目录和 clean/build 命令。环境不可用应表现为系统错误，例如 `ENV_3001`；clean/build 执行失败应表现为 `EXEC_4001`，不能写入 MD/RD 报告。产物引用应记录生产它的 Job、仓库提交和构建配置。
 
-## 4. 与 B06 需要确认的决定
+## 4. v3 已确认的决定
 
-1. DRAFT 返回镜像名称、带 digest 的镜像引用，还是两者都返回？A06 当前要求 `image`，`image_digest` 可选。
-2. 由哪方提供并确认 clean/build 命令？工作目录相对于哪个项目根目录？
-3. DRAFT 的镜像、日志等产物是共享目录、对象存储还是 HTTP 下载？若使用 `artifact://`，双方怎样解析和读取？
-4. 镜像和日志的保存期限、访问权限及无法取得时的错误行为是什么？
-5. B06 如何证明镜像对应所声称的仓库提交和 `configuration_id`？
+1. DRAFT 返回 GHCR digest 固定引用；A06 同时填写 `runtime_environment.image` 和 `image_digest`。
+2. DRAFT 请求与成功输出都携带 clean/build/verify argv；A06 将其包装成 FULL_CHECK command 对象，工作目录 `.` 相对于 `repository.subdirectory`。
+3. Dockerfile 和日志通过匿名 GitHub Raw HTTPS Artifact 读取，包含 UTF-8、SHA-256 和大小；镜像通过匿名 GHCR 拉取。
+4. 无法取得固定镜像或 Artifact 时返回 `ENV_3001` 或 `ARTIFACT_6001`，不得退回可变标签。
+5. DRAFT 输出同时绑定完整仓库提交和 `configuration_id`；A06 已核对固定提交与标签中的 Dockerfile、Makefile、源码构建输入一致。
 
-得到 B06 的真实样例后，双方应更新此提案、专项 Schema 与样例，并把决定记录到 ADR。当前不能据此声称双方已经联调成功。
+具体转换结果见 `contracts/examples/interop/a06-b06/full-check-from-draft-v3.json`，锁定信息见 `contracts/baselines/b06-draft-e2-contract-v3.json`。

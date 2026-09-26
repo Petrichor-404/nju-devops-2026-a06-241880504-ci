@@ -16,6 +16,7 @@ CASES = [
     ("request", "request-invalid-job-type.json", False),
     ("request", "request-invalid-commit.json", False),
     ("request", "request-invalid-image.json", False),
+    ("request", "../interop/a06-b06/full-check-from-draft-v3.json", True),
     ("job", "job-queued.json", True),
     ("job", "job-succeeded.json", True),
     ("job", "job-failed.json", True),

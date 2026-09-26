@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "trace_id": "trace-full-from-draft-v3-001",
+  "idempotency_key": "full-from-draft-v3-001",
+  "job_type": "FULL_CHECK",
+  "input": {
+    "repository": {
+      "url": "https://github.com/smwy-cj/DevOps-Pro.git",
+      "commit": "6e976ba21184aa77071fa1861054e850232c0f11",
+      "subdirectory": "draft-baseline"
+    },
+    "runtime_environment": {
+      "configuration_id": "gcc-12.2.0-make-4.3-debian12-amd64",
+      "image": "ghcr.io/smwy-cj/devops-pro/draft-reference@sha256:b2dbfef36913f7322287f155650cea3f064d2986d414700e916f87404402d2c7",
+      "image_digest": "sha256:b2dbfef36913f7322287f155650cea3f064d2986d414700e916f87404402d2c7",
+      "os": "Debian GNU/Linux 12 (bookworm)",
+      "architecture": "amd64",
+      "tool_versions": {
+        "gcc": "12.2.0",
+        "make": "4.3"
+      }
+    },
+    "build": {
+      "clean": {
+        "argv": ["make", "clean"],
+        "working_directory": "."
+      },
+      "build": {
+        "argv": ["make"],
+        "working_directory": "."
+      },
+      "verify": {
+        "argv": ["./hello"],
+        "working_directory": "."
+      }
+    },
+    "execution_policy": {
+      "timeout_seconds": 600,
+      "network": "NONE"
+    }
+  }
+}

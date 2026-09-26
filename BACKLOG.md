@@ -15,10 +15,10 @@
 | E2-07 | P0 | 定义增量变化报告 | 王自宽 | `delta-report.schema.json` | 新增、消除、保持发现可区分 | DONE |
 | E2-08 | P0 | 实现契约校验 | 蔡利扬 | `scripts/validate.py` | 有效样例通过；错误 job_type、缺基线、配置不匹配被拒绝 | DONE |
 | E2-09A | P0 | 评审 B06 REPAIR 契约 | 蔡利扬 | 基线清单、ADR、独立校验 | REPAIR 请求、成功结果、拒绝结果和产物全部验证 | DONE |
-| E2-09B | P0 | 评审 B06 DRAFT 交接 | 蔡利扬、王胜晟 | DRAFT 输入输出样例与 ADR | 镜像、构建命令、验证命令和日志访问方式确认 | BLOCKED |
+| E2-09B | P0 | 评审 B06 DRAFT 交接 | 蔡利扬、王胜晟 | DRAFT 输入输出样例与 ADR | 镜像、构建命令、验证命令和日志访问方式确认 | DONE |
 | E2-10 | P1 | 整理个人贡献证据 | 全员 | CONTRIBUTIONS | 每人提交 SHA、作者、产物和验证结果可追溯 | DONE |
 
-E2-04 至 E2-07 的 `DONE` 指两套契约、样例和 ADR 已完成并通过专项校验，不表示 BuildChecker/EChecker 服务已经实现，也不表示 B06 已确认 DRAFT 或增量 MDFixer 交接。E2-08 的仓库级入口统一运行两套专项校验，并可用 `--online` 追加 B06 REPAIR 联网回归。E2-09B 已完成首轮评审，但因 ADR-0004 的五项问题等待 B06 发布修订标签。
+E2-04 至 E2-07 的 `DONE` 指两套契约、样例和 ADR 已完成并通过专项校验，不表示 BuildChecker/EChecker 服务已经实现，也不表示增量 MDFixer 交接已经确认。E2-08 的仓库级入口统一运行两套专项校验，并可用 `--online` 追加 B06 REPAIR 联网回归。E2-09B 已在 ADR-0005 接受 B06 `e2-draft-contract-v3`。
 
 ## E3：并行测试基线
 

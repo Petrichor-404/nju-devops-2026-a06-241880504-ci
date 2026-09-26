@@ -288,6 +288,51 @@
         "size_bytes": {
           "type": "integer",
           "minimum": 0
+        },
+        "encoding": {
+          "type": "string",
+          "const": "utf-8"
+        },
+        "read_method": {
+          "$ref": "#/$defs/artifactReadMethod"
+        }
+      },
+      "additionalProperties": false
+    },
+    "artifactReadMethod": {
+      "type": "object",
+      "required": [
+        "method",
+        "url",
+        "authentication",
+        "expected_status",
+        "response_media_type",
+        "encoding"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "const": "HTTPS_GET"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://.+"
+        },
+        "authentication": {
+          "type": "string",
+          "const": "NONE"
+        },
+        "expected_status": {
+          "type": "integer",
+          "const": 200
+        },
+        "response_media_type": {
+          "type": "string",
+          "minLength": 3
+        },
+        "encoding": {
+          "type": "string",
+          "const": "utf-8"
         }
       },
       "additionalProperties": false

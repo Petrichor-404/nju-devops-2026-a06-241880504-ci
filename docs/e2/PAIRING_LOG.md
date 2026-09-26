@@ -66,3 +66,24 @@ B06 的 `.gitattributes` 已固定 Patch、Artifact JSON 和日志使用 LF，�
 5. 日志缺少 Artifact 完整性和读取方法，实际 UTF-16LE 编码未声明。
 
 完整结论见 ADR-0004 与 `contracts/baselines/b06-draft-e2-contract-v1-review.json`。REPAIR 的接受结论不变。
+
+## 2026-09-26：A06 接受 B06 DRAFT v3
+
+- 固定标签：`e2-draft-contract-v3`
+- 标签提交：`f20ea569a43da1b23a0c93af8c943d2f0c02176c`
+- 固定源码提交：`6e976ba21184aa77071fa1861054e850232c0f11`
+- 固定镜像：`ghcr.io/smwy-cj/devops-pro/draft-reference@sha256:b2dbfef36913f7322287f155650cea3f064d2986d414700e916f87404402d2c7`
+- 决定：`ACCEPTED`
+
+### A06 复评结果
+
+1. 新鲜克隆后的 Python 与 PowerShell 离线校验均为 30/30；
+2. 五份 GitHub Raw Artifact 均为 HTTP 200，媒体类型、UTF-8、SHA-256 和大小一致；
+3. 匿名取得并校验 GHCR manifest、config 与六层镜像，共 7 个 blob、98,951,002 字节；平台为 `linux/amd64`；
+4. 请求、成功结果、失败结果均符合公共 `1.0.0` Job Schema；
+5. 源码、请求、结果和日志统一为 `hello DevOps`；
+6. configuration 和 argv 命令可确定性映射到 A06 FULL_CHECK，映射样例已纳入 A06 专项 Schema 校验。
+
+A06 评审主机没有 Docker CLI/daemon，故未在本机启动镜像；B06 的 GitHub Actions 运行 `36227553388` 已记录匿名按 digest 拉取和运行。A06 对 Registry 全部 blob 的独立校验已经覆盖镜像可取得性与完整性。
+
+完整结论见 ADR-0005 与 `contracts/baselines/b06-draft-e2-contract-v3.json`。ADR-0004 作为上一轮请求修改记录保留；REPAIR 基线继续使用 `e2-contract-v1`。

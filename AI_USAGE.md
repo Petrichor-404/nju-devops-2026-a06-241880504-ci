@@ -100,6 +100,17 @@
 - 验证方式：固定标签与提交可匿名克隆，九项 Raw 资源均返回 HTTP 200；A06 在 WSL2 执行 `make && ./hello` 得到 `hello DevOps`；对照公共 Schema 发现 DRAFT 文件未被 B06 校验器覆盖且结构不兼容；核对日志字节确认其为 UTF-16LE/CRLF。
 - 关联产物：`contracts/baselines/b06-draft-e2-contract-v1-review.json`、`docs/e2/adr/0004-request-changes-b06-draft-contract.md`、`docs/e2/PAIRING_LOG.md`。
 
+## 记录 010：复评并接受 B06 DRAFT v3
+
+- 日期：2026-09-26
+- 使用者：蔡利扬
+- 工具：OpenAI Codex
+- 任务：独立验证 B06 `e2-draft-contract-v3` 的 Schema、样例、Artifact、固定 GHCR 镜像及 DRAFT → FULL_CHECK 映射，并作最终接受决定。
+- AI 建议摘要：从全新标签克隆运行离线校验；逐字节核对所有 Raw Artifact；不依赖 Docker daemon，直接使用匿名 Registry API 校验 manifest、config 和全部 layer；用实际 FULL_CHECK 请求固化字段转换。
+- 人工判断：采纳并接受 v3。保留 A06 未在本机运行容器的事实，不把 WSL 无法连接 GitHub Raw 的环境差异误判为契约失败；五份 Raw 资源改由主机 HTTP 客户端独立核验。
+- 验证方式：Python 离线 30/30、PowerShell 离线 30/30；五份 Raw Artifact 全部 HTTP 200 且哈希/大小一致；GHCR 7 个 blob、98,951,002 字节全部通过；FULL_CHECK 映射样例通过 A06 Schema。
+- 关联产物：`contracts/baselines/b06-draft-e2-contract-v3.json`、`contracts/examples/interop/a06-b06/full-check-from-draft-v3.json`、`docs/e2/adr/0005-accept-b06-draft-contract-v3.md`。
+
 ## 后续记录模板
 
 每次使用 AI 产生或修改设计时补充：日期、使用者、任务、提示摘要、AI 建议、采纳/修改/拒绝理由、人工验证方式、关联提交 SHA。
