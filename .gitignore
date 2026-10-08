@@ -8,3 +8,11 @@ __pycache__/
 work/
 evidence/local/
 /docs/e2/INTERFACE_CONTRACT_explain.md
+
+# E4: secrets and local runtime files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.pytest_cache/

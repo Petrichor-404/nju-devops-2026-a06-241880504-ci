@@ -62,3 +62,12 @@ E2 只定义可执行、可验证的接口契约，不要求部署 HTTP 服务�
 ## 配对组状态
 
 配对组为 B06。双方已接受 `e2-contract-v1` 作为 REPAIR 联调基线，并接受 `e2-draft-contract-v3` 作为 DRAFT → BuildChecker 联调基线；固定提交、资源地址和 A06 独立验证结果分别见 `contracts/baselines/b06-repair-e2-contract-v1.json` 与 `contracts/baselines/b06-draft-e2-contract-v3.json`。
+
+
+## E4 可重复工程环境
+
+已加入课程实验包的 A-buildchecker 原版模板。E2/E3 内容继续保留。
+
+服务器准备好 Docker、Compose、buildx 后，每名组员在自己的学号目录克隆本仓库，设置本地 Git 身份，再执行 `make doctor` 和 `make all`。详细操作、预期结果和留证据规则见 [E4 操作说明](docs/e4/README.md)。
+
+仅在个人克隆中设置 `git config --local user.name <学号>` 和 `git config --local user.email <学号>@localhost`；运行证据保存在 `work/<时间>/`，不提交。A 组 E4 无需真实 API Key。
