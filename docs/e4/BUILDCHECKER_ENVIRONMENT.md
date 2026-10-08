@@ -43,8 +43,21 @@ make all
 | 工作 | 状态 |
 |---|---|
 | 正式 A 模板接入 | 完成 |
-| 正式模板服务器运行、假 Key 验证 | 待完成 |
+| 正式模板服务器运行、假 Key 验证 | 完成 |
 | 另一名组员重跑、结果对照 | 待完成 |
+
+## 2026-10-08 服务器运行
+
+- 个人目录：`/root/241880099/buildchecker`。
+- 源码 SHA：`6ead2b481d3e487e2b3da2939b18c930c76acceb`。
+- 命令：`make all`；退出码：0。
+- 成功证据：`work/20261008-185405/`，含 `run-record.json`、文件哈希和五步运行记录。
+- 结果：自检 problems 为空，3 项测试通过，冒烟 passed 为 true、app_output 为 1、config_h_opened 有记录，密钥扫描通过，镜像用户为 app。
+- 自检告警：CPU、内存、磁盘低于建议值，Docker registry_mirrors 为空。
+- 假 Key：`work/20261008-185405-key-negative/`，命中两条规则，make 退出码 2；清理后 `work/20261008-185405-key-clean/` 扫描通过，退出码 0。
+- 本地记录：`work/server-e4-20261008/`。
+
+另一名组员使用上述源码 SHA，在自己的学号目录克隆并设置本地身份，执行 `make all`。记录成功目录，对比 `toolchain.lock`、测试结论与冒烟的 passed、app_output、config_h_opened。
 
 ## 历史记录
 

@@ -35,6 +35,6 @@ E2-04 至 E2-07 的产物为契约、样例和 ADR，已通过专项校验。E2-
 | ID | 任务 | 产物 | 状态 |
 |---|---|---|---|
 | E4-BC-01 | 接入正式 A 模板 | BuildChecker 服务、Dockerfile、Compose、Makefile、依赖锁、环境脚本和样本 | DONE |
-| E4-BC-02 | 服务器构建、测试、冒烟 | env.json、build.log、image.json、toolchain.lock、test.log、smoke.json | TODO |
-| E4-BC-03 | 密钥检查与假 Key 验证 | secret-scan.txt、假 Key 检出与清理记录 | TODO |
+| E4-BC-02 | 服务器构建、测试、冒烟 | env.json、build.log、image.json、toolchain.lock、test.log、smoke.json | DONE |
+| E4-BC-03 | 密钥检查与假 Key 验证 | secret-scan.txt、假 Key 检出与清理记录 | DONE |
 | E4-BC-04 | 另一名组员重跑对照 | 同一源码 SHA、两人的成功证据目录、结果比较 | TODO |

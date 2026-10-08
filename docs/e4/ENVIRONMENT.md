@@ -16,6 +16,8 @@ BuildChecker 采用 `E4实验包/A-buildchecker` 正式模板。
 运行步骤与进度见 [BuildChecker 说明](BUILDCHECKER_ENVIRONMENT.md)。
 模板来源与文件哈希见 [TEMPLATE_SOURCE.json](TEMPLATE_SOURCE.json)。
 
+2026-10-08 服务器运行通过，源码 SHA 为 `6ead2b481d3e487e2b3da2939b18c930c76acceb`；成功证据目录为 `/root/241880099/buildchecker/work/20261008-185405/`。3 项测试、冒烟和密钥检查通过，假 Key 检出与清理完成；双人对照待完成。
+
 ## 历史实现
 
 `services/echecker/` 和根目录 `Dockerfile` 保留原 EChecker 实现。
