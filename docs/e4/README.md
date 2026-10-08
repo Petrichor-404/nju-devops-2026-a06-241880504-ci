@@ -35,3 +35,10 @@ make all
 - 新增 Python 依赖：写进 `requirements-dev.in`，执行 `make lock`，两个文件一起提交。
 - 密钥只放在 `.env`（权限 600），不提交、不进镜像、不打印到日志。
 - E4 每名组员各自在学号目录运行一次 `make all`，记录成功的 `work/<时间>/` 和所测源码 SHA，再与另一名组员对照。`work/` 默认不提交；E4 不要求个人创建分支、提交或合并。后续课程若要求提交原始证据，另按当时要求处理。
+
+
+## 阿里云 ECS 上的 Debian 下载源
+
+本组在阿里云 ECS 使用 `http://mirrors.cloud.aliyuncs.com/debian` 与对应的 `debian-security` 内网镜像，替换容器中速度较慢的 `deb.debian.org`。地址依据阿里云官方镜像说明：https://developer.aliyun.com/mirror/debian 。此域名适用于阿里云 ECS VPC 网络。
+
+Dockerfile 保留原有 Debian 发行版、组件和签名校验；Python 基础镜像 digest、Python 依赖锁文件、资源限制和测试逻辑保持一致。组员先 `git pull --ff-only`，确认相同源码 SHA，再运行 `make all`。实际系统工具版本仍记录在 `toolchain.lock` 中。
