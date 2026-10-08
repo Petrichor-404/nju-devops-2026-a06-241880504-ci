@@ -18,12 +18,26 @@
 | E2-09B | P0 | 评审 B06 DRAFT 交接 | 蔡利扬、王胜晟 | DRAFT 输入输出样例与 ADR | 镜像、构建命令、验证命令和日志访问方式确认 | DONE |
 | E2-10 | P1 | 整理个人贡献证据 | 全员 | CONTRIBUTIONS | 每人提交 SHA、作者、产物和验证结果可追溯 | DONE |
 
-E2-04 至 E2-07 的 `DONE` 指两套契约、样例和 ADR 已完成并通过专项校验，不表示 BuildChecker/EChecker 服务已经实现，也不表示增量 MDFixer 交接已经确认。E2-08 的仓库级入口统一运行两套专项校验，并可用 `--online` 追加 B06 REPAIR 联网回归。E2-09B 已在 ADR-0005 接受 B06 `e2-draft-contract-v3`。
+E2-04 至 E2-07 的产物为契约、样例和 ADR，已通过专项校验。E2-08 的仓库级入口统一运行两套专项校验，`--online` 追加 B06 REPAIR 联网回归。E2-09B 在 ADR-0005 接受 B06 `e2-draft-contract-v3`。
 
 ## E3：并行测试基线
 
 | ID | 优先级 | 任务 | 负责人 | 产物 | 验收条件 | 状态 |
 |---|---|---|---|---|---|---|
-| E3-01 | P1 | MD/RD 人工样本 | 王胜晟 | fixtures、人工报告 | config.h 为 MD，unused.h 为 RD，行为可复现 | TODO |
+| E3-01 | P1 | MD/RD 人工样本 | 王胜晟 | fixtures、人工报告 | config.h 为 MD，unused.h 为 RD，行为可复现 | DONE |
 | E3-02 | P1 | C0/C1/C2 增量样本 | 王自宽 | 三次真实提交、预期变化 | SHA、配置、增量与 clean 输出完整保存 | TODO |
 | E3-03 | P1 | 基线运行器与证据目录 | 蔡利扬 | 脚本、README、日志结构 | 新目录运行，不覆盖历史证据 | TODO |
+
+## E4：BuildChecker 环境接入（本分支）
+
+王胜晟基于王自宽增量分支的 E4 骨架接入 BuildChecker。
+
+| ID | 任务 | 产物 | 状态 |
+|---|---|---|---|
+| E4-BC-01 | BuildChecker CLI、镜像与 Compose 接入 | `services/buildchecker/`、参数化 Dockerfile、Compose service | DONE |
+| E4-BC-02 | 单元测试及 E3 真实构建/跟踪冒烟 | 13 项单元测试、原始 trace、程序输出 1 | DONE |
+| E4-BC-03 | 一键留证据、超时清理和失败退出码 | Makefile、容器运行器、环境与工具记录 | DONE |
+| E4-BC-04 | 密钥检查及假 Key 检出验证 | 三处扫描 PASS；假 Key 扫描 FAIL 且掩码处理 | DONE |
+| E4-BC-05 | 提交后重跑与组员对照 | 固定提交 SHA、结果比较 | TODO |
+
+验证环境为本机 WSL Docker；`env.json` 保存工作区状态和源码哈希。

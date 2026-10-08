@@ -34,5 +34,5 @@ B06 基于 A06 的固定 MISSING 报告完成了 REPAIR 请求、人工参考成
 
 - 后续 MDFixer 实现以该版本作为输入输出基线。
 - 任何字段或错误码变化都需要新标签和 ADR，不得移动 `e2-contract-v1`。
-- DRAFT 交接尚未因本 ADR 自动获得接受，需要单独评审。
+- DRAFT 交接单独评审。
 - B06 后续宜在 `.gitattributes` 增加 `*.sh text eol=lf`，以便 Windows+WSL 直接重跑 shell 脚本；该建议不阻塞本次接受。

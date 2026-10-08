@@ -8,3 +8,6 @@ __pycache__/
 work/
 evidence/local/
 /docs/e2/INTERFACE_CONTRACT_explain.md
+.env
+.env.local
+.pytest_cache/

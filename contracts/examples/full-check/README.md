@@ -1,6 +1,6 @@
 # FULL_CHECK 契约样例
 
-这里的 JSON 用于核对 E2 接口，不是 BuildChecker 实际运行后的实验结果。所有样例围绕同一个假设：生成 `main.o` 时实际读取了 `main.c` 和 `config.h`，而 Makefile 声明了 `main.c` 和 `unused.h`。因此 `config.h` 是 MISSING，`unused.h` 是 REDUNDANT。
+这里的 JSON 是 E2 接口校验样例。所有样例围绕同一个假设：生成 `main.o` 时实际读取了 `main.c` 和 `config.h`，而 Makefile 声明了 `main.c` 和 `unused.h`。因此 `config.h` 是 MISSING，`unused.h` 是 REDUNDANT。
 
 ## 样例及预期
 

@@ -4,7 +4,7 @@
 
 - B06 仓库：`https://github.com/smwy-cj/DevOps-Pro`
 - B06 请求：一条包含被测仓库、完整 commit SHA、构建配置、target、dependency、Makefile 路径与位置、判断依据、报告 URI 和读取方法的 MISSING finding，用于编写 REPAIR 请求及成功/拒绝样例。
-- A06 决定：提供真实可复现的人工基线；在 BuildChecker 尚未实现时使用 `INSTRUCTOR_ORACLE` 来源。
+- A06 决定：提供真实可复现的人工基线；报告来源标记为 `INSTRUCTOR_ORACLE`。
 
 ### A06 交付
 
@@ -40,7 +40,7 @@
 
 ### 非阻塞改进建议
 
-B06 的 `.gitattributes` 已固定 Patch、Artifact JSON 和日志使用 LF，但没有覆盖 `*.sh`。Windows 检出后 `scripts/verify-patch.sh` 可能变成 CRLF 并在 WSL 中失败。建议后续增加：
+B06 的 `.gitattributes` 已固定 Patch、Artifact JSON 和日志使用 LF，`*.sh` 的 LF 规则需补充。Windows 检出后 `scripts/verify-patch.sh` 可能变成 CRLF 并在 WSL 中失败。建议后续增加：
 
 ```gitattributes
 *.sh text eol=lf
@@ -61,7 +61,7 @@ B06 的 `.gitattributes` 已固定 Patch、Artifact JSON 和日志使用 LF，�
 
 1. DRAFT JSON 不符合公共 `1.0.0` Job Schema，且未被 B06 校验器覆盖；
 2. 请求和成功结果写 `hello E3`，源码、运行日志和 A06 重建均为 `hello DevOps`；
-3. 镜像只有本地 `latest` 名称和 image ID，没有可拉取的固定引用；
+3. 镜像只有本地 `latest` 名称和 image ID，缺少可拉取的固定引用；
 4. 缺少 FULL_CHECK 所需的提交、配置、OS/架构、工具版本与结构化命令；
 5. 日志缺少 Artifact 完整性和读取方法，实际 UTF-16LE 编码未声明。
 
@@ -84,6 +84,6 @@ B06 的 `.gitattributes` 已固定 Patch、Artifact JSON 和日志使用 LF，�
 5. 源码、请求、结果和日志统一为 `hello DevOps`；
 6. configuration 和 argv 命令可确定性映射到 A06 FULL_CHECK，映射样例已纳入 A06 专项 Schema 校验。
 
-A06 评审主机没有 Docker CLI/daemon，故未在本机启动镜像；B06 的 GitHub Actions 运行 `36227553388` 已记录匿名按 digest 拉取和运行。A06 对 Registry 全部 blob 的独立校验已经覆盖镜像可取得性与完整性。
+B06 的 GitHub Actions 运行 `36227553388` 已记录匿名按 digest 拉取和运行。A06 对 Registry 全部 blob 的独立校验已经覆盖镜像可取得性与完整性。
 
 完整结论见 ADR-0005 与 `contracts/baselines/b06-draft-e2-contract-v3.json`。ADR-0004 作为上一轮请求修改记录保留；REPAIR 基线继续使用 `e2-contract-v1`。

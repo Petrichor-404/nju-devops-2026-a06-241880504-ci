@@ -1,0 +1,11 @@
+# E4 服务镜像的开发/测试依赖。改这里之后执行 `make lock` 重新生成 requirements-dev.lock。
+#
+# 这里只放服务自己的测试依赖：镜像内只运行单元测试与冒烟测试，不需要契约校验工具。
+# jsonschema 与 referencing 属于仓库工具链（scripts/validate.py 与各样例校验器），
+# 仍写在 requirements-dev.txt 中，在宿主机上安装。
+#
+# 只保留纯 Python 依赖还有一个原因：含 C 扩展的包（如 jsonschema 依赖的 rpds-py）
+# 会按解释器版本解析到不同的 wheel 甚至不同版本，锁文件便无法同时用于 Python 3.10
+# 的宿主机与 Python 3.13 的镜像。实测记录见 evidence/e4/…/README.md。
+
+pytest>=8.2,<9

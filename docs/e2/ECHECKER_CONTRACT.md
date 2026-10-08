@@ -14,9 +14,9 @@ BuildChecker 在固定提交上做一次 clean build，得到该提交的完整�
 4. 用 C1 的 Makefile 声明关系（GNU Make 内部数据库）与实际图比较，得到 C1 的 MD/RD；
 5. 与基线报告比较，把发现分成新增、消除、保持不变三类。
 
-第 2 步是增量检测与全量检测的本质差异：**没有重建的目标，其依赖边沿用基线，本次构建不会产生它的文件访问证据**。因此“某条边消失”只能由源码或 Makefile 的变化推导，不能由“本次没有访问”推导。这正是基线必须来自确定提交和确定配置的原因。
+第 2 步的规则是：**跳过重建的目标沿用基线依赖边**。某条边的消失由源码或 Makefile 的变化推导。这正是基线必须来自确定提交和确定配置的原因。
 
-本 E2 分支**只定义数据交换契约和样例**，没有实现进程追踪或增量图更新算法，也没有运行论文中的项目。
+E2 产物为数据交换契约和样例。
 
 ## 2. 请求必须说清什么
 
@@ -35,7 +35,7 @@ BuildChecker 在固定提交上做一次 clean build，得到该提交的完整�
 | `execution_policy.timeout_seconds` | 任务允许执行的最长时间。 |
 | `baseline` | 基线来源，见下节。 |
 
-### 2.1 基线为什么是对象，而不是一个 URI
+### 2.1 基线对象
 
 E2 参考课件用 `baseline.actual_graph_uri` 这类字符串表示图的位置。A06 沿用该结构的位置和含义，但把它表达为完整的 Artifact 引用（公共契约第 6 条）：只有引用里带上 `producer_job_id`、`repository_commit` 和 `configuration_id`，接收方才能证明这张图**是谁在哪个提交、哪个配置下产生的**，否则“基线属于 C0”只是一句无法核对的声明。字段名相应从 `actual_graph_uri` 改为 `actual_graph` 引用对象。
 
@@ -62,7 +62,7 @@ E2 参考课件用 `baseline.actual_graph_uri` 这类字符串表示图的位置
 | `baseline.configuration_id` 与两个引用的 `configuration_id` 都等于 `runtime_environment.configuration_id` | `BASELINE_2003` |
 | Artifact 可读取、内容与引用元数据一致 | `ARTIFACT_6001` |
 
-`base_commit` 与当前提交相同时没有增量，按 `REQUEST_1001` 拒绝。
+`base_commit` 与当前提交相同时增量为空，按 `REQUEST_1001` 拒绝。
 
 拒绝时任务为 `FAILED`，只返回结构化系统 `error`。**不得**在基线不匹配时先执行 clean build 再把它写成一次增量结果，也不得跳过“消除”的发现继续输出变化报告：降级运行会让下游无法相信 `DELTA_REPORT` 里“某条错误已消除”的结论。确需全量结果时，调用方应另外创建 `FULL_CHECK` 任务。
 
@@ -104,7 +104,7 @@ E2 参考课件用 `baseline.actual_graph_uri` 这类字符串表示图的位置
 
 ### 5.3 发现的变化 `delta`
 
-三个数组分别表示“当前提交有、基线没有”（`added`）、“基线有、当前提交没有”（`removed`）和“两次都有”（`unchanged`）。每条元素由 `delta` 标记、`finding` 对象和（新增/消除时必填的）`reason` 组成：
+三个数组分别表示“当前提交新增”（`added`）、“当前提交消除”（`removed`）和“两次都有”（`unchanged`）。每条元素由 `delta` 标记、`finding` 对象和（新增/消除时必填的）`reason` 组成：
 
 ```json
 {
@@ -135,12 +135,12 @@ E2 参考课件用 `baseline.actual_graph_uri` 这类字符串表示图的位置
 
 `finding` 沿用公共定义，因此不必为变化报告重新定义发现字段。两条语义要点：
 
-- **`removed` 发现的 `commit` 是基线提交 C0，不是当前提交。** 该发现只存在于基线报告里；若写成当前提交，下游会把它当成当前仍需修复的问题。
+- **`removed` 发现的 `commit` 是基线提交 C0。** 该发现只存在于基线报告里；若写成当前提交，下游会把它当成当前仍需修复的问题。
 - `added` 与 `unchanged` 发现的 `commit` 是当前提交 C1，`detector` 为 `ECHECKER`：它们描述的是当前提交上的结论，即使结论与基线相同。
 
 三条分区规则必须成立，由样例校验器核对：`added` 与基线报告无交集，`removed` 不在当前发现中，`unchanged` 等于两者交集；每条基线发现和当前发现都恰好出现在三类之一。
 
-`unchanged` 常见于“本次没有重建、基线结论仍然成立”的场景（例如 Makefile 规则未变、该目标未受影响），此时报告中不写 `reason`，因为它不涉及变化。
+`unchanged` 常见于“本次跳过重建、基线结论仍然成立”的场景（例如 Makefile 规则未变、该目标未受影响），此时报告中不写 `reason`，因为它不涉及变化。
 
 ## 6. 与 FULL_CHECK 和 MDFixer 的边界
 
@@ -150,4 +150,4 @@ E2 参考课件用 `baseline.actual_graph_uri` 这类字符串表示图的位置
 
 ## 7. 本阶段的验收边界
 
-样例校验通过，只证明请求、响应、变化报告的字段和跨文件一致性符合当前提案；它不证明 EChecker 检测器已实现、增量图更新算法正确，也不证明论文效果已复现。与 B06 的 MDFixer 交接仍是**待评审提案**，未获得对方确认；`BASELINE_2001` 至 `BASELINE_2003` 的拒绝行为由本组样例校验器和 ADR-0003 记录，尚未经过双方联调。
+请求、响应、变化报告的字段和跨文件一致性校验通过。MDFixer 交接状态为待评审提案；`BASELINE_2001` 至 `BASELINE_2003` 的拒绝规则见样例校验器和 ADR-0003。

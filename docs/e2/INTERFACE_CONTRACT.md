@@ -10,7 +10,7 @@
 
 1. 所有仓库版本必须使用 40 位小写 Git commit SHA，不接受分支名、标签或短 SHA。
 2. 检测结果必须绑定 `repository_commit` 和 `configuration_id`；不同构建配置的图不可直接比较。
-3. `MISSING`、`REDUNDANT` 是成功分析产生的 finding，不是系统执行失败。
+3. `MISSING`、`REDUNDANT` 是成功分析产生的 finding；执行失败使用系统 error。
 4. 大图、日志、Patch 和 Dockerfile 使用 Artifact 引用传递，不直接塞入 Job 响应。
 5. 产物必须记录 `producer_job_id`；建议同时提供 SHA-256 完整性校验。
 6. REPAIR 只消费当前提交上的 `MISSING` finding；遇到 `REDUNDANT` 必须拒绝。
@@ -82,7 +82,7 @@ QUEUED/RUNNING → CANCELLED
 
 ## 7. Finding 语义
 
-- `MISSING`：目标构建时实际需要某依赖，但声明图没有这条边。
+- `MISSING`：目标构建时实际需要某依赖，声明图遗漏该边。
 - `REDUNDANT`：声明图存在依赖边，但当前提交和配置下的实际执行不需要它。
 - 每条 finding 至少包含目标、依赖、提交、配置、检测器和一条证据。
 - `INSTRUCTOR_ORACLE` 只能用于人工测试基线，不可计作工具自动检测结果。
@@ -112,4 +112,4 @@ QUEUED/RUNNING → CANCELLED
 - A06 独立验证五份 Raw Artifact 及 GHCR manifest、config、六个 layer；
 - DRAFT 输出到 FULL_CHECK 输入的字段转换固定在 ADR-0005 和互操作样例中。
 
-Artifact 与镜像目前没有服务级保存期限承诺；固定资源不可取得时必须显式失败，不能换用同名可变版本。
+Artifact 与镜像的服务级保存期限待约定；固定资源不可取得时必须显式失败，不能换用同名可变版本。

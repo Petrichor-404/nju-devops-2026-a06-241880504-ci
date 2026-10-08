@@ -1,0 +1,68 @@
+time="2026-10-08T15:37:15+08:00" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+ Image e4-buildchecker:241880099 Building 
+ Image e4-buildchecker:241880099 Building 
+Sending build context to Docker daemon  58.32kB
+Step 1/18 : ARG BASE_IMAGE=python:3.13-slim@sha256:bf44cdfcb76cd3b41e879bc058fc37ec5872002ccfde7fcb765e218cde0cd79c
+Step 2/18 : FROM ${BASE_IMAGE}
+ ---> bf44cdfcb76c
+Step 3/18 : ARG SERVICE=echecker
+ ---> Using cache
+ ---> 1600ee7e85c9
+Step 4/18 : RUN apt-get update  && apt-get install -y --no-install-recommends       gcc make libc6-dev strace git ca-certificates  && rm -rf /var/lib/apt/lists/*  && dpkg-query -W -f='${Package}=${Version}\n'       gcc make libc6-dev strace git       > /opt/toolchain.lock
+ ---> Using cache
+ ---> 6fb6f86b0623
+Step 5/18 : COPY requirements-dev.lock /tmp/requirements-dev.lock
+ ---> Using cache
+ ---> edb3e040c0fd
+Step 6/18 : RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements-dev.lock  && rm -f /tmp/requirements-dev.lock
+ ---> Using cache
+ ---> 78792ecfdc77
+Step 7/18 : RUN useradd --uid 10001 --create-home app  && install -d -o app -g app /app
+ ---> Using cache
+ ---> 4f2d7f2484ab
+Step 8/18 : COPY --chown=app:app services/${SERVICE}/ /app/
+ ---> Using cache
+ ---> e7403811ad03
+Step 9/18 : COPY --chown=app:app contracts/examples/incremental-check/ /contracts/examples/incremental-check/
+ ---> Using cache
+ ---> 63610a2e2c2d
+Step 10/18 : COPY --chown=app:app experiments/e3/fixtures/md-rd/ /fixtures/md-rd/
+ ---> Using cache
+ ---> d605f3575902
+Step 11/18 : COPY scripts/secret_scan.py /scripts/secret_scan.py
+ ---> Using cache
+ ---> 2168a104551b
+Step 12/18 : COPY scripts/run_container.py /scripts/run_container.py
+ ---> 06bff12b9c18
+Step 13/18 : WORKDIR /app
+ ---> Running in f3112333f255
+ ---> Removed intermediate container f3112333f255
+ ---> e9754f592c28
+Step 14/18 : USER app
+ ---> Running in ab8d1c75c863
+ ---> Removed intermediate container ab8d1c75c863
+ ---> a8c357757999
+Step 15/18 : ENV PYTHONPATH=/app
+ ---> Running in d437b07e22c9
+ ---> Removed intermediate container d437b07e22c9
+ ---> 5c0a0cc2d858
+Step 16/18 : ENV E4_SERVICE=${SERVICE}
+ ---> Running in ad075ef24a41
+ ---> Removed intermediate container ad075ef24a41
+ ---> 2613ca938137
+Step 17/18 : CMD ["python", "-c", "import os,runpy,sys; service=os.environ['E4_SERVICE']; sys.argv=['buildchecker','info'] if service == 'buildchecker' else ['echecker.smoke']; runpy.run_module('buildchecker.cli' if service == 'buildchecker' else 'echecker.smoke', run_name='__main__')"]
+ ---> Running in 93cdac647bde
+ ---> Removed intermediate container 93cdac647bde
+ ---> c930cee80e6d
+Step 18/18 : LABEL com.docker.compose.image.builder=classic
+ ---> Running in 44eff889092b
+ ---> Removed intermediate container 44eff889092b
+ ---> 39daa8307224
+Successfully built 39daa8307224
+Successfully tagged e4-buildchecker:241880099
+ Image e4-buildchecker:241880099 Built 
+ Image e4-buildchecker:241880099 Built 
+image id: sha256:39daa83072241e1e1508a942db51da694810b76adbf3f529965d0dbc95ad90c9
+repo digests: e4-buildchecker@sha256:39daa83072241e1e1508a942db51da694810b76adbf3f529965d0dbc95ad90c9
+size bytes: 159874737
+config user: app

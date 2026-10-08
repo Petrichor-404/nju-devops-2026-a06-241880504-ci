@@ -52,6 +52,8 @@ E2 只定义可执行、可验证的接口契约，不要求部署 HTTP 服务�
 
 ## Git 协作
 
+E4 BuildChecker 入口：`make SERVICE=buildchecker STUDENT_ID=<学号> all`（Linux、Docker 与 Compose）。采用增量分支已有骨架，新增真实 E3 构建/跟踪冒烟；运行步骤和结果见 [`docs/e4/BUILDCHECKER_ENVIRONMENT.md`](docs/e4/BUILDCHECKER_ENVIRONMENT.md)。
+
 - `main` 只接收经过检查的内容。
 - 王胜晟使用 `feat/full-check-contract`。
 - 王自宽使用 `feat/incremental-contract`。

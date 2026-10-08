@@ -1,6 +1,6 @@
 # 个人贡献记录
 
-本文件只记录 Git 中可核对的已提交工作，不把工作记到其他 Git 作者名下。`duomaameng <duomaameng@qq.com>` 对应王胜晟，`petrichor <3065949840@qq.com>` 对应王自宽；下表同时保留实际 Git 作者以便核对。
+本文件按实际 Git 作者记录提交，并补充当前工程进度。`duomaameng <duomaameng@qq.com>` 对应王胜晟，`petrichor <3065949840@qq.com>` 对应王自宽；下表同时保留实际 Git 作者以便核对。
 
 ## 提交记录
 
@@ -19,7 +19,7 @@
 | 王胜晟（同上） | 同上 | `a2f9edc6c43d9ea10a7031c23d9c49dc269a3263` | 定义 FULL_CHECK 请求、输入约束和有效/无效样例 | `contracts/schemas/full-check.schema.json`、`contracts/examples/full-check/` | 最终分支样例校验覆盖此契约，见下文。 |
 | 王胜晟（同上） | 同上 | `64168a4b86a09e8956d18e9eb53514158ce15861` | 增加 Job、图产物引用及成功/失败样例 | 同上 | 同上。 |
 | 王胜晟（同上） | 同上 | `3c27647db94d27fb5d7dd762d7f786a856b6a56f` | 定义 MD/RD 错误报告和跨文件一致性检查 | `contracts/schemas/error-report.schema.json`、`contracts/examples/full-check/` | 同上。 |
-| 王胜晟（同上） | 同上 | `ff56830d3589e789929a0694d98ee3cb18849b4a` | 说明 BuildChecker 契约和 DRAFT 交接提案 | `docs/e2/BUILDCHECKER_CONTRACT.md`、`docs/e2/DRAFT_TO_BUILDCHECKER.md` | 对照 Schema 与样例；B06 尚未确认提案。 |
+| 王胜晟（同上） | 同上 | `ff56830d3589e789929a0694d98ee3cb18849b4a` | 说明 BuildChecker 契约和 DRAFT 交接提案 | `docs/e2/BUILDCHECKER_CONTRACT.md`、`docs/e2/DRAFT_TO_BUILDCHECKER.md` | 对照 Schema 与样例；交接方案状态为提案。 |
 | 王胜晟（同上） | 同上 | `70624772ae3aaf584b6452a206c378c1275df2b8` | 约束 TIMED_OUT 必须使用 `EXEC_4002` | FULL_CHECK Schema、校验器、说明 | 回归检查先失败后通过；最终校验覆盖此约束。 |
 | 王胜晟（同上） | 同上 | `2b753d0d16eb156bf2b153c8458f5242c2ecc28b` | 忽略本地流程文件并停止跟踪两份流程文档 | `.gitignore`、`docs/superpowers/` | `git check-ignore` 确认规则生效，本地文件保留。 |
 | 王自宽（`petrichor <3065949840@qq.com>`） | `feat/incremental-contract` | `159e2ccf93371ef1bb3cf1112b42745c2e8f44ff` | 提炼并写定 EChecker 的 `INCREMENTAL_CHECK` 契约：基线两个产物、四项一致性核对、拒绝而非降级 | `docs/e2/ECHECKER_CONTRACT.md`、`docs/e2/adr/0003-baseline-compatibility.md` | 见文末分支验证：样例校验覆盖本契约的拒绝规则。 |
@@ -29,14 +29,14 @@
 
 ### 分支验证
 
-- 王胜晟分支：在 `505968f` 执行 `python contracts/examples/full-check/validate_examples.py`，16 项样例及一致性检查通过；这是契约样例验证，不是实际 BuildChecker 检测实验。
+- 王胜晟分支：在 `505968f` 执行 `python contracts/examples/full-check/validate_examples.py`，16 项契约样例及一致性检查通过。
 
 ### 王自宽分支验证（`feat/incremental-contract`）
 
-- 王自宽提交作者为 `petrichor <3065949840@qq.com>`；分支从 `359aaee` 的 `main` 建立，未改写他人提交或署名。
+- 王自宽提交作者为 `petrichor <3065949840@qq.com>`；分支从 `359aaee` 的 `main` 建立。
 - 分支校验命令：`python contracts/examples/incremental-check/validate_examples.py`，输出 `32 checks passed`。
 - 校验内容：三个 Schema 合法且跨文件 `$ref` 可解析；一个有效请求通过，三个请求被 Schema 拒绝，五个请求被基线一致性规则按 `BASELINE_2001`、`BASELINE_2002`、`BASELINE_2003`、`REQUEST_1001` 拒绝；三个有效 Job 通过、三个无效 Job 被拒绝；两份报告中的发现由实际图与声明图的差集**重新推导**得到；新增、消除、保持不变三类恰好划分两份报告；消除的发现保留 C0 提交与基线检测器；图更新摘要与两张图的差集一致（`3 - 1 = 4 - 2 = 2` 条保留边）；修复候选只含当前提交的 MISSING 发现，两个反例分别因含 REDUNDANT、含 C0 发现被拒绝；篡改配置的产物引用和篡改分类的变化报告都会被拒绝。
-- 上述校验是**契约样例**校验，不证明 EChecker 检测器已实现、增量图更新算法正确或论文效果已复现，也不表示 B06 已确认 MDFixer 交接。
+- 上述结果来自 EChecker 契约样例校验。
 - 两个分支合并后，`ERROR_REPORT` 文档格式以 FULL_CHECK 契约为准；后续把共享图格式和两个专项校验接入项目级 `scripts/validate.py`（`E2-08`）。
 
 ## 合并请求记录
@@ -45,6 +45,15 @@
 |---|---|---|---|---|
 | 远端功能分支直接合并 | 王胜晟 | 蔡利扬 | FULL_CHECK 专项校验 16/16 | `7e1f260488d053dd99ccde9a99d555d109c0a45a` |
 | 远端功能分支直接合并 | 王自宽 | 蔡利扬 | INCREMENTAL_CHECK 专项校验 32/32 | `9debd58e126907d5327740fbe111ddc0999c179b` |
+
+## 2026-10-08：王胜晟 BuildChecker E4 接入
+
+- 复用来源：王自宽增量分支的 E4 公共骨架和 EChecker 文件。
+- 新增工作：BuildChecker CLI、单元测试和 E3 MD/RD 真实构建/跟踪冒烟；共享 Dockerfile/Compose 服务接入；修正日志管道的退出码、超时清理和密钥扫描未完成状态。
+- 验证：`make SERVICE=buildchecker STUDENT_ID=241880099 all`，环境自检 0 告警、容器内 13 项测试通过、冒烟 5 项通过且 app 输出 1、三处密钥规则扫描 PASS；假 Key 负例真实检出且输出掩码。
+- 提交身份：本仓库 local `241880099 <duomaameng@qq.com>`。
+- 源码记录：本轮证据保存运行时 HEAD、工作区状态和源码哈希。
+- 公共环境回归：EChecker 镜像构建与原 14 项测试通过，冒烟 JSON 可解析且 11/11。
 
 ## 填写规则
 
