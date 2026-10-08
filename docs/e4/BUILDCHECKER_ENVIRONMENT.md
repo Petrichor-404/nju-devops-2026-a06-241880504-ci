@@ -31,6 +31,7 @@ make all
 ## 服务环境
 
 - Dockerfile：`services/buildchecker/Dockerfile`，基础镜像通过镜像站按 digest 固定。
+- 服务器适配：Debian 软件包源使用 `https://mirrors.aliyun.com`，基础镜像 digest 和 Python 依赖锁沿用模板。
 - 依赖：`requirements-dev.in`、`requirements-dev.lock`，安装使用 `--require-hashes`。
 - Compose：app 用户、断网、2 CPU、1 GiB 内存、256 进程、SYS_PTRACE、禁止提权。
 - 样本：`fixtures/md-rd/`，实验包提供的 E3 冒烟样本。
