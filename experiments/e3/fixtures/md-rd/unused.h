@@ -1,0 +1,1 @@
+/* This header is declared in Makefile but never included by main.c. */
