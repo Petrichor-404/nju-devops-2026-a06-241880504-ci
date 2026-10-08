@@ -121,6 +121,13 @@
 - 关联产物：`docs/e4/BUILDCHECKER_ENVIRONMENT.md`、`services/buildchecker/`、本轮 `evidence/e4/`。
 - 共享环境回归：EChecker 镜像构建成功、原测试 14 passed、合法 JSON 冒烟 11/11。
 
+## 记录 012：2026-10-08 改用正式 E4 实验包
+
+- 使用者：王胜晟（241880099）；工具：OpenAI Codex。
+- 人工决定：采用 `E4实验包/A-buildchecker`。
+- 修改：接入正式 BuildChecker 服务、样本和环境文件，更新运行说明、任务进度及来源哈希。
+- 进度：模板接入完成；服务器运行、假 Key 验证和双人对照待完成。
+
 ## 后续记录模板
 
 每次使用 AI 产生或修改设计时补充：日期、使用者、任务、提示摘要、AI 建议、采纳/修改/拒绝理由、人工验证方式、关联提交 SHA。

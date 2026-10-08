@@ -1,58 +1,24 @@
-"""Failure/evidence behavior of the E4 entrypoint; no mock detector tests."""
-
-import json
-from pathlib import Path
-
-import pytest
-
-from buildchecker import cli
-from buildchecker import smoke as smoke_module
+"""E4 骨架的单元测试。E5/E6 实现方法后，在这里继续添加测试。"""
+from buildchecker import __version__
+from buildchecker.cli import build_parser, main
+from buildchecker.smoke import files_opened
 
 
-def test_cli_failure_returns_nonzero(monkeypatch, tmp_path, capsys):
-    monkeypatch.setattr(cli, "smoke", lambda *args: {"status": "FAILED", "error": "build exited 2"})
-    assert cli.main(["smoke", "--output", str(tmp_path / "new")]) == 1
-    assert json.loads(capsys.readouterr().out)["error"] == "build exited 2"
+def test_version(capsys):
+    assert main(["version"]) == 0
+    assert capsys.readouterr().out.strip() == f"buildchecker {__version__}"
 
 
-@pytest.mark.parametrize("deadline", ["0", "-1", "nan", "inf"])
-def test_nonpositive_deadline_rejected_before_running(monkeypatch, tmp_path, deadline):
-    def unexpected(*args):
-        raise AssertionError("invalid deadline reached smoke")
-    monkeypatch.setattr(cli, "smoke", unexpected)
-    with pytest.raises(SystemExit) as exc:
-        cli.main(["smoke", "--output", str(tmp_path / "new"), "--timeout", deadline])
-    assert exc.value.code == 2
+def test_smoke_default_fixture():
+    assert build_parser().parse_args(["smoke"]).fixture == "fixtures/md-rd"
 
 
-def test_existing_evidence_is_preserved(tmp_path):
-    marker = tmp_path / "smoke.json"
-    marker.write_text("previous run", encoding="utf-8")
-    with pytest.raises(FileExistsError):
-        smoke_module.smoke(tmp_path)
-    assert marker.read_text(encoding="utf-8") == "previous run"
-
-
-def test_missing_fixture_preserves_failure_report(tmp_path):
-    output = tmp_path / "evidence"
-    report = smoke_module.smoke(output, tmp_path / "missing")
-    assert report["status"] == "FAILED"
-    assert report["detector_implemented"] is False
-    assert json.loads((output / "smoke.json").read_text())["error"]
-
-
-def test_failed_command_is_recorded(monkeypatch, tmp_path):
-    source = tmp_path / "fixture"
-    source.mkdir()
-    for name in ("main.c", "config.h", "unused.h", "Makefile", "oracle.json"):
-        (source / name).write_text("fixture", encoding="utf-8")
-    class FailedProcess:
-        def __init__(self, *args, **kwargs):
-            pass
-        def wait(self, timeout):
-            return 2
-    monkeypatch.setattr(smoke_module.subprocess, "Popen", FailedProcess)
-    report = smoke_module.smoke(tmp_path / "evidence", source)
-    assert report["status"] == "FAILED"
-    assert report["commands"][0]["exit_code"] == 2
-    assert report["error"] == "make-version exited 2"
+def test_files_opened_matches_relative_and_absolute_paths():
+    trace = "\n".join([
+        '101 openat(AT_FDCWD, "config.h", O_RDONLY|O_NOCTTY) = 4',
+        '101 openat(AT_FDCWD, "/tmp/x/config.h", O_RDONLY) = 5',
+        '101 newfstatat(AT_FDCWD, "unused.h", {st_mode=S_IFREG|0644, ...}, 0) = 0',
+        '101 openat(AT_FDCWD, "myconfig.h", O_RDONLY) = 6',
+    ])
+    assert len(files_opened(trace, "config.h")) == 2
+    assert files_opened(trace, "unused.h") == []

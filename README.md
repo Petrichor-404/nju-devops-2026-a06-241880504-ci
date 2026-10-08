@@ -33,7 +33,7 @@ contracts/              接口 Schema、OpenAPI 和有效/无效样例
 docs/e2/                E2 设计文档、ADR、配对组交接记录
 docs/e3/                E3 测试基线文档
 experiments/e3/         可复现实验样本和脚本
-services/build-checker/ 后续 BuildChecker 实现
+services/buildchecker/  BuildChecker 服务与 E4 镜像
 services/echecker/      后续 EChecker 实现
 scripts/                契约及项目级校验脚本
 evidence/               可提交的验证证据；本地临时证据不入库
@@ -52,7 +52,7 @@ E2 只定义可执行、可验证的接口契约，不要求部署 HTTP 服务�
 
 ## Git 协作
 
-E4 BuildChecker 入口：`make SERVICE=buildchecker STUDENT_ID=<学号> all`（Linux、Docker 与 Compose）。采用增量分支已有骨架，新增真实 E3 构建/跟踪冒烟；运行步骤和结果见 [`docs/e4/BUILDCHECKER_ENVIRONMENT.md`](docs/e4/BUILDCHECKER_ENVIRONMENT.md)。
+E4 BuildChecker 使用 `E4实验包/A-buildchecker` 正式模板。在小组服务器的个人克隆中设置学号 Git 身份后执行 `make all`；操作步骤和进度见 [`docs/e4/BUILDCHECKER_ENVIRONMENT.md`](docs/e4/BUILDCHECKER_ENVIRONMENT.md)。
 
 - `main` 只接收经过检查的内容。
 - 王胜晟使用 `feat/full-check-contract`。

@@ -28,16 +28,13 @@ E2-04 至 E2-07 的产物为契约、样例和 ADR，已通过专项校验。E2-
 | E3-02 | P1 | C0/C1/C2 增量样本 | 王自宽 | 三次真实提交、预期变化 | SHA、配置、增量与 clean 输出完整保存 | TODO |
 | E3-03 | P1 | 基线运行器与证据目录 | 蔡利扬 | 脚本、README、日志结构 | 新目录运行，不覆盖历史证据 | TODO |
 
-## E4：BuildChecker 环境接入（本分支）
+## E4：BuildChecker 正式模板接入（本分支）
 
-王胜晟基于王自宽增量分支的 E4 骨架接入 BuildChecker。
+来源：`E4实验包/A-buildchecker`。
 
 | ID | 任务 | 产物 | 状态 |
 |---|---|---|---|
-| E4-BC-01 | BuildChecker CLI、镜像与 Compose 接入 | `services/buildchecker/`、参数化 Dockerfile、Compose service | DONE |
-| E4-BC-02 | 单元测试及 E3 真实构建/跟踪冒烟 | 13 项单元测试、原始 trace、程序输出 1 | DONE |
-| E4-BC-03 | 一键留证据、超时清理和失败退出码 | Makefile、容器运行器、环境与工具记录 | DONE |
-| E4-BC-04 | 密钥检查及假 Key 检出验证 | 三处扫描 PASS；假 Key 扫描 FAIL 且掩码处理 | DONE |
-| E4-BC-05 | 提交后重跑与组员对照 | 固定提交 SHA、结果比较 | TODO |
-
-验证环境为本机 WSL Docker；`env.json` 保存工作区状态和源码哈希。
+| E4-BC-01 | 接入正式 A 模板 | BuildChecker 服务、Dockerfile、Compose、Makefile、依赖锁、环境脚本和样本 | DONE |
+| E4-BC-02 | 服务器构建、测试、冒烟 | env.json、build.log、image.json、toolchain.lock、test.log、smoke.json | TODO |
+| E4-BC-03 | 密钥检查与假 Key 验证 | secret-scan.txt、假 Key 检出与清理记录 | TODO |
+| E4-BC-04 | 另一名组员重跑对照 | 同一源码 SHA、两人的成功证据目录、结果比较 | TODO |

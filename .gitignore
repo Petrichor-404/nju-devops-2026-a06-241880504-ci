@@ -11,3 +11,9 @@ evidence/local/
 .env
 .env.local
 .pytest_cache/
+
+# E4 模板的本地配置与私钥
+.env.*
+!.env.example
+*.pem
+*.key

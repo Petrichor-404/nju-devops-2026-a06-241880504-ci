@@ -1,0 +1,25 @@
+{
+  "source": "E4实验包/A-buildchecker",
+  "date": "2026-10-08",
+  "files": {
+    ".dockerignore": "fe49249345cb96bbbd2c982a935cc707d673d33e59d8bacb24917d59ccf37fd2",
+    ".env.example": "ce1d8c75e75bf50f1e5794d73ed87a8824e78d9f73ebe4f1f28afbf4108db3ee",
+    "Makefile": "a6b8622e53a496c76e8390a7251a36650ea11f462c0192533ebd71d8327c51d5",
+    "compose.yaml": "cc9a1abf6135756e07d657232cbdb7255ae534003afccec62a5a84cafe671f80",
+    "fixtures/md-rd/Makefile": "fd1dcd76a0bd9678351a1503941a5a875351455d4a6879e76af0af0b6c64772f",
+    "fixtures/md-rd/config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+    "fixtures/md-rd/main.c": "bfa1c2d1abeb70ba92e60c414923265296dafa0cc98bee068251b0301e6da197",
+    "fixtures/md-rd/unused.h": "1e4315549ec63325a22265e33a27e3cff8940d3ceec9756d7d193e9e51b966c9",
+    "requirements-dev.in": "40457296154aab4b3db2e2b9c25d2c6440ae9d9a0752b24f838450f64b1826ae",
+    "requirements-dev.lock": "24f54d917487599d98e13c5733a75ca4a86652fa11cdccaf863c08e1cc66f5df",
+    "scripts/doctor.py": "1df28d26f1792bebd91a8c06cdd17d187730abdd21ba5c1f7111190721e5c45b",
+    "scripts/secret_scan.py": "e3aefad5e87201d684841b931b8586a3d81d2930968bfa02867eff41cfcfbc65",
+    "services/buildchecker/Dockerfile": "2e2d6b03dfa92d9bfd3c7dfee78f34d54c7227fd4b2a24209b9026fa2dd43f43",
+    "services/buildchecker/buildchecker/__init__.py": "238623800b1525f3b7197896d137051502d8d58925402c8c5ae94274c5fc5129",
+    "services/buildchecker/buildchecker/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "services/buildchecker/buildchecker/cli.py": "fcb5f7a69c316a003f0f10f901e01d2847c84f34917ee0290542b313c92073f8",
+    "services/buildchecker/buildchecker/smoke.py": "782d355fbf9013825778dff771d18eac5e84b558b6eee73966608755da288d08",
+    "services/buildchecker/pytest.ini": "f211820b112f706314629c1055868340301685733ea465af1151e0a92de620cc",
+    "services/buildchecker/tests/test_cli.py": "c9c1912e463f6b5e7496f802cb40f9b0e67ddec1fac4ba5651950088ffa0bffb"
+  }
+}

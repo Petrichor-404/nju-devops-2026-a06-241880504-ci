@@ -48,7 +48,7 @@ wsl.exe -d Ubuntu-22.04 -- bash -lc "cd /mnt/d/学习资料/Devops/nju-devops-20
 
 E4 冒烟使用本样本：容器内跟踪 make，读取 `config.h`，运行 `app` 输出 1。
 
-2026-10-08 采用 `origin/feat/incremental-contract` 的 E4 骨架作为基础。BuildChecker 使用 `services/buildchecker/`，与课件及同学现有 `services/echecker/` 布局一致，接入方法见 `docs/e4/BUILDCHECKER_ENVIRONMENT.md`。
+E4 采用 `E4实验包/A-buildchecker` 正式模板，冒烟样本位于 `fixtures/md-rd/`。接入方法见 `docs/e4/BUILDCHECKER_ENVIRONMENT.md`。
 
 ## 本次本地观察
 

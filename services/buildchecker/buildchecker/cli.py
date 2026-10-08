@@ -1,37 +1,31 @@
-"""E4 BuildChecker CLI: describe the skeleton or run a real toolchain smoke."""
+"""命令行入口。
 
+  python3 -m buildchecker version
+  python3 -m buildchecker smoke [--fixture fixtures/md-rd]
+
+E4 只提供 version 与 smoke 两个子命令；E6 再加入真正的检测命令（例如 full-check）。
+"""
 import argparse
 import json
-import math
-from pathlib import Path
 
-from buildchecker import __version__
-from buildchecker.smoke import smoke
+from . import __version__
+from .smoke import run_smoke
+
+
+def build_parser():
+    ap = argparse.ArgumentParser(prog="buildchecker")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("version", help="打印版本")
+    sp = sub.add_parser("smoke", help="E4 冒烟测试：在容器里用 strace 跟踪 E3 md-rd 样例")
+    sp.add_argument("--fixture", default="fixtures/md-rd")
+    return ap
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="buildchecker")
-    parser.add_argument("--version", action="version", version="buildchecker " + __version__)
-    sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("info", help="show the current implementation boundary")
-    run = sub.add_parser("smoke", help="build and trace the E3 fixture; does not detect MD/RD")
-    run.add_argument("--output", type=Path, required=True, help="new evidence directory")
-    run.add_argument("--fixture", type=Path, help="override the E3 fixture location")
-    run.add_argument("--timeout", type=float, default=60, help="total smoke deadline in seconds")
-    args = parser.parse_args(argv)
-    if args.command == "info":
-        print(json.dumps({"service": "BuildChecker", "stage": "E4", "version": __version__,
-                          "detector_implemented": False, "commands": ["info", "smoke"]}))
+    args = build_parser().parse_args(argv)
+    if args.cmd == "version":
+        print(f"buildchecker {__version__}")
         return 0
-    if not math.isfinite(args.timeout) or args.timeout <= 0:
-        parser.error("--timeout must be finite and positive")
-    try:
-        report = smoke(args.output, args.fixture, args.timeout)
-    except OSError as exc:
-        report = {"status": "FAILED", "error": str(exc), "detector_implemented": False}
-    print(json.dumps(report, ensure_ascii=False))
-    return 0 if report["status"] == "PASSED" else 1
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+    result = run_smoke(args.fixture)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["passed"] else 1
