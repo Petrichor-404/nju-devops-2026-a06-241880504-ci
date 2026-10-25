@@ -1,0 +1,36 @@
+version: "1.0"
+name: e7-a-quality-gate
+displayName: E7 A quality gate
+stages:
+- name: E7 quality gate
+  displayName: E7 quality gate
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: custom-build@custom
+    name: 67a72ef4-dce7-4c09-aad4-4cbe24f6b4ea
+    displayName: e7-a-quality-gate
+    upstreamArtifacts: []
+    commands:
+    - set -e
+    - source setup python
+    - status=0
+    - bash ci/run_e7.sh work/e7-ci || status=$?
+    - out -k E7_EVIDENCE -f work/e7-ci.tar.gz
+    - exit "$status"
+    strategy:
+      retry: "0"
+      timeout: 10
+      resource:
+        cpu: "2"
+        memory: "4"
+triggers:
+  trigger: auto
+  push:
+    branches:
+      prefix: []
+      precise:
+      - feat/e7-quality-gate
+      - feat/e7-ci-reject
+      include: []
+notify: []
