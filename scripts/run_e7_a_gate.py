@@ -110,6 +110,8 @@ def main():
             code = run_logged(["docker", "run", "--rm", "--network", "none", "--cidfile", str(unit_dir / "container-id.txt"), image_id, "pytest"], unit_dir)
         rows.append({"case": "unit-tests", "passed": code == 0, "exit_code": code})
         if code != 0:
+            for log in (unit_dir / "stdout.log", unit_dir / "stderr.log"):
+                print(log.read_text(encoding="utf-8"), flush=True)
             raise ValueError("Service unit tests failed")
         for name in ("original-1", "original-2", "original-3", "fixed", "build-failed", "unsupported", "timeout"):
             print(f"[{name}] Running real build/check...", flush=True)

@@ -14,6 +14,7 @@ stages:
     commands:
     - set -e
     - source setup python 3.13
+    - unset PYTHONPATH
     - apt-get update
     - apt-get install -y --no-install-recommends gcc make libc6-dev strace git
     - python3 -m venv work/e7-native-venv
