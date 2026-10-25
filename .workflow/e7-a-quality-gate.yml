@@ -21,10 +21,15 @@ stages:
     - source work/e7-native-venv/bin/activate
     - python3 -m pip install --require-hashes -r requirements-dev.lock
     - export E7_RUNTIME=native
+    - export FAIL_DEMO=true
     - status=0
     - bash ci/run_e7.sh work/e7-ci || status=$?
     - out -k E7_EVIDENCE -f work/e7-ci.tar.gz
     - exit "$status"
+    artifacts:
+    - name: E7_EVIDENCE
+      path:
+      - work/e7-ci.tar.gz
     strategy:
       retry: "0"
       timeout: 10
@@ -40,4 +45,8 @@ triggers:
       - feat/e7-quality-gate
       - feat/e7-ci-reject
       include: []
+  pr:
+    branches:
+      precise:
+      - main
 notify: []
