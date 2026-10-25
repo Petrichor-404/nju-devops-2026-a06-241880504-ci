@@ -1,0 +1,13 @@
+[
+  "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv/bin/python3",
+  "-m",
+  "buildchecker",
+  "full-check",
+  "--fixture",
+  "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-ci/gate/original-2/fixture",
+  "--out",
+  "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-ci/gate/original-2/evidence",
+  "--fail-on-findings",
+  "--timeout",
+  "30"
+]

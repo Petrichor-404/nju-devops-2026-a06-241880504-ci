@@ -36,7 +36,7 @@ Gitee 官方说明提供了 [流水线开通条件](https://help.gitee.com/enter
 
 ## 可信控制端
 
-回写脚本在本机运行，先核对 PR 最新 head SHA 与构建提交，再校验八项结果及 CI 退出码，创建检查项并写入结论。凭据由管理员保存在忽略目录 `work/gitee-check-token.txt`，仅用于调用 Gitee API。完成实验后撤销短期令牌。
+回写脚本在本机运行，先核对 PR 最新 head SHA 与构建提交，再校验八项结果及 CI 退出码，绑定 PR 内部 ID 创建检查项并写入结论。凭据由管理员保存在忽略目录 `work/gitee-check-token.txt`，仅用于调用 Gitee API。完成实验后撤销短期令牌。
 
 ```powershell
 python scripts/publish_gitee_check.py `
@@ -47,5 +47,7 @@ python scripts/publish_gitee_check.py `
 ```
 
 加 `--dry-run` 可检查请求内容。回写程序由可信本机执行，管理员凭据与 PR 构建环境隔离；检查记录链接到真实 Gitee 构建页面。
+
+令牌配置采用仓库级短期令牌，范围选择当前仓库，授权 projects、pull_requests 及平台强制的 user_info。保护规则要求新提交重新上传检查状态；每次构建完成后，由控制端核对并执行回写命令。
 
 当前运行与下一项见 [实施报告](IMPLEMENTATION.md)。接口参考：[Gitee Open API](https://gitee.com/api/v5/swagger)、[Checks SDK](https://github.com/gitee-php/gitee-sdk)。

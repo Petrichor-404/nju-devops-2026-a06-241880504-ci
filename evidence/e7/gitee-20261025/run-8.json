@@ -1,0 +1,70 @@
+{
+  "head_sha": "bee8ad3723588f8e2030e8279e6931388e0daf1d",
+  "details_url": "https://gitee.com/yuisawe/nju-devops-2026-a06/gitee_go/pipelines/builds/4752286/view",
+  "ci_exit_code": 0,
+  "gate_result": {
+    "passed": true,
+    "runtime": "native",
+    "image": null,
+    "image_id": null,
+    "cases": [
+      {
+        "case": "unit-tests",
+        "passed": true,
+        "exit_code": 0
+      },
+      {
+        "case": "original-1",
+        "passed": true,
+        "exit_code": 1,
+        "detector_status": "SUCCEEDED",
+        "trace_id": "e6-00c6e73a261945b5abdf1d53bf62630c"
+      },
+      {
+        "case": "original-2",
+        "passed": true,
+        "exit_code": 1,
+        "detector_status": "SUCCEEDED",
+        "trace_id": "e6-b36d2301962e4a2eb7405342f465954d"
+      },
+      {
+        "case": "original-3",
+        "passed": true,
+        "exit_code": 1,
+        "detector_status": "SUCCEEDED",
+        "trace_id": "e6-3ce65e9bf09244bbbf2c0055a1aa2d21"
+      },
+      {
+        "case": "fixed",
+        "passed": true,
+        "exit_code": 0,
+        "detector_status": "SUCCEEDED",
+        "trace_id": "e6-9af44ae0b6b9480796bfc9a4b8bf6306"
+      },
+      {
+        "case": "build-failed",
+        "passed": true,
+        "exit_code": 1,
+        "detector_status": "FAILED",
+        "trace_id": "e6-2f35a64687c94bd688f5b81fe18b5536"
+      },
+      {
+        "case": "unsupported",
+        "passed": true,
+        "exit_code": 1,
+        "detector_status": "FAILED",
+        "trace_id": "e6-f6c1750743334dcebe0ecb06fc5f7ed5"
+      },
+      {
+        "case": "timeout",
+        "passed": true,
+        "exit_code": 1,
+        "detector_status": "TIMED_OUT",
+        "trace_id": "e6-ad8866fbfe5a46c09912f46a80fc552d"
+      }
+    ],
+    "oracle_scope": "Small explicit teaching fixtures; not full paper benchmark",
+    "repeated_original_cases": 3,
+    "intentional_failure": false
+  }
+}

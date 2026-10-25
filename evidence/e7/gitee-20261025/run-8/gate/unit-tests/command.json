@@ -1,0 +1,6 @@
+[
+  "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv/bin/python3",
+  "-m",
+  "pytest",
+  "tests"
+]
