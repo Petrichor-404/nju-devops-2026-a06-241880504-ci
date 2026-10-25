@@ -46,4 +46,12 @@ bash ci/run_e7.sh work/e7-recover
 
 通过 IMAGE 设置本轮构建标签，门禁在运行前解析为固定镜像 ID。已有镜像时可直接执行 `python3 scripts/run_e7_a_gate.py --image 镜像 --out work/新目录`。
 
+Gitee 自定义构建使用 native 模式：准备 Python 3.13、按 requirements-dev.lock 安装依赖，并安装 gcc、make、libc6-dev、strace、git 后，执行：
+
+```bash
+E7_RUNTIME=native bash ci/run_e7.sh work/e7-ci
+```
+
+两种执行方式共用八项用例和判定。Docker 模式记录镜像 ID；native 模式使用当前 checkout 的源码并记录源码哈希、工具版本和原始 trace。
+
 Gitee 平台接入步骤见 [Gitee 接入](GITEE.md)。

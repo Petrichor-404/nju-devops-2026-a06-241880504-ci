@@ -29,4 +29,6 @@
 
 Gitee 官方说明提供了 [流水线开通条件](https://help.gitee.com/enterprise/pipeline/questions/can-not-open-pipeline)和 [保护分支规则](https://help.gitee.com/enterprise/repo/%E8%AE%BE%E7%BD%AE%E4%BF%9D%E6%8A%A4%E5%88%86%E6%94%AF)。保护分支的成员权限与按检查结果拦截合并分别配置，验收以失败检查下的实际拒绝结果为准。
 
-课程 GitHub workflow 和保护规则保留在 ci/reference/，用于对照课程要求。用户已确认登录并具有仓库管理权限；流水线配置和实验合并待浏览器自动化恢复后接入。
+课程 GitHub workflow 和保护规则保留在 ci/reference/，用于对照课程要求。Gitee 流水线配置保存于 `.workflow/e7-a-quality-gate.yml`，触发范围为 E7 实验分支。
+
+当前自定义构建环境采用 native 模式执行相同门禁。首次运行记录显示该环境提供 Python、具备仓库克隆与归档能力，Docker 命令由 native 执行器替代。

@@ -13,7 +13,13 @@ stages:
     upstreamArtifacts: []
     commands:
     - set -e
-    - source setup python
+    - source setup python 3.13
+    - apt-get update
+    - apt-get install -y --no-install-recommends gcc make libc6-dev strace git
+    - python3 -m venv work/e7-native-venv
+    - source work/e7-native-venv/bin/activate
+    - python3 -m pip install --require-hashes -r requirements-dev.lock
+    - export E7_RUNTIME=native
     - status=0
     - bash ci/run_e7.sh work/e7-ci || status=$?
     - out -k E7_EVIDENCE -f work/e7-ci.tar.gz
