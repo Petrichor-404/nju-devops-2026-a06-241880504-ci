@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "build_exit_zero": true,
+    "program_output_one": true,
+    "declared_dependencies": true,
+    "config_read_by_compiler": true,
+    "object_generated": true,
+    "unused_header_reads_zero": true,
+    "fixture_unchanged": true
+  },
+  "config_h_reads": [
+    [
+      "t.16",
+      580,
+      "openat(AT_FDCWD, \"config.h\", O_RDONLY|O_NOCTTY) = 4"
+    ]
+  ],
+  "compiler_traces": [
+    "t.16"
+  ],
+  "main_o_declaration": [
+    [
+      1061,
+      "main.o: main.c unused.h"
+    ]
+  ],
+  "unused_h_successful_reads": 0,
+  "interpretation": {
+    "method": "manual comparison of E5 raw records",
+    "MD": [
+      [
+        "main.o",
+        "config.h"
+      ]
+    ],
+    "RD": [
+      [
+        "main.o",
+        "unused.h"
+      ]
+    ]
+  }
+}

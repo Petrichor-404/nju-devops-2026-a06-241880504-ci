@@ -38,3 +38,10 @@ E2-04 至 E2-07 的产物为契约、样例和 ADR，已通过专项校验。E2-
 | E4-BC-02 | 服务器构建、测试、冒烟 | env.json、build.log、image.json、toolchain.lock、test.log、smoke.json | DONE |
 | E4-BC-03 | 密钥检查与假 Key 验证 | secret-scan.txt、假 Key 检出与清理记录 | DONE |
 | E4-BC-04 | 另一名组员重跑对照 | 同一源码 SHA、两人的成功证据目录、结果比较 | TODO |
+
+## E5：BuildChecker 原始复现
+
+| ID | 任务 | 负责人 | 产物 | 状态 |
+|---|---|---|---|---|
+| E5-BC-01 | 服务器 Make/strace 原始复现 | 王胜晟 | 采集脚本、原始 trace、Make 数据库与复现报告 | DONE |
+| E5-BC-02 | 测试与审查 | 王胜晟 | 三项服务测试、完整复跑、目录保护、文件哈希与审查记录 | DONE |

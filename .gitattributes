@@ -16,3 +16,4 @@ Dockerfile text eol=lf
 .env.example text eol=lf
 .gitignore text eol=lf
 evidence/**/*.log -text
+evidence/e5/** -text -whitespace

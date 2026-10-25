@@ -1,0 +1,6 @@
+rm -f app main.o
+trace/t.16:580:openat(AT_FDCWD, "config.h", O_RDONLY|O_NOCTTY) = 4
+1061:main.o: main.c unused.h
+1
+E5_EXIT_CODE=0
+EVIDENCE_DIR=/root/241880099/buildchecker/work/e5-20261025T084436Z

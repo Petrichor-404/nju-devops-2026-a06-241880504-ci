@@ -39,16 +39,17 @@ scripts/                契约及项目级校验脚本
 evidence/               可提交的验证证据；本地临时证据不入库
 ```
 
-## 当前阶段：E2
+## E5：原始复现
 
-E2 只定义可执行、可验证的接口契约，不要求部署 HTTP 服务。完成标准：
+在小组云服务器的仓库根目录运行：
 
-- 四类异步任务可由统一 Job 模型表达；
-- FULL_CHECK 与 INCREMENTAL_CHECK 有完整请求、响应和拒绝样例；
-- 系统执行失败与正常检测到 MD/RD 明确分离；
-- 产物引用绑定生产任务、提交 SHA 和构建配置；
-- B06 能理解并确认 DRAFT → BuildChecker 与 EChecker → MDFixer 的交接；
-- 每项工作可追溯到真实成员提交。
+```bash
+bash experiments/e5/reproduce.sh work/e5-01 e4-buildchecker:241880099
+```
+
+每次使用新的结果目录。操作计划见 [E5 计划](docs/e5/PLAN.md)，运行结果与原始记录见 [E5 复现报告](docs/e5/REPRODUCTION.md)。
+
+E5 已完成服务器构建跟踪和七项集中验收，人工对照得到 MD `main.o → config.h`、RD `main.o → unused.h`。下一项为 E6 自动检测与修复复检。
 
 ## Git 协作
 

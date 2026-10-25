@@ -71,6 +71,14 @@
 - 记录：`/root/241880099/buildchecker/work/20261008-185405/`，本地 `work/server-e4-20261008/`。
 - 进度：另一名组员重跑对照待完成。
 
+## 2026-10-25：E5 原始复现与测试
+
+- 负责人：王胜晟（241880099）。
+- 工作：新增 E5 Make/strace 采集脚本、复现报告与原始记录；修复新父目录首次运行问题。
+- 验证：服务器 E5 构建退出码 0、输出 1，七项验收通过；现有服务测试 3 passed，重复目录保护通过，29 个历史文件哈希一致。
+- 记录：`docs/e5/REPRODUCTION.md`、`docs/e5/REVIEW.md`、`evidence/e5/`。
+- 提交定位：`git log --format="%H %an <%ae> %s" -- experiments/e5/reproduce.sh`。
+
 ## 填写规则
 
 1. 使用 `git rev-parse HEAD` 获取完整提交 SHA。
