@@ -1,0 +1,112 @@
+ 开源企业版高校版私有云模力方舟 AI 队友
+我的
+ 
+ 
+ 
+6
+ 
+  
+【活动通知】GOTC 2026 全球开源技术峰会11月14日北京开幕，开源 × AI 生态创新活动，创客、开发者免费报名通道开启！
+ Watching 
+3
+ Star
+0
+ Fork
+0
+yuisawe
+/
+nju-devops-2026-a06
+ 代码
+ Issues 0
+ Pull Requests 1
+ Wiki
+ 统计
+ 流水线
+ 服务 
+管理
+1 E7：验证质量门禁失败拦截与恢复
+开启的
+ 
+yuisawe:feat/e7-ci-reject
+  
+yuisawe:main
+duomaameng
+创建于 2026-10-25 18:48
+ 编辑  转换为草稿  关闭 克隆/下载 
+
+接入八项 BuildChecker 门禁、7 项独立判定测试及 Gitee 云端流水线。
+
+先通过 FAIL_DEMO=true 将修复样例故意判为失败，验证受保护 main 分支拒绝合并；随后恢复正常判定并验证最新提交通过。
+
+正常基线：Gitee 构建 #3 成功，提交 8c27b0e。
+
+ 0 0
++ 
++ 添加评论
+ 此 Pull Request 需要通过一些审核项
+类型	指派人员	状态
+审查		 进行中 (0/1人)
+测试		 进行中 (0/1人)
+需要您进行当前 Pull Request 的一些审核工作
+审查通过(所有) 测试通过(所有)
+ 此 Pull Request 需要通过一些检查项 
+ e7-a-quality-gate 失败  不到5秒
+必须通过项 详情
+此 Pull Request 暂不能合并，一些审核尚未通过
+评论 0提交 13文件 200+检查
+merge: reconcile current main for E7 PR validation
+99d20bee 
+e7-a-quality-gate
+重新运行
+e7-a-quality-gate 失败 20 秒前  2s
+北京奥思研工智能科技有限公司版权所有
+Git 大全
+Git 命令学习
+CopyCat 代码克隆检测
+APP与插件下载
+ 
+Gitee 封面人物
+GVP 项目
+Gitee 博客
+Gitee 公益计划
+Gitee 持续集成
+ 
+OpenAPI
+MCP Server
+帮助文档
+在线自助服务
+更新日志
+ 
+关于我们
+加入我们
+使用条款
+意见建议
+合作伙伴
+ 
+
+技术交流QQ群
+
+ 
+
+微信服务号
+
+ client@oschina.cn
+ 企业版在线使用：400-606-0201
+专业版私有部署：
+赖经理 13058176526
+开放原子开源基金会
+合作代码托管平台
+违法和不良信息举报中心
+京ICP备2025119063号
+京公网安备11011502039387号
+ 简 体 / 繁 體 / English
+
+微信扫码绑定
+
+开启微信实时通知
+随时了解项目进展
+自定义任务、PR 通知场景
+即时安全告警
+数据安全尽在掌控
+快捷登录
+无需记住密码，微信扫码登录

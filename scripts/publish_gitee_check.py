@@ -1,6 +1,5 @@
 """Publish a verified cloud run from a trusted local controller."""
 import argparse
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -46,18 +45,13 @@ def main():
     complete = {
         "name": NAME, "status": "completed",
         "conclusion": "success" if passed else "failure",
-        "completed_at": datetime.now(timezone.utc).isoformat(),
-        "output": {
-            "title": "E7 eight-case quality gate",
-            "summary": json.dumps(gate, ensure_ascii=False),
-        },
     }
     if args.dry_run:
         result = {"create": create, "complete": complete}
     else:
         if args.token_file is None:
             parser.error("Provide the local credential file for publishing")
-        credential = args.token_file.read_text(encoding="utf-8").strip()
+        credential = args.token_file.read_text(encoding="utf-8-sig").strip()
 
         def request(method, path, data=None):
             body = None if data is None else json.dumps(data).encode("utf-8")
@@ -78,6 +72,7 @@ def main():
         pull = request("GET", f"/pulls/{args.pull}")
         if pull["head"]["sha"] != sha:
             raise ValueError("PR head changed; verify the newest build before publishing")
+        create["pull_request_id"] = pull["id"]
         request("GET", f"/commits/{sha}/check-runs")
         check = request("POST", "/check-runs", create)
         args.out.parent.mkdir(parents=True, exist_ok=True)
