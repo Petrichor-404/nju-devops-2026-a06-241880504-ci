@@ -1,0 +1,12 @@
+test_clean_timeout_is_rejected_by_build_timeout_oracle (test_e7_a_gate.OracleTests) ... ok
+test_empty_broken_report_does_not_pass (test_e7_a_gate.OracleTests) ... ok
+test_exact_errors_rejected_by_cli (test_e7_a_gate.OracleTests) ... ok
+test_explicit_unsupported (test_e7_a_gate.OracleTests) ... ok
+test_failed_build_not_counted_as_fixed (test_e7_a_gate.OracleTests) ... ok
+test_fixed_passes (test_e7_a_gate.OracleTests) ... ok
+test_timeout_requires_failure_exit (test_e7_a_gate.OracleTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

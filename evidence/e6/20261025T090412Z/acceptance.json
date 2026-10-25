@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "before_raw_edges_and_inputs": true,
+    "after_raw_edges_and_inputs": true,
+    "exact_findings": true,
+    "only_makefile_changed": true,
+    "original_fixture_preserved": true,
+    "same_image_id": true,
+    "failure_status_and_build_exit": true,
+    "service_tests": 15,
+    "version_and_smoke": true,
+    "expected_cli_exit_codes": true
+  },
+  "image_id": "sha256:72dabf6f14333ac620b930e3293c0b0e54a718590a4ed8591c85c7cc8a1aa5eb"
+}

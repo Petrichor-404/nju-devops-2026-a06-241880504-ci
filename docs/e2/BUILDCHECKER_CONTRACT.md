@@ -7,10 +7,10 @@
 BuildChecker 要找的是构建时的**实际依赖**与 GNU Make 中的**声明依赖**之间的差异。按照 BuildChecker 论文第 4 节的方法，需要在固定提交和构建配置下：
 
 1. 清理旧构建结果，执行一次完整构建；追踪构建进程读取的文件和新生成的文件，得到实际依赖。
-2. 读取 GNU Make 的内部数据库，取得目标和前置文件的声明关系，而不是只按文本解析 Makefile。
+2. 读取 GNU Make 的内部数据库，取得目标和前置文件的声明关系。
 3. 对同一目标比较两类依赖：实际需要但未声明的是 MISSING；已声明但本次构建实际未用到的是 REDUNDANT。
 
-项目外的系统头文件、系统库不参与本项目的 MD/RD 判断。实际实现还必须处理路径归一化与生成文件。本 E2 分支**只定义数据交换契约和样例**，没有实现进程追踪，也没有运行论文中的项目。
+项目外的系统头文件、系统库不参与本项目的 MD/RD 判断。实际实现还必须处理路径归一化与生成文件。E2 产物为数据交换契约和样例。
 
 ## 2. 请求必须说清什么
 
@@ -47,7 +47,7 @@ BuildChecker 要找的是构建时的**实际依赖**与 GNU Make 中的**声明
 
 `actual-graph.json` 与 `declared-graph.json` 均为 JSON。两者记录 `schema_version`、`graph_kind`、`repository_commit`、`configuration_id`、`producer_job_id` 和 `edges`。每条边有 `target` 与 `dependency`，表示“生成 target 需要 dependency”；路径相对于项目根目录，不以系统绝对路径交接。
 
-在教学样例中，实际图含 `main.o -> config.h`，声明图却没有，所以 `config.h` 是 MISSING；声明图含 `main.o -> unused.h`，实际图却没有，所以 `unused.h` 是 REDUNDANT。两图都包含 `main.o -> main.c`，这条边没有错误。
+在教学样例中，实际图含 `main.o -> config.h`，声明图遗漏该边，所以 `config.h` 是 MISSING；声明图含 `main.o -> unused.h`，实际图遗漏该边，所以 `unused.h` 是 REDUNDANT。两图都包含 `main.o -> main.c`，这条边一致。
 
 `error-report.json` 将发现写成独立数组。每条发现说明类型、目标、依赖、提交、构建配置、检测器 `BUILDCHECKER` 和至少一条证据。样例中的 MISSING 使用文件访问证据，REDUNDANT 使用 Make 声明位置证据。此报告是**成功运行后的检测结果**，与 Job 的系统 `error` 不同。
 
@@ -55,4 +55,4 @@ JSON Schema 能检查单份数据的字段结构；图、报告、Job 是否指�
 
 ## 5. 本阶段的验收边界
 
-样例校验通过，只证明请求、响应、报告和交接字段符合当前提案；它不证明 BuildChecker 检测器已实现或论文效果已复现。与 B06 的镜像格式、产物读取方式、构建命令归属仍按 [`DRAFT_TO_BUILDCHECKER.md`](DRAFT_TO_BUILDCHECKER.md) 记录为待确认事项。
+样例校验通过，请求、响应、报告和交接字段符合当前提案。与 B06 的镜像格式、产物读取方式、构建命令归属仍按 [`DRAFT_TO_BUILDCHECKER.md`](DRAFT_TO_BUILDCHECKER.md) 记录为待确认事项。

@@ -1,0 +1,122 @@
+{
+  "status": "SUCCEEDED",
+  "detector": "BUILDCHECKER_TEACHING",
+  "detector_version": "0.2.0-teaching",
+  "trace_id": "e6-49ddfcaf7d1448dc97556c0975423433",
+  "findings": [
+    {
+      "type": "MISSING",
+      "target": "src/app",
+      "dependency": "src/main.o",
+      "evidence": [
+        {
+          "source": "system_call",
+          "trace_file": "t.18",
+          "line": 82,
+          "pid": 18,
+          "operation": "openat"
+        },
+        {
+          "source": "system_call",
+          "trace_file": "t.18",
+          "line": 71,
+          "pid": 18,
+          "operation": "openat"
+        }
+      ],
+      "declared_dependencies": []
+    },
+    {
+      "type": "MISSING",
+      "target": "src/main.o",
+      "dependency": "src/config.h",
+      "evidence": [
+        {
+          "source": "system_call",
+          "trace_file": "t.14",
+          "line": 579,
+          "pid": 14,
+          "operation": "openat"
+        },
+        {
+          "source": "system_call",
+          "trace_file": "t.15",
+          "line": 23,
+          "pid": 15,
+          "operation": "openat"
+        }
+      ],
+      "declared_dependencies": []
+    },
+    {
+      "type": "MISSING",
+      "target": "src/main.o",
+      "dependency": "src/main.c",
+      "evidence": [
+        {
+          "source": "system_call",
+          "trace_file": "t.14",
+          "line": 67,
+          "pid": 14,
+          "operation": "openat"
+        },
+        {
+          "source": "system_call",
+          "trace_file": "t.15",
+          "line": 23,
+          "pid": 15,
+          "operation": "openat"
+        }
+      ],
+      "declared_dependencies": []
+    }
+  ],
+  "scope": "Single Make process; one final output per recipe job; successful read-open observations",
+  "build_command": [
+    "make",
+    "-C",
+    "src",
+    "app"
+  ],
+  "clean_command": [
+    "make",
+    "-C",
+    "src",
+    "clean"
+  ],
+  "input_sha256": {
+    "src/Makefile": "128069c949b0239e3377f320d51498c2b37a317c602d8755d573a283e1f400ae",
+    "src/config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+    "src/main.c": "bfa1c2d1abeb70ba92e60c414923265296dafa0cc98bee068251b0301e6da197",
+    "src/unused.h": "1e4315549ec63325a22265e33a27e3cff8940d3ceec9756d7d193e9e51b966c9"
+  },
+  "clean_exit_code": 0,
+  "trace_command": [
+    "strace",
+    "-ff",
+    "-s",
+    "4096",
+    "-o",
+    "/results/after-fix/trace/t",
+    "-e",
+    "trace=%file,%process",
+    "make",
+    "-p",
+    "-C",
+    "src",
+    "app"
+  ],
+  "build_exit_code": 0,
+  "observed_targets": [
+    "src/app",
+    "src/main.o"
+  ],
+  "artifacts": {
+    "actual_graph": "actual-graph.json",
+    "declared_graph": "declared-graph.json",
+    "processes": "processes.json",
+    "make_database": "make-db.txt",
+    "trace_directory": "trace"
+  },
+  "elapsed_ms": 75
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "name": "fetch-e06",
+    "command": "git fetch origin feat/e06-buildchecker-mvp",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "preserve-server-work",
+    "command": "git stash push -u -m e06-server-before-e7 -- services/buildchecker scripts",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "branch",
+    "command": "git switch -c feat/e7-quality-gate FETCH_HEAD",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "prepare",
+    "command": "mkdir -p ci tests/e7 work/e7-20261025T094247Z",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "stage-sources",
+    "command": "git add ci/run_e7.sh scripts/run_e7_a_gate.py tests/e7/test_e7_a_gate.py services/buildchecker/tests/test_cli.py",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "normal",
+    "command": "bash ci/run_e7.sh work/e7-20261025T094247Z/normal",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "reject",
+    "command": "FAIL_DEMO=true bash ci/run_e7.sh work/e7-20261025T094247Z/reject",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "recover",
+    "command": "bash ci/run_e7.sh work/e7-20261025T094247Z/recover",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "normal-timeout-cleanup",
+    "command": "docker container inspect 0454b29917a35e81338f2f1a7cba662e29e8acfe9cb823389cbbb048f3ce6570",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "reject-timeout-cleanup",
+    "command": "docker container inspect 0616c2f75f043254288ecc7be02f781b1c53d4881582470b23141e0808a721f6",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "recover-timeout-cleanup",
+    "command": "docker container inspect 922010dd1a333521dc0829c4be2db81e1bd098f35f4f9e6fd48c3a5143d32c6f",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "fixture-status",
+    "command": "git diff --exit-code -- fixtures/md-rd",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "pack",
+    "command": "tar --exclude=\"*.tar.gz\" -czf work/e7-20261025T094247Z.tar.gz -C work/e7-20261025T094247Z .",
+    "exit_code": 0,
+    "expected": 0
+  }
+]

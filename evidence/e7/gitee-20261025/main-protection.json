@@ -1,0 +1,13 @@
+{
+  "repository": "yuisawe/nju-devops-2026-a06",
+  "branch": "main",
+  "mode": "standard",
+  "weight": 1,
+  "direct_push": "nobody",
+  "merge_members": "developers_and_repository_administrators",
+  "required_checks": ["e7-a-quality-gate"],
+  "settings_url": "https://gitee.com/yuisawe/nju-devops-2026-a06/branches/setting/2822265",
+  "failure_commit": "99d20beea2d0723e3d1dce6a6c04b6fa0cb3547e",
+  "failed_check_record": "failed-check.json",
+  "failure_screenshot": "pr-1-required-check-failed.png"
+}

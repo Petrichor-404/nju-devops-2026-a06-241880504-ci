@@ -1,0 +1,53 @@
+version: "1.0"
+name: e7-a-quality-gate
+displayName: E7 A quality gate
+stages:
+- name: E7 quality gate
+  displayName: E7 quality gate
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: custom-build@custom
+    name: 67a72ef4-dce7-4c09-aad4-4cbe24f6b4ea
+    displayName: e7-a-quality-gate
+    upstreamArtifacts: []
+    commands:
+    - set -e
+    - source setup python 3.13
+    - unset PYTHONPATH
+    - apt-get update
+    - apt-get install -y --no-install-recommends gcc make libc6-dev strace git
+    - python3 -m venv work/e7-native-venv
+    - source work/e7-native-venv/bin/activate
+    - >-
+      python3 -m pip install
+      --index-url https://mirrors.aliyun.com/pypi/simple/
+      --timeout 60 --require-hashes -r requirements-dev.lock
+    - export E7_RUNTIME=native
+    - status=0
+    - bash ci/run_e7.sh work/e7-ci || status=$?
+    - exit "$status"
+    artifacts:
+    - name: E7_EVIDENCE
+      path:
+      - work/e7-ci.tar.gz
+    strategy:
+      retry: "0"
+      timeout: 10
+      resource:
+        cpu: "2"
+        memory: "4"
+triggers:
+  trigger: auto
+  push:
+    branches:
+      prefix: []
+      precise:
+      - feat/e7-quality-gate
+      - feat/e7-ci-reject
+      include: []
+  pr:
+    branches:
+      precise:
+      - main
+notify: []

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "bash-syntax",
+    "command": "cd /root/241880099/buildchecker && bash -n experiments/e5/reproduce.sh",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "service-tests",
+    "command": "docker run --rm --network none e4-buildchecker:241880099 pytest",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "nested-output",
+    "command": "cd /root/241880099/buildchecker && bash experiments/e5/reproduce.sh work/e5-review-20261025T085327Z/fresh/results",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "duplicate-output",
+    "command": "cd /root/241880099/buildchecker && bash experiments/e5/reproduce.sh work/e5-review-20261025T085327Z/fresh/results",
+    "exit_code": 1,
+    "expected": 1
+  }
+]

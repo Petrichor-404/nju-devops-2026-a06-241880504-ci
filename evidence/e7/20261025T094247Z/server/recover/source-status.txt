@@ -1,0 +1,4 @@
+A  ci/run_e7.sh
+A  scripts/run_e7_a_gate.py
+M  services/buildchecker/tests/test_cli.py
+A  tests/e7/test_e7_a_gate.py

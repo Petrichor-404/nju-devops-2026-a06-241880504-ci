@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "runtime": "docker",
+  "image": "sha256:98ae951d2e3acb6cafdd9bd09218da303a6eba13e5e0bc87a65af1de1ce9b88b",
+  "image_id": "sha256:98ae951d2e3acb6cafdd9bd09218da303a6eba13e5e0bc87a65af1de1ce9b88b",
+  "cases": [
+    {
+      "case": "unit-tests",
+      "passed": true,
+      "exit_code": 0
+    },
+    {
+      "case": "original-1",
+      "passed": true,
+      "exit_code": 1,
+      "detector_status": "SUCCEEDED",
+      "trace_id": "e6-cd0969e064354110b80e0e25c18d0676"
+    },
+    {
+      "case": "original-2",
+      "passed": true,
+      "exit_code": 1,
+      "detector_status": "SUCCEEDED",
+      "trace_id": "e6-d87b6cd5fba74fad90d34a49c54d543f"
+    },
+    {
+      "case": "original-3",
+      "passed": true,
+      "exit_code": 1,
+      "detector_status": "SUCCEEDED",
+      "trace_id": "e6-2b14f888cbc4470ba41e332e0c772d67"
+    },
+    {
+      "case": "fixed",
+      "passed": true,
+      "exit_code": 0,
+      "detector_status": "SUCCEEDED",
+      "trace_id": "e6-27fcfa48c3a940a6aea0726fbd154eb9"
+    },
+    {
+      "case": "build-failed",
+      "passed": true,
+      "exit_code": 1,
+      "detector_status": "FAILED",
+      "trace_id": "e6-9ce731b45d194bf781c5e6e1f2b313a7"
+    },
+    {
+      "case": "unsupported",
+      "passed": true,
+      "exit_code": 1,
+      "detector_status": "FAILED",
+      "trace_id": "e6-9ed49a3bbc0c4a59a0ac6e8ae425060f"
+    },
+    {
+      "case": "timeout",
+      "passed": true,
+      "exit_code": 1,
+      "detector_status": "TIMED_OUT",
+      "trace_id": "e6-9f28d99c1bb043a8a6b8675344877492"
+    }
+  ],
+  "oracle_scope": "Small explicit teaching fixtures; not full paper benchmark",
+  "repeated_original_cases": 3,
+  "intentional_failure": false
+}

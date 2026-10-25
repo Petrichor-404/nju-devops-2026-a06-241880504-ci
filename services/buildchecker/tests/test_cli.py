@@ -1,4 +1,6 @@
 """E4 骨架的单元测试。E5/E6 实现方法后，在这里继续添加测试。"""
+import json
+
 from buildchecker import __version__
 from buildchecker.cli import build_parser, main
 from buildchecker.smoke import files_opened
@@ -22,3 +24,10 @@ def test_files_opened_matches_relative_and_absolute_paths():
     ])
     assert len(files_opened(trace, "config.h")) == 2
     assert files_opened(trace, "unused.h") == []
+
+
+def test_full_check_zero_timeout_returns_failed_json(capsys):
+    assert main(["full-check", "--out", "unused-output", "--timeout", "0"]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["status"] == "FAILED"
+    assert result["error"] == "Timeout must be positive"

@@ -1,0 +1,35 @@
+[
+  {
+    "target": "src/app",
+    "dependency": "src/main.o",
+    "kind": "DECLARED",
+    "evidence": {
+      "source": "make_database",
+      "artifact": "make-db.txt",
+      "line": 602,
+      "declaration": "app: main.o"
+    }
+  },
+  {
+    "target": "src/main.o",
+    "dependency": "src/config.h",
+    "kind": "DECLARED",
+    "evidence": {
+      "source": "make_database",
+      "artifact": "make-db.txt",
+      "line": 1046,
+      "declaration": "main.o: main.c config.h"
+    }
+  },
+  {
+    "target": "src/main.o",
+    "dependency": "src/main.c",
+    "kind": "DECLARED",
+    "evidence": {
+      "source": "make_database",
+      "artifact": "make-db.txt",
+      "line": 1046,
+      "declaration": "main.o: main.c config.h"
+    }
+  }
+]

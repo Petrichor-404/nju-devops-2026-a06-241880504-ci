@@ -1,0 +1,72 @@
+[
+  {
+    "pid": 464,
+    "parent": null,
+    "executables": [
+      "/usr/bin/make"
+    ],
+    "job_pid": null,
+    "cwd": "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-ci/gate/original-1/evidence/project",
+    "recipe_cwd": "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-ci/gate/original-1/evidence/project"
+  },
+  {
+    "pid": 465,
+    "parent": 464,
+    "executables": [
+      "/usr/bin/cc"
+    ],
+    "job_pid": 465,
+    "cwd": "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-ci/gate/original-1/evidence/project",
+    "recipe_cwd": null
+  },
+  {
+    "pid": 466,
+    "parent": 465,
+    "executables": [
+      "/usr/lib/gcc/x86_64-linux-gnu/11/cc1"
+    ],
+    "job_pid": 465,
+    "cwd": "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-ci/gate/original-1/evidence/project",
+    "recipe_cwd": null
+  },
+  {
+    "pid": 467,
+    "parent": 465,
+    "executables": [
+      "/usr/bin/as"
+    ],
+    "job_pid": 465,
+    "cwd": "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-ci/gate/original-1/evidence/project",
+    "recipe_cwd": null
+  },
+  {
+    "pid": 468,
+    "parent": 464,
+    "executables": [
+      "/usr/bin/cc"
+    ],
+    "job_pid": 468,
+    "cwd": "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-ci/gate/original-1/evidence/project",
+    "recipe_cwd": null
+  },
+  {
+    "pid": 469,
+    "parent": 468,
+    "executables": [
+      "/usr/lib/gcc/x86_64-linux-gnu/11/collect2"
+    ],
+    "job_pid": 468,
+    "cwd": "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-ci/gate/original-1/evidence/project",
+    "recipe_cwd": null
+  },
+  {
+    "pid": 470,
+    "parent": 469,
+    "executables": [
+      "/usr/bin/ld"
+    ],
+    "job_pid": 468,
+    "cwd": "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-ci/gate/original-1/evidence/project",
+    "recipe_cwd": null
+  }
+]

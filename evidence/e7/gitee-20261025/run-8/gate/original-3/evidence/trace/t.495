@@ -1,0 +1,140 @@
+execve("/usr/lib/gcc/x86_64-linux-gnu/11/collect2", ["/usr/lib/gcc/x86_64-linux-gnu/11/collect2", "-plugin", "/usr/lib/gcc/x86_64-linux-gnu/11/liblto_plugin.so", "-plugin-opt=/usr/lib/gcc/x86_64-linux-gnu/11/lto-wrapper", "-plugin-opt=-fresolution=/tmp/cc5y91iV.res", "-plugin-opt=-pass-through=-lgcc", "-plugin-opt=-pass-through=-lgcc_s", "-plugin-opt=-pass-through=-lc", "-plugin-opt=-pass-through=-lgcc", "-plugin-opt=-pass-through=-lgcc_s", "--build-id", "--eh-frame-hdr", "-m", "elf_x86_64", "--hash-style=gnu", "--as-needed", "-dynamic-linker", "/lib64/ld-linux-x86-64.so.2", "-pie", "-z", "now", "-z", "relro", "-o", "app", "/usr/lib/gcc/x86_64-linux-gnu/11/../../../x86_64-linux-gnu/Scrt1.o", "/usr/lib/gcc/x86_64-linux-gnu/11/../../../x86_64-linux-gnu/crti.o", "/usr/lib/gcc/x86_64-linux-gnu/11/crtbeginS.o", "-L/usr/lib/gcc/x86_64-linux-gnu/11", "-L/usr/lib/gcc/x86_64-linux-gnu/11/../../../x86_64-linux-gnu", "-L/usr/lib/gcc/x86_64-linux-gnu/11/../../../../lib", "-L/lib/x86_64-linux-gnu", "-L/lib/../lib", "-L/usr/lib/x86_64-linux-gnu", "-L/usr/lib/../lib", "-L/usr/lib/gcc/x86_64-linux-gnu/11/../../..", "main.o", "-lgcc", "--push-state", "--as-needed", "-lgcc_s", "--pop-state", "-lc", "-lgcc", "--push-state", "--as-needed", "-lgcc_s", "--pop-state", "/usr/lib/gcc/x86_64-linux-gnu/11/crtendS.o", "/usr/lib/gcc/x86_64-linux-gnu/11/../../../x86_64-linux-gnu/crtn.o"], 0x15eabe20 /* 83 vars */) = 0
+access("/etc/ld.so.preload", R_OK)      = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=12112, ...}, AT_EMPTY_PATH) = 0
+openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+newfstatat(3, "", {st_mode=S_IFREG|0755, st_size=2220400, ...}, AT_EMPTY_PATH) = 0
+openat(AT_FDCWD, "/usr/lib/locale/locale-archive", O_RDONLY|O_CLOEXEC) = 3
+newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=3048928, ...}, AT_EMPTY_PATH) = 0
+openat(AT_FDCWD, "/usr/share/locale/locale.alias", O_RDONLY|O_CLOEXEC) = 3
+newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=2996, ...}, AT_EMPTY_PATH) = 0
+openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_CTYPE", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/lib/locale/C.utf8/LC_CTYPE", O_RDONLY|O_CLOEXEC) = 3
+newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=353616, ...}, AT_EMPTY_PATH) = 0
+openat(AT_FDCWD, "/usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache", O_RDONLY) = 3
+newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=27002, ...}, AT_EMPTY_PATH) = 0
+openat(AT_FDCWD, "/usr/lib/locale/C.UTF-8/LC_MESSAGES", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/lib/locale/C.utf8/LC_MESSAGES", O_RDONLY|O_CLOEXEC) = 3
+newfstatat(3, "", {st_mode=S_IFDIR|0755, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+openat(AT_FDCWD, "/usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES", O_RDONLY|O_CLOEXEC) = 3
+newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=48, ...}, AT_EMPTY_PATH) = 0
+openat(AT_FDCWD, "/usr/share/locale/en_US.UTF-8/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale/en_US.utf8/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale/en_US/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale/en.UTF-8/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale/en.utf8/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale/en/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale-langpack/en_US.UTF-8/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale-langpack/en_US.utf8/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale-langpack/en_US/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale-langpack/en.UTF-8/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale-langpack/en.utf8/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/usr/share/locale-langpack/en/LC_MESSAGES/gcc-11.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/real-ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/real-ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/real-ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/real-ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/real-ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/collect-ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/collect-ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/collect-ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/collect-ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/collect-ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv/bin/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/bin/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/sbin/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/bin/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/sbin/ld", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/bin/ld", {st_mode=S_IFREG|0755, st_size=1736184, ...}, 0) = 0
+access("/usr/bin/ld", X_OK)             = 0
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv/bin/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/bin/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/sbin/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/bin/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/sbin/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/bin/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/sbin/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/bin/gnm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv/bin/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/bin/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/sbin/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/bin/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/sbin/nm", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/bin/nm", {st_mode=S_IFREG|0755, st_size=44672, ...}, 0) = 0
+access("/usr/bin/nm", X_OK)             = 0
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv/bin/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/bin/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/sbin/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/bin/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/sbin/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/bin/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/sbin/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/bin/gstrip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv/bin/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/bin/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/sbin/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/bin/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/sbin/strip", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/bin/strip", {st_mode=S_IFREG|0755, st_size=166472, ...}, 0) = 0
+access("/usr/bin/strip", X_OK)          = 0
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/11/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/lib/gcc/x86_64-linux-gnu/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv/bin/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/mnt/pipeline-tools/standard/python/3.13/bin/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/sbin/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/bin/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/sbin/cc", 0x7ffe232d4820, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/bin/cc", {st_mode=S_IFREG|0755, st_size=928584, ...}, 0) = 0
+access("/usr/bin/cc", X_OK)             = 0
+access("/tmp", R_OK|W_OK|X_OK)          = 0
+openat(AT_FDCWD, "/tmp/cc6bsBMT.cdtor.c", O_RDWR|O_CREAT|O_EXCL, 0600) = 3
+openat(AT_FDCWD, "/tmp/ccG8Rscl.cdtor.o", O_RDWR|O_CREAT|O_EXCL, 0600) = 3
+vfork()                                 = 496
+wait4(496, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 496
+--- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=496, si_uid=0, si_status=0, si_utime=1, si_stime=0} ---
+newfstatat(AT_FDCWD, "/tmp/cc6bsBMT.cdtor.c", {st_mode=S_IFREG|0600, st_size=0, ...}, AT_SYMLINK_NOFOLLOW) = 0
+unlink("/tmp/cc6bsBMT.cdtor.c")         = 0
+newfstatat(AT_FDCWD, "/tmp/ccG8Rscl.cdtor.o", {st_mode=S_IFREG|0600, st_size=0, ...}, AT_SYMLINK_NOFOLLOW) = 0
+unlink("/tmp/ccG8Rscl.cdtor.o")         = 0
+exit_group(0)                           = ?
++++ exited with 0 +++

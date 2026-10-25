@@ -1,0 +1,38 @@
+[
+  {
+    "target": "src/app",
+    "dependency": "src/main.o",
+    "kind": "ACTUAL_READ_OPEN",
+    "evidence": {
+      "source": "system_call",
+      "trace_file": "t.19",
+      "line": 82,
+      "pid": 19,
+      "operation": "openat"
+    }
+  },
+  {
+    "target": "src/main.o",
+    "dependency": "src/config.h",
+    "kind": "ACTUAL_READ_OPEN",
+    "evidence": {
+      "source": "system_call",
+      "trace_file": "t.15",
+      "line": 579,
+      "pid": 15,
+      "operation": "openat"
+    }
+  },
+  {
+    "target": "src/main.o",
+    "dependency": "src/main.c",
+    "kind": "ACTUAL_READ_OPEN",
+    "evidence": {
+      "source": "system_call",
+      "trace_file": "t.15",
+      "line": 67,
+      "pid": 15,
+      "operation": "openat"
+    }
+  }
+]

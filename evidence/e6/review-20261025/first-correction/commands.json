@@ -1,0 +1,32 @@
+[
+  {
+    "name": "prepare",
+    "command": "mkdir -p work/e06-cwd-20261025T093207Z/fixture/src",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "before-fix",
+    "command": "docker run --rm --network none --user 0:0 --cap-add SYS_PTRACE --mount type=bind,src=/root/241880099/buildchecker/work/e06-cwd-20261025T093207Z/fixture,dst=/fixture,readonly --mount type=bind,src=/root/241880099/buildchecker/work/e06-cwd-20261025T093207Z,dst=/results e6-buildchecker:241880099 python3 -m buildchecker full-check --fixture /fixture --out /results/before-fix --clean-command \"make -C src clean\" --build-command \"make -C src app\" --fail-on-findings",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "build",
+    "command": "docker build --progress=plain -f services/buildchecker/Dockerfile -t e6-buildchecker:241880099 . > work/e06-cwd-20261025T093207Z/build.log 2>&1",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "service-tests",
+    "command": "docker run --rm --network none e6-buildchecker:241880099 pytest",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "after-fix",
+    "command": "docker run --rm --network none --user 0:0 --cap-add SYS_PTRACE --mount type=bind,src=/root/241880099/buildchecker/work/e06-cwd-20261025T093207Z/fixture,dst=/fixture,readonly --mount type=bind,src=/root/241880099/buildchecker/work/e06-cwd-20261025T093207Z,dst=/results e6-buildchecker:241880099 python3 -m buildchecker full-check --fixture /fixture --out /results/after-fix --clean-command \"make -C src clean\" --build-command \"make -C src app\" --fail-on-findings",
+    "exit_code": 1,
+    "expected": 0
+  }
+]

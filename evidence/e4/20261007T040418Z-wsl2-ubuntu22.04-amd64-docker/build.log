@@ -1,0 +1,56 @@
+time="2026-10-07T12:04:19+08:00" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [echecker internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.90kB 0.0s done
+#1 DONE 0.1s
+
+#2 [echecker internal] load metadata for docker.io/library/python:3.13-slim@sha256:bf44cdfcb76cd3b41e879bc058fc37ec5872002ccfde7fcb765e218cde0cd79c
+#2 DONE 0.0s
+
+#3 [echecker internal] load .dockerignore
+#3 transferring context: 256B 0.0s done
+#3 DONE 0.0s
+
+#4 [echecker 1/8] FROM docker.io/library/python:3.13-slim@sha256:bf44cdfcb76cd3b41e879bc058fc37ec5872002ccfde7fcb765e218cde0cd79c
+#4 DONE 0.0s
+
+#5 [echecker internal] load build context
+#5 transferring context: 3.38kB 0.2s done
+#5 DONE 0.3s
+
+#6 [echecker 2/8] RUN apt-get update  && apt-get install -y --no-install-recommends       gcc make libc6-dev strace git ca-certificates  && rm -rf /var/lib/apt/lists/*  && dpkg-query -W -f='${Package}=${Version}\n'       gcc make libc6-dev strace git       > /opt/toolchain.lock
+#6 CACHED
+
+#7 [echecker 5/8] RUN useradd --uid 10001 --create-home app  && install -d -o app -g app /app
+#7 CACHED
+
+#8 [echecker 7/8] COPY --chown=app:app contracts/examples/incremental-check/ /contracts/examples/incremental-check/
+#8 CACHED
+
+#9 [echecker 3/8] COPY requirements-dev.lock /tmp/requirements-dev.lock
+#9 CACHED
+
+#10 [echecker 4/8] RUN pip install --no-cache-dir --require-hashes -r /tmp/requirements-dev.lock  && rm -f /tmp/requirements-dev.lock
+#10 CACHED
+
+#11 [echecker 6/8] COPY --chown=app:app services/echecker/ /app/
+#11 CACHED
+
+#12 [echecker 8/8] WORKDIR /app
+#12 CACHED
+
+#13 [echecker] exporting to image
+#13 exporting layers done
+#13 writing image sha256:b61af4ef1eb79e02f4394c3f553b12fa24cdcc5d49e31457687091520856e24e done
+#13 naming to docker.io/library/e4-echecker:local done
+#13 DONE 0.0s
+
+#14 [echecker] resolving provenance for metadata file
+#14 DONE 0.0s
+time="2026-10-07T12:04:19+08:00" level=warning msg="current commit information was not captured by the build" error="failed to read current commit information with git rev-parse --is-inside-work-tree"
+ echecker  Built
+image id: sha256:b61af4ef1eb79e02f4394c3f553b12fa24cdcc5d49e31457687091520856e24e
+repo digests: (none: locally built image has no registry digest)
+size bytes: 436504582
+config user: app

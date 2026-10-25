@@ -1,0 +1,68 @@
+[
+  {
+    "name": "prepare",
+    "command": "mkdir work/e06-20261025T090412Z",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "build",
+    "command": "docker build --progress=plain -f services/buildchecker/Dockerfile -t e6-buildchecker:241880099 . > work/e06-20261025T090412Z/build.log 2>&1",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "unit-tests",
+    "command": "docker run --rm --network none e6-buildchecker:241880099 pytest",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "version",
+    "command": "docker run --rm --network none e6-buildchecker:241880099 python3 -m buildchecker version",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "smoke",
+    "command": "docker run --rm --network none --cap-add SYS_PTRACE e6-buildchecker:241880099 python3 -m buildchecker smoke",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "before",
+    "command": "python3 scripts/run_e6.py --out work/e06-20261025T090412Z/before",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "after",
+    "command": "python3 scripts/run_e6.py --fixed --out work/e06-20261025T090412Z/after",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "verify-before-after",
+    "command": "python3 scripts/verify_e6_evidence.py --before work/e06-20261025T090412Z/before/evidence/findings.json --after work/e06-20261025T090412Z/after/evidence/findings.json",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "build-failure",
+    "command": "docker run --rm --network none --cap-add SYS_PTRACE --mount type=bind,src=/root/241880099/buildchecker/work/e06-20261025T090412Z,dst=/evidence e6-buildchecker:241880099 python3 -m buildchecker full-check --fixture /app/fixtures/md-rd --out /evidence/build-failure --build-command \"make missing-target\" --fail-on-findings",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "toolchain",
+    "command": "docker run --rm --network none e6-buildchecker:241880099 cat /opt/toolchain.lock > work/e06-20261025T090412Z/toolchain.lock",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "pack",
+    "command": "tar -czf work/e06-20261025T090412Z.tar.gz -C work/e06-20261025T090412Z .",
+    "exit_code": 0,
+    "expected": 0
+  }
+]

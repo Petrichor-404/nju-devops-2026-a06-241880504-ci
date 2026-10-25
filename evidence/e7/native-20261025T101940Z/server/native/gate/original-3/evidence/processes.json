@@ -1,0 +1,72 @@
+[
+  {
+    "pid": 65,
+    "parent": null,
+    "executables": [
+      "/usr/bin/make"
+    ],
+    "job_pid": null,
+    "cwd": "/repo/work/e7-native-20261025T101940Z/native/gate/original-3/evidence/project",
+    "recipe_cwd": "/repo/work/e7-native-20261025T101940Z/native/gate/original-3/evidence/project"
+  },
+  {
+    "pid": 66,
+    "parent": 65,
+    "executables": [
+      "/usr/bin/cc"
+    ],
+    "job_pid": 66,
+    "cwd": "/repo/work/e7-native-20261025T101940Z/native/gate/original-3/evidence/project",
+    "recipe_cwd": null
+  },
+  {
+    "pid": 67,
+    "parent": 66,
+    "executables": [
+      "/usr/libexec/gcc/x86_64-linux-gnu/14/cc1"
+    ],
+    "job_pid": 66,
+    "cwd": "/repo/work/e7-native-20261025T101940Z/native/gate/original-3/evidence/project",
+    "recipe_cwd": null
+  },
+  {
+    "pid": 68,
+    "parent": 66,
+    "executables": [
+      "/usr/bin/as"
+    ],
+    "job_pid": 66,
+    "cwd": "/repo/work/e7-native-20261025T101940Z/native/gate/original-3/evidence/project",
+    "recipe_cwd": null
+  },
+  {
+    "pid": 69,
+    "parent": 65,
+    "executables": [
+      "/usr/bin/cc"
+    ],
+    "job_pid": 69,
+    "cwd": "/repo/work/e7-native-20261025T101940Z/native/gate/original-3/evidence/project",
+    "recipe_cwd": null
+  },
+  {
+    "pid": 70,
+    "parent": 69,
+    "executables": [
+      "/usr/libexec/gcc/x86_64-linux-gnu/14/collect2"
+    ],
+    "job_pid": 69,
+    "cwd": "/repo/work/e7-native-20261025T101940Z/native/gate/original-3/evidence/project",
+    "recipe_cwd": null
+  },
+  {
+    "pid": 71,
+    "parent": 70,
+    "executables": [
+      "/usr/bin/ld"
+    ],
+    "job_pid": 69,
+    "cwd": "/repo/work/e7-native-20261025T101940Z/native/gate/original-3/evidence/project",
+    "recipe_cwd": null
+  }
+]

@@ -1,73 +1,63 @@
 # NJU DevOps 2026 · A06
 
-A06 课程项目仓库，持续保存 E2 及后续实验的接口契约、测试基线、服务实现和验证证据。
+## 项目简介
 
-## 项目目标
-
-本项目围绕 GNU Make 项目的构建依赖展开：
-
-- **BuildChecker**：通过 clean build 的实际执行依赖与 GNU Make 声明依赖对照，检测缺失依赖（MD）和冗余依赖（RD）。
-- **EChecker**：以上一提交的实际依赖图为基线，结合增量构建、源码 include 变化和 Makefile 命令变化更新依赖图并检测错误变化。
-- 与配对组 B06 的 **DRAFT** 和 **MDFixer** 通过版本化接口契约交换环境、错误报告、补丁和验证结果。
-
-最终协作链路：
-
-```text
-DRAFT → BuildChecker → EChecker → MDFixer → 重新构建、测试和检测
-```
-
-## 团队
+A06 课程项目围绕 GNU Make 的构建依赖检测，维护 BuildChecker 全量检测、EChecker 增量检查契约，以及与 B06 DRAFT/MDFixer 的协作接口。
 
 | 成员 | 主要职责 |
 |---|---|
-| 蔡利扬 | 公共 Job 模型、OpenAPI、校验脚本、最终集成 |
-| 王胜晟 | BuildChecker、FULL_CHECK、MD/RD 报告、DRAFT 交接 |
-| 王自宽 | EChecker、INCREMENTAL_CHECK、基线与变化报告、MDFixer 交接 |
+| 蔡利扬 | 公共 Job 模型、OpenAPI、校验入口与集成 |
+| 王胜晟 | BuildChecker、FULL_CHECK、MD/RD 报告 |
+| 王自宽 | EChecker、INCREMENTAL_CHECK、基线与变化报告 |
 
-具体文件边界、分支和验收标准见 [`TEAM_TASKS.md`](TEAM_TASKS.md)。
+## 核心功能
 
-## 仓库结构
+- `full-check`：执行 clean build，对照实际文件依赖与 Make 声明，输出 MD/RD、两张图、进程记录与原始日志。
+- `version`、`smoke`：查看服务版本，确认 Make、GCC、strace 构建环境。
+- 独立修复副本：保留原始样例，仅修改副本 Makefile，复检并对照输入哈希。
+- 版本化契约：统一异步 Job、FULL_CHECK、INCREMENTAL_CHECK 与 B06 交接样例。
 
-```text
-contracts/              接口 Schema、OpenAPI 和有效/无效样例
-docs/e2/                E2 设计文档、ADR、配对组交接记录
-docs/e3/                E3 测试基线文档
-experiments/e3/         可复现实验样本和脚本
-services/build-checker/ 后续 BuildChecker 实现
-services/echecker/      后续 EChecker 实现
-scripts/                契约及项目级校验脚本
-evidence/               可提交的验证证据；本地临时证据不入库
+## 快速启动
+
+在 Linux 云服务器的仓库根目录执行，环境要求 Docker、Git、Python 3：
+
+```bash
+docker build \
+    -f services/buildchecker/Dockerfile \
+    -t e6-buildchecker:241880099 .
+python3 scripts/run_e6.py --out work/e6-before
 ```
 
-## 当前阶段：E2
+原始样例返回两条依赖错误，退出码为 `1`、检测状态为 `SUCCEEDED`。随后检测修复副本：
 
-E2 只定义可执行、可验证的接口契约，不要求部署 HTTP 服务。完成标准：
+```bash
+python3 scripts/run_e6.py --fixed --out work/e6-after
+python3 scripts/verify_e6_evidence.py \
+    --before work/e6-before/evidence/findings.json \
+    --after work/e6-after/evidence/findings.json
+```
 
-- 四类异步任务可由统一 Job 模型表达；
-- FULL_CHECK 与 INCREMENTAL_CHECK 有完整请求、响应和拒绝样例；
-- 系统执行失败与正常检测到 MD/RD 明确分离；
-- 产物引用绑定生产任务、提交 SHA 和构建配置；
-- B06 能理解并确认 DRAFT → BuildChecker 与 EChecker → MDFixer 的交接；
-- 每项工作可追溯到真实成员提交。
+预期修复后退出码为 `0`，校验输出 `passed=true`。每次重跑更换结果目录。
 
-## Git 协作
+## 文档导航
 
-- `main` 只接收经过检查的内容。
-- 王胜晟使用 `feat/full-check-contract`。
-- 王自宽使用 `feat/incremental-contract`。
-- 蔡利扬使用 `feat/common-contract`，并负责合并。
-- 每次合并前运行 `python scripts/validate.py`；需要同时检查 B06 固定标签和公开产物时运行 `python scripts/validate.py --online`。
-- 校验环境要求 Python 3.9 或更新版本；首次运行先执行 `python -m pip install -r requirements-dev.txt`。
+| 内容 | 文档 |
+|---|---|
+| 任务与成员记录 | [BACKLOG](BACKLOG.md)、[CONTRIBUTIONS](CONTRIBUTIONS.md)、[TEAM_TASKS](TEAM_TASKS.md) |
+| E2 契约与交接 | [BuildChecker](docs/e2/BUILDCHECKER_CONTRACT.md)、[EChecker](docs/e2/ECHECKER_CONTRACT.md)、[DRAFT 交接](docs/e2/DRAFT_TO_BUILDCHECKER.md) |
+| E3 样例 | [MD/RD 基线](docs/e3/MD_RD_BASELINE.md) |
+| E4 环境 | [运行与服务器记录](docs/e4/BUILDCHECKER_ENVIRONMENT.md) |
+| E5 原始复现 | [计划](docs/e5/PLAN.md)、[报告](docs/e5/REPRODUCTION.md)、[测试审查](docs/e5/REVIEW.md) |
+| E06 自动检测 | [计划](docs/e6/PLAN.md)、[设计](docs/e6/DESIGN.md)、[运行](docs/e6/RUN.md)、[实施报告](docs/e6/IMPLEMENTATION.md) |
+| E7 测试与 CI | [计划](docs/e7/PLAN.md)、[运行](docs/e7/RUN.md)、[实施报告](docs/e7/IMPLEMENTATION.md)、[Gitee 接入](docs/e7/GITEE.md) |
+| AI 使用记录 | [AI_USAGE](AI_USAGE.md) |
 
-## 配对组状态
+## 当前版本状态
 
-配对组为 B06。双方已接受 `e2-contract-v1` 作为 REPAIR 联调基线，并接受 `e2-draft-contract-v3` 作为 DRAFT → BuildChecker 联调基线；固定提交、资源地址和 A06 独立验证结果分别见 `contracts/baselines/b06-repair-e2-contract-v1.json` 与 `contracts/baselines/b06-draft-e2-contract-v3.json`。
+BuildChecker 教学版 `0.2.0` 已完成 E06 实现及提交前审查：16 项服务测试通过，修复前精确两条发现、修复后为空，输入仅 Makefile 变化；make -C 子目录构建使用统一路径基准。
 
+E7 服务器及 Gitee 云端已完成正常、故意失败与恢复验证，服务测试 17 项、独立判定测试 7 项通过。main 强制要求 e7-a-quality-gate 成功，实验 PR 已验证失败拦截和恢复通过；下一项是人工确认与合并。
 
-## E4 可重复工程环境
+教学范围：单个 Make 进程、每个 recipe 一个最终输出、项目内文件，实际依赖按成功只读打开文件建模。
 
-已加入课程实验包的 A-buildchecker 原版模板。E2/E3 内容继续保留。
-
-服务器准备好 Docker、Compose、buildx 后，每名组员在自己的学号目录克隆本仓库，设置本地 Git 身份，再执行 `make doctor` 和 `make all`。详细操作、预期结果和留证据规则见 [E4 操作说明](docs/e4/README.md)。
-
-仅在个人克隆中设置 `git config --local user.name <学号>` 和 `git config --local user.email <学号>@localhost`；运行证据保存在 `work/<时间>/`，不提交。A 组 E4 无需真实 API Key。
+E4 另一名组员重跑对照待完成。E2 配对基线采用 B06 `e2-contract-v1` 与 `e2-draft-contract-v3`，具体版本见 `contracts/baselines/`。

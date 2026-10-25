@@ -1,0 +1,43 @@
+execve("/usr/bin/make", ["make", "--no-print-directory", "CC=cc", "CFLAGS=-O0 -Wall -Wextra"], 0x7fffbffdcd60 /* 10 vars */) = 0
+access("/etc/ld.so.preload", R_OK)      = -1 ENOENT (No such file or directory)
+openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+getcwd("/tmp/buildchecker-smoke/sample", 4096) = 31
+newfstatat(AT_FDCWD, "/usr/gnu/include", 0x7ffc0df87d80, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/include", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+newfstatat(AT_FDCWD, "/usr/include", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+newfstatat(AT_FDCWD, ".", {st_mode=S_IFDIR|0755, st_size=4096, ...}, 0) = 0
+openat(AT_FDCWD, ".", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3
+openat(AT_FDCWD, "Makefile", O_RDONLY)  = 3
+newfstatat(AT_FDCWD, "RCS", 0x7ffc0df87cc0, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "SCCS", 0x7ffc0df87cc0, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "Makefile", {st_mode=S_IFREG|0777, st_size=195, ...}, 0) = 0
+newfstatat(AT_FDCWD, "app", 0x7ffc0df85a90, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "main.o", 0x7ffc0df85930, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "main.c", {st_mode=S_IFREG|0777, st_size=100, ...}, 0) = 0
+newfstatat(AT_FDCWD, "unused.h", {st_mode=S_IFREG|0777, st_size=72, ...}, 0) = 0
+newfstatat(AT_FDCWD, "/usr/local/bin/cc", 0x7ffc0df873e0, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/sbin/cc", 0x7ffc0df873e0, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/bin/cc", 0x7ffc0df873e0, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/sbin/cc", 0x7ffc0df873e0, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/bin/cc", {st_mode=S_IFREG|0755, st_size=1162264, ...}, 0) = 0
+access("/usr/bin/cc", X_OK)             = 0
+newfstatat(AT_FDCWD, "/usr/bin/cc", {st_mode=S_IFREG|0755, st_size=1162264, ...}, 0) = 0
+clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0x783a33e52000, stack_size=0x9000}, 88) = -1 ENOSYS (Function not implemented)
+clone(child_stack=0x783a33e5aff0, flags=CLONE_VM|CLONE_VFORK|SIGCHLD) = 19
+wait4(-1, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 19
+newfstatat(AT_FDCWD, "main.o", {st_mode=S_IFREG|0644, st_size=1368, ...}, 0) = 0
+newfstatat(AT_FDCWD, "/usr/local/bin/cc", 0x7ffc0df87540, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/sbin/cc", 0x7ffc0df87540, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/local/bin/cc", 0x7ffc0df87540, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/sbin/cc", 0x7ffc0df87540, 0) = -1 ENOENT (No such file or directory)
+newfstatat(AT_FDCWD, "/usr/bin/cc", {st_mode=S_IFREG|0755, st_size=1162264, ...}, 0) = 0
+access("/usr/bin/cc", X_OK)             = 0
+newfstatat(AT_FDCWD, "/usr/bin/cc", {st_mode=S_IFREG|0755, st_size=1162264, ...}, 0) = 0
+clone3({flags=CLONE_VM|CLONE_VFORK|CLONE_CLEAR_SIGHAND, exit_signal=SIGCHLD, stack=0x783a33e52000, stack_size=0x9000}, 88) = -1 ENOSYS (Function not implemented)
+clone(child_stack=0x783a33e5aff0, flags=CLONE_VM|CLONE_VFORK|SIGCHLD) = 22
+wait4(-1, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 22
+newfstatat(AT_FDCWD, "app", {st_mode=S_IFREG|0755, st_size=15952, ...}, 0) = 0
+chdir("/tmp/buildchecker-smoke/sample") = 0
+exit_group(0)                           = ?
++++ exited with 0 +++

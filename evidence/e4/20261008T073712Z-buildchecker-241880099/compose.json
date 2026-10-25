@@ -1,0 +1,78 @@
+{
+  "name": "nju-devops-2026-a06",
+  "services": {
+    "buildchecker": {
+      "cap_add": [
+        "SYS_PTRACE"
+      ],
+      "cpus": 2,
+      "command": [
+        "python",
+        "-m",
+        "buildchecker.cli",
+        "smoke",
+        "--output",
+        "/tmp/buildchecker-smoke"
+      ],
+      "entrypoint": null,
+      "image": "e4-buildchecker:241880099",
+      "mem_limit": "1073741824",
+      "network_mode": "none",
+      "pids_limit": 256,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/mnt/d/学习资料/Devops/nju-devops-2026-a06/work",
+          "target": "/work",
+          "bind": {}
+        }
+      ],
+      "working_dir": "/app",
+      "build": {
+        "context": "/mnt/d/学习资料/Devops/nju-devops-2026-a06",
+        "dockerfile": "Dockerfile",
+        "args": {
+          "SERVICE": "buildchecker"
+        }
+      }
+    },
+    "echecker": {
+      "cap_add": [
+        "SYS_PTRACE"
+      ],
+      "cpus": 2,
+      "command": [
+        "python",
+        "-m",
+        "echecker.smoke"
+      ],
+      "entrypoint": null,
+      "image": "e4-echecker:241880099",
+      "mem_limit": "1073741824",
+      "network_mode": "none",
+      "pids_limit": 256,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "/mnt/d/学习资料/Devops/nju-devops-2026-a06/work",
+          "target": "/work",
+          "bind": {}
+        }
+      ],
+      "working_dir": "/work",
+      "build": {
+        "context": "/mnt/d/学习资料/Devops/nju-devops-2026-a06",
+        "dockerfile": "Dockerfile",
+        "args": {
+          "SERVICE": "echecker"
+        }
+      }
+    }
+  }
+}

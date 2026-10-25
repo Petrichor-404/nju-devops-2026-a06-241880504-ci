@@ -1,0 +1,66 @@
+[
+    {
+        "Id": "sha256:8350df8eb12666aa4502f1de2318a08823aa89e02402fd2b814818d71856cc27",
+        "RepoTags": [
+            "e4-buildchecker:241880099"
+        ],
+        "RepoDigests": [
+            "e4-buildchecker@sha256:8350df8eb12666aa4502f1de2318a08823aa89e02402fd2b814818d71856cc27"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-08T19:05:11.661767467+08:00",
+        "Config": {
+            "User": "app",
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.13.14",
+                "PYTHON_SHA256=639e43243c620a308f968213df9e00f2f8f62332f7adbaa7a7eeb9783057c690",
+                "LC_ALL=C.UTF-8",
+                "TZ=UTC",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1"
+            ],
+            "Cmd": [
+                "python3",
+                "-m",
+                "buildchecker",
+                "--help"
+            ],
+            "WorkingDir": "/app",
+            "Labels": {
+                "com.docker.compose.project": "e4-buildchecker-241880099",
+                "com.docker.compose.service": "buildchecker",
+                "com.docker.compose.version": "2.40.3"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 164848220,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:f4f8b983b714f130e2cff99176baa26352db6a55d3622e10ada40f2b4720a4eb",
+                "sha256:7ef9ddba6965cfcb2dcd5bf24e61737a0031c2d9be2b3377339111ab1ad3f0f2",
+                "sha256:ef9f8c7c1d6b6b918d5e93cba9a7de4c837e3047ca733296bd396d9a413ae64f",
+                "sha256:fde42b5dd2510411f5cd411982dd5fa72f546553ccba3e5260f33a3da21bbf8f",
+                "sha256:f7559e4af68fee9b22e934b18dd61bde9eef86b3fb11deb4b9d12f4e86b91822",
+                "sha256:4bc59985dba2d8c04f3070e62eb661c94ddcb2a04d62094900db95747f225936",
+                "sha256:3a432063f9aa3dcc471fc4e79a59e1513e0883bcb8e2b6ec706fd8cdd609b04e",
+                "sha256:f2191bc99c5118fdd2aad056d44e2303d443c03dd99f1d0500f2365841baf20b",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:a9b27fddaef4e5df92c597285005776a216edaa13fbe1a5e68e511071d15fe53",
+                "sha256:7d079df2ed86dd5b931c4043c3c1c076b46716be7754d29b9ceefa7210d2a4ac"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-10-08T11:05:21.758353284Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:8350df8eb12666aa4502f1de2318a08823aa89e02402fd2b814818d71856cc27",
+            "size": 856
+        }
+    }
+]

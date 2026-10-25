@@ -14,10 +14,10 @@ BuildChecker 必须在固定提交、固定构建配置和可运行环境中执�
 | 可运行镜像引用 | `input.runtime_environment.image` | 镜像能否取得、是否固定到不可变摘要；摘要可填 `image_digest`。 |
 | OS、架构、编译器等工具版本 | `input.runtime_environment.os`、`architecture`、`tool_versions` | 与镜像中的真实工具一致。 |
 | 构建配置编号 | `input.runtime_environment.configuration_id` | 能区分编译参数、环境和构建模式；图与报告沿用同一编号。 |
-| DRAFT 的构建过程日志 | B06 的独立产物，供 A06 了解环境；当前 `FULL_CHECK` 请求没有接收它的字段 | A06 与 B06 都知道怎样读取，并能追查到 DRAFT 任务。 |
+| DRAFT 的构建过程日志 | B06 的独立产物，供 A06 了解环境；日志由 DRAFT 任务的 Artifact 引用提供 | A06 与 B06 都知道怎样读取，并能追查到 DRAFT 任务。 |
 | clean、build、可选 verify 命令 | `input.build` | 命令由哪方提供或确认，需双方决定。 |
 
-这里的字段路径是 A06 已定义的 `FULL_CHECK` 请求字段；左侧不是 B06 已确认的 DRAFT 输出 Schema。DRAFT 的日志与 `FULL_CHECK` 成功结果中可选的 `build_log` 分属不同任务，应各自记录 `producer_job_id`。A06 的有效请求样例暂用 `example.org/a06/build-env:1.0` 演示镜像引用，不表示该镜像真实存在。
+这里的字段路径是 A06 已定义的 `FULL_CHECK` 请求字段；左侧为 DRAFT 交接内容提案。DRAFT 的日志与 `FULL_CHECK` 成功结果中可选的 `build_log` 分属不同任务，应各自记录 `producer_job_id`。A06 的有效请求样例暂用 `example.org/a06/build-env:1.0` 演示镜像引用，该引用为教学占位符。
 
 ## 3. 调用前的核对
 

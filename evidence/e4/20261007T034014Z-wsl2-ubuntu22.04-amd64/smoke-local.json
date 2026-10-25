@@ -1,0 +1,92 @@
+{
+  "passed": 11,
+  "total": 11,
+  "checks": [
+    {
+      "check": "baseline-check request-valid.json",
+      "observed": null,
+      "expected": null,
+      "ok": true
+    },
+    {
+      "check": "baseline-check request-invalid-missing-baseline.json",
+      "observed": "BASELINE_2001",
+      "expected": "BASELINE_2001",
+      "ok": true
+    },
+    {
+      "check": "baseline-check request-invalid-base-commit.json",
+      "observed": "REQUEST_1001",
+      "expected": "REQUEST_1001",
+      "ok": true
+    },
+    {
+      "check": "baseline-check request-invalid-job-type.json",
+      "observed": "REQUEST_1001",
+      "expected": "REQUEST_1001",
+      "ok": true
+    },
+    {
+      "check": "baseline-check request-invalid-baseline-commit-mismatch.json",
+      "observed": "BASELINE_2002",
+      "expected": "BASELINE_2002",
+      "ok": true
+    },
+    {
+      "check": "baseline-check request-invalid-baseline-report-commit.json",
+      "observed": "BASELINE_2002",
+      "expected": "BASELINE_2002",
+      "ok": true
+    },
+    {
+      "check": "baseline-check request-invalid-baseline-configuration-mismatch.json",
+      "observed": "BASELINE_2003",
+      "expected": "BASELINE_2003",
+      "ok": true
+    },
+    {
+      "check": "baseline-check request-invalid-baseline-split-producer.json",
+      "observed": "BASELINE_2001",
+      "expected": "BASELINE_2001",
+      "ok": true
+    },
+    {
+      "check": "baseline-check request-invalid-same-commit.json",
+      "observed": "REQUEST_1001",
+      "expected": "REQUEST_1001",
+      "ok": true
+    },
+    {
+      "check": "delta counts",
+      "observed": {
+        "current": {
+          "missing": 2,
+          "redundant": 2
+        },
+        "delta": {
+          "added": 2,
+          "removed": 1,
+          "unchanged": 2
+        }
+      },
+      "expected": {
+        "current": {
+          "missing": 2,
+          "redundant": 2
+        },
+        "delta": {
+          "added": 2,
+          "removed": 1,
+          "unchanged": 2
+        }
+      },
+      "ok": true
+    },
+    {
+      "check": "delta handoff_candidates",
+      "observed": 2,
+      "expected": 2,
+      "ok": true
+    }
+  ]
+}

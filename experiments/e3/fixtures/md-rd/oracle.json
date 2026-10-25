@@ -1,0 +1,26 @@
+{
+  "provenance": "INSTRUCTOR_ORACLE",
+  "source": "E3_并行测试基线_20260910.pptx, slides 17-22 (physical slide order)",
+  "scope": {
+    "target": "main.o",
+    "dependencies": "Project source and headers for this fixture only; system headers are excluded",
+    "build_command": ["make", "--no-print-directory", "CC=cc", "CFLAGS=-O0 -Wall -Wextra"]
+  },
+  "findings": [
+    {
+      "type": "MISSING",
+      "target": "main.o",
+      "dependency": "config.h",
+      "basis": "main.c includes config.h; main.o prerequisites omit config.h",
+      "expected_behavior": "After VALUE changes from 1 to 2, incremental make still outputs 1; a clean build outputs 2"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "main.o",
+      "dependency": "unused.h",
+      "basis": "main.o declares unused.h; main.c and config.h do not include it",
+      "expected_behavior": "Changing only the unused.h comment causes main.o to be rebuilt while app still outputs 2"
+    }
+  ],
+  "notice": "Human reference answers, not BuildChecker output and not an accuracy measurement"
+}

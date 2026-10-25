@@ -1,0 +1,8 @@
+{
+  "services/buildchecker/buildchecker/__init__.py": "e96af5d1878603648fb73ef452990d162c2068fda3c72a3fe9b8e8c33c84b738",
+  "services/buildchecker/buildchecker/cli.py": "da6521fb852d4355e5e9ec638cd339f2852e5842dcba55d36626f4cef6dca6c4",
+  "services/buildchecker/buildchecker/fullcheck.py": "21a66422856be2d46a28db3569a9645864a83622d552841873e3c6a82fdea0e9",
+  "services/buildchecker/tests/test_fullcheck.py": "c143d2f7ab2608284a3f5a575f593a0f66531f668c8271590d37a799ead46bac",
+  "scripts/run_e6.py": "1a61ef93821ec4a5588086237aff637ad9b11eff4c41084aac105d3d3f170249",
+  "scripts/verify_e6_evidence.py": "8583f3e077e5b1bfad399bee6d44d82c0ed03c97368a1413d2d34dca9dcaf948"
+}

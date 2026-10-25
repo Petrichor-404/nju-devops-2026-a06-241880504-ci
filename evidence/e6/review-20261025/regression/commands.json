@@ -1,0 +1,56 @@
+[
+  {
+    "name": "prepare",
+    "command": "mkdir -p work/e06-cwd-20261025T093355Z/fixture/src",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "before-fix",
+    "command": "docker run --rm --network none --user 0:0 --cap-add SYS_PTRACE --mount type=bind,src=/root/241880099/buildchecker/work/e06-cwd-20261025T093355Z/fixture,dst=/fixture,readonly --mount type=bind,src=/root/241880099/buildchecker/work/e06-cwd-20261025T093355Z,dst=/results e6-buildchecker:241880099 python3 -m buildchecker full-check --fixture /fixture --out /results/before-fix --clean-command \"make -C src clean\" --build-command \"make -C src app\" --fail-on-findings",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "build",
+    "command": "docker build --progress=plain -f services/buildchecker/Dockerfile -t e6-buildchecker:241880099 . > work/e06-cwd-20261025T093355Z/build.log 2>&1",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "service-tests",
+    "command": "docker run --rm --network none e6-buildchecker:241880099 pytest",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "after-fix",
+    "command": "docker run --rm --network none --user 0:0 --cap-add SYS_PTRACE --mount type=bind,src=/root/241880099/buildchecker/work/e06-cwd-20261025T093355Z/fixture,dst=/fixture,readonly --mount type=bind,src=/root/241880099/buildchecker/work/e06-cwd-20261025T093355Z,dst=/results e6-buildchecker:241880099 python3 -m buildchecker full-check --fixture /fixture --out /results/after-fix --clean-command \"make -C src clean\" --build-command \"make -C src app\" --fail-on-findings",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "original-regression",
+    "command": "python3 scripts/run_e6.py --out work/e06-cwd-20261025T093355Z/original",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "fixed-regression",
+    "command": "python3 scripts/run_e6.py --fixed --out work/e06-cwd-20261025T093355Z/fixed",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "verify-regression",
+    "command": "python3 scripts/verify_e6_evidence.py --before work/e06-cwd-20261025T093355Z/original/evidence/findings.json --after work/e06-cwd-20261025T093355Z/fixed/evidence/findings.json",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "pack",
+    "command": "tar -czf work/e06-cwd-20261025T093355Z.tar.gz -C work/e06-cwd-20261025T093355Z .",
+    "exit_code": 0,
+    "expected": 0
+  }
+]

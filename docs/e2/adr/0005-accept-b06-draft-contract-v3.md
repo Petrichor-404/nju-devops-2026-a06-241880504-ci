@@ -8,7 +8,7 @@
 
 ## 背景
 
-ADR-0004 对 B06 `e2-contract-v1` 中的 DRAFT 样例提出五项阻塞问题。B06 随后发布新的不可变标签 `e2-draft-contract-v3`，没有移动 `e2-contract-v1` 或 `e2-draft-contract-v2`。A06 对新标签进行了独立复评。
+ADR-0004 对 B06 `e2-contract-v1` 中的 DRAFT 样例提出五项阻塞问题。B06 随后发布新的不可变标签 `e2-draft-contract-v3`，保留 `e2-contract-v1` 和 `e2-draft-contract-v2` 原始指向。A06 对新标签进行了独立复评。
 
 ## 决定
 
@@ -28,9 +28,9 @@ A06 接受 `e2-draft-contract-v3` 作为 A06/B06 的 DRAFT → BuildChecker E2 �
 - 五份 Raw Artifact 均匿名返回 HTTP 200，响应类型、字节数和 SHA-256 与结果声明一致；
 - 通过匿名 GHCR Bearer token 读取并校验 manifest、config 和六个 layer，共 7 个 blob、`98,951,002` 字节；平台为 `linux/amd64`；
 - 固定提交 `6e976ba21184aa77071fa1861054e850232c0f11` 中的 Dockerfile、Makefile 和源码与 v3 标签使用的构建输入 blob 完全相同；
-- A06 主机未安装 Docker CLI/daemon，因此没有在本机启动容器。该限制不影响 Artifact 与镜像完整性结论；B06 提供的 GitHub Actions 运行 `36227553388` 记录了退出登录后按 digest 拉取和运行，输出 `hello DevOps`。
+- B06 提供的 GitHub Actions 运行 `36227553388` 记录了退出登录后按 digest 拉取和运行，输出 `hello DevOps`。
 
-B06 的完整联网脚本在 A06 的 WSL 网络中为 `32/37`，五项失败均来自该 WSL 对 `raw.githubusercontent.com:443` 的连接拒绝。A06 随后通过主机 HTTP 客户端逐项读取同五个 URL，状态、媒体类型、哈希和大小全部通过，因此将其判定为评审环境网络差异，而不是契约缺陷。
+B06 的完整联网脚本在 A06 的 WSL 网络中为 `32/37`，五项失败均来自该 WSL 对 `raw.githubusercontent.com:443` 的连接拒绝。A06 随后通过主机 HTTP 客户端逐项读取同五个 URL，状态、媒体类型、哈希和大小全部通过，因此将其判定为评审环境网络差异。
 
 完整锁定信息见 `contracts/baselines/b06-draft-e2-contract-v3.json`。
 

@@ -1,0 +1,19 @@
+{
+  "id": 27000306,
+  "head_sha": "99d20beea2d0723e3d1dce6a6c04b6fa0cb3547e",
+  "url": "https://gitee.com/api/v5/repos/yuisawe/nju-devops-2026-a06/check-runs/27000306",
+  "html_url": "https://gitee.com/yuisawe/nju-devops-2026-a06/run?id=27000306",
+  "details_url": "https://gitee.com/yuisawe/nju-devops-2026-a06/gitee_go/pipelines/builds/4749735/view",
+  "status": "completed",
+  "conclusion": "failure",
+  "started_at": "2026-10-25T19:11:03+08:00",
+  "completed_at": "2026-10-25T19:11:05+08:00",
+  "output": {
+    "title": null,
+    "summary": null,
+    "text": null,
+    "annotations_count": 0,
+    "annotations_url": "https://gitee.com/api/v5/repos/yuisawe/nju-devops-2026-a06/check-runs/27000306/annotations"
+  },
+  "name": "e7-a-quality-gate"
+}

@@ -1,0 +1,7 @@
+{
+  "command": "docker run --rm --network none --user 0:0 --cap-add SYS_PTRACE --mount type=bind,src=/root/241880099/buildchecker/work/e06-20261025T090412Z,dst=/evidence e6-buildchecker:241880099 python3 -m buildchecker full-check --fixture /app/fixtures/md-rd --out /evidence/build-failure-retry --build-command \"make missing-target\" --fail-on-findings",
+  "exit_code": 1,
+  "status": "FAILED",
+  "clean_exit_code": 0,
+  "build_exit_code": 2
+}

@@ -1,0 +1,9 @@
+case,passed,exit_code,detector_status,trace_id,error
+unit-tests,True,0,,,
+original-1,True,1,SUCCEEDED,e6-d17c152ae26445d0880717f3848a82a7,
+original-2,True,1,SUCCEEDED,e6-22295620bea64706b20a8441a07d514a,
+original-3,True,1,SUCCEEDED,e6-569c1aad92b4449eaa722f9dd4680d57,
+fixed,False,0,,,Intentional failing oracle: repaired fixture was required to have a finding
+build-failed,True,1,FAILED,e6-4503085ae126460a87f9fc24b113c693,
+unsupported,True,1,FAILED,e6-a577eeac8cf74228815e07ede7c954b3,
+timeout,True,1,TIMED_OUT,e6-d92353bfe9094d36863f4efd3d2d88da,

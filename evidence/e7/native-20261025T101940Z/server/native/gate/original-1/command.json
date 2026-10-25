@@ -1,0 +1,13 @@
+[
+  "/usr/local/bin/python3",
+  "-m",
+  "buildchecker",
+  "full-check",
+  "--fixture",
+  "/repo/work/e7-native-20261025T101940Z/native/gate/original-1/fixture",
+  "--out",
+  "/repo/work/e7-native-20261025T101940Z/native/gate/original-1/evidence",
+  "--fail-on-findings",
+  "--timeout",
+  "30"
+]

@@ -7,3 +7,16 @@ Makefile text eol=lf
 *.json text eol=lf
 *.md text eol=lf
 *.txt text eol=lf
+*.log text eol=lf
+Dockerfile text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.in text eol=lf
+*.lock text eol=lf
+.dockerignore text eol=lf
+.env.example text eol=lf
+.gitignore text eol=lf
+evidence/**/*.log -text
+evidence/e5/** -text -whitespace
+evidence/e6/** -text -whitespace
+evidence/e7/** -text -whitespace
