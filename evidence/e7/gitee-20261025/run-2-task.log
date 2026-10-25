@@ -1,0 +1,243 @@
+##################### ⚙️ container configuration #####################################################
+image: ccr-57qb48sp-vpc.cnc.su.baidubce.com/saas-gitee-go/ubuntu:plugin-26, cpu: 2, memory: 4Gi
+######################################################################################################
+shell-init: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+job-working-directory: error retrieving current directory: getcwd: cannot access parent directories: No such file or directory
+2026/10/25 18:21:43  ##################################################################################
+2026/10/25 18:21:43  #             ____________.    _       __                                        #
+2026/10/25 18:21:43  #            / __________/    (*)  .__/ /_.   _________.   _________.            #
+2026/10/25 18:21:43  #           / /   ________.  / /  /__  __/   / _____  /   / _____  /             #
+2026/10/25 18:21:43  #          / /   /_____/ /  / /    / /      / /____/ /   / /____/ /              #
+2026/10/25 18:21:43  #         / /________/ /   / /    / /__.   / /______.   / /______.               #
+2026/10/25 18:21:43  #         \_____**____/   /_/    /_**_/    \__**___/    \__**___/                #
+2026/10/25 18:21:43  #                                                                                #
+2026/10/25 18:21:43  ################################################################################## 
+2026/10/25 18:21:43 
+2026/10/25 18:21:43 The task resource is CPU[2000m] and Memory[4096Mi]
+2026/10/25 18:21:43 The task image's version is plugin-26
+2026/10/25 18:21:43 Plugin shared library configured
+2026/10/25 18:21:43 custom-build plugin start ++++++++++++++++++
+2026/10/25 18:21:43 WORKSPACE=/root/workspace/yuisawe/nju-devops-2026-a06
+2026/10/25 18:21:43 GITEE_GO_PLUGIN_UPSTREAM_ARTIFACTS=[]
+2026/10/25 18:21:43 PLUGIN_ARTIFACT_BUILD_PATH=
+2026/10/25 18:21:43 ################################# start exec user define command #################################################
+2026/10/25 18:21:43 + set -e
+2026/10/25 18:21:43 + source setup python 3.13
+2026/10/25 18:21:43 ++ '[' 2 -eq 0 ']'
+2026/10/25 18:21:43 ++ '[' 2 -eq 1 ']'
+2026/10/25 18:21:43 ++ language=python
+2026/10/25 18:21:43 ++ version=3.13
+2026/10/25 18:21:43 ++ '[' -z /mnt/pipeline-tools ']'
+2026/10/25 18:21:43 ++ case "$language" in
+2026/10/25 18:21:43 ++ setup_dispatch setup_python python 3.13
+2026/10/25 18:21:43 ++ local fn=setup_python dir=python version=3.13
+2026/10/25 18:21:43 +++ setup_resolve_version python 3.13
+2026/10/25 18:21:43 +++ local tool=python
+2026/10/25 18:21:43 +++ local version=3.13
+2026/10/25 18:21:43 +++ '[' -n 3.13 ']'
+2026/10/25 18:21:43 +++ echo 3.13
+2026/10/25 18:21:43 +++ return 0
+2026/10/25 18:21:43 ++ version=3.13
+2026/10/25 18:21:43 ++ setup_python 3.13
+2026/10/25 18:21:43 ++ local version=3.13
+2026/10/25 18:21:43 ++ local tool_path=/mnt/pipeline-tools/standard/python/3.13
+2026/10/25 18:21:43 ++ local pytest_dir site
+2026/10/25 18:21:43 ++ '[' -d /mnt/pipeline-tools/standard/python/3.13 ']'
+2026/10/25 18:21:43 ++ export PATH=/mnt/pipeline-tools/standard/python/3.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026/10/25 18:21:43 ++ PATH=/mnt/pipeline-tools/standard/python/3.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026/10/25 18:21:43 ++ ln -sf /mnt/pipeline-tools/standard/python/3.13/bin/python3.13 /usr/bin/python
+2026/10/25 18:21:43 ++ '[' -n '' ']'
+2026/10/25 18:21:43 ++ for pytest_dir in "$tool_path/tools/pytest" "$tool_path/tools/pytest-html"
+2026/10/25 18:21:43 ++ '[' -d /mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin ']'
+2026/10/25 18:21:43 ++ export PATH=/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin:/mnt/pipeline-tools/standard/python/3.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026/10/25 18:21:43 ++ PATH=/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin:/mnt/pipeline-tools/standard/python/3.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026/10/25 18:21:43 ++ for site in "$pytest_dir"/lib/python*/site-packages
+2026/10/25 18:21:43 ++ '[' -d /mnt/pipeline-tools/standard/python/3.13/tools/pytest/lib/python3.13/site-packages ']'
+2026/10/25 18:21:43 ++ export PYTHONPATH=/mnt/pipeline-tools/standard/python/3.13/tools/pytest/lib/python3.13/site-packages:
+2026/10/25 18:21:43 ++ PYTHONPATH=/mnt/pipeline-tools/standard/python/3.13/tools/pytest/lib/python3.13/site-packages:
+2026/10/25 18:21:43 ++ for pytest_dir in "$tool_path/tools/pytest" "$tool_path/tools/pytest-html"
+2026/10/25 18:21:43 ++ '[' -d /mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin ']'
+2026/10/25 18:21:43 ++ export PATH=/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin:/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin:/mnt/pipeline-tools/standard/python/3.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026/10/25 18:21:43 ++ PATH=/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin:/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin:/mnt/pipeline-tools/standard/python/3.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026/10/25 18:21:43 ++ for site in "$pytest_dir"/lib/python*/site-packages
+2026/10/25 18:21:43 ++ '[' -d /mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/lib/python3.13/site-packages ']'
+2026/10/25 18:21:43 ++ export PYTHONPATH=/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/lib/python3.13/site-packages:/mnt/pipeline-tools/standard/python/3.13/tools/pytest/lib/python3.13/site-packages:
+2026/10/25 18:21:43 ++ PYTHONPATH=/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/lib/python3.13/site-packages:/mnt/pipeline-tools/standard/python/3.13/tools/pytest/lib/python3.13/site-packages:
+2026/10/25 18:21:43 ++ echo 'Python 3.13 configured'
+2026/10/25 18:21:43 Python 3.13 configured
+2026/10/25 18:21:43 + apt-get update
+2026/10/25 18:21:43 Get:1 https://mirrors.aliyun.com/ubuntu jammy InRelease [270 kB]
+2026/10/25 18:21:43 Get:2 https://mirrors.aliyun.com/ubuntu jammy-security InRelease [129 kB]
+2026/10/25 18:21:43 Get:3 https://mirrors.aliyun.com/ubuntu jammy-updates InRelease [128 kB]
+2026/10/25 18:21:43 Get:4 https://mirrors.aliyun.com/ubuntu jammy-backports InRelease [127 kB]
+2026/10/25 18:21:43 Get:5 https://mirrors.aliyun.com/ubuntu jammy/main amd64 Packages [1,792 kB]
+2026/10/25 18:21:46 Get:6 https://mirrors.aliyun.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+2026/10/25 18:21:46 Get:7 https://mirrors.aliyun.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+2026/10/25 18:22:13 Get:8 https://mirrors.aliyun.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+2026/10/25 18:22:13 Get:9 https://mirrors.aliyun.com/ubuntu jammy-security/restricted amd64 Packages [7,955 kB]
+2026/10/25 18:22:28 Get:10 https://mirrors.aliyun.com/ubuntu jammy-security/main amd64 Packages [4,430 kB]
+2026/10/25 18:22:37 Get:11 https://mirrors.aliyun.com/ubuntu jammy-security/multiverse amd64 Packages [96.8 kB]
+2026/10/25 18:22:37 Get:12 https://mirrors.aliyun.com/ubuntu jammy-security/universe amd64 Packages [1,325 kB]
+2026/10/25 18:22:39 Get:13 https://mirrors.aliyun.com/ubuntu jammy-updates/restricted amd64 Packages [8,243 kB]
+2026/10/25 18:22:55 Get:14 https://mirrors.aliyun.com/ubuntu jammy-updates/main amd64 Packages [4,759 kB]
+2026/10/25 18:23:03 Get:15 https://mirrors.aliyun.com/ubuntu jammy-updates/universe amd64 Packages [1,628 kB]
+2026/10/25 18:23:05 Get:16 https://mirrors.aliyun.com/ubuntu jammy-updates/multiverse amd64 Packages [104 kB]
+2026/10/25 18:23:05 Get:17 https://mirrors.aliyun.com/ubuntu jammy-backports/main amd64 Packages [82.9 kB]
+2026/10/25 18:23:05 Get:18 https://mirrors.aliyun.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+2026/10/25 18:23:05 Fetched 49.0 MB in 1min 22s (597 kB/s)
+2026/10/25 18:23:06 Reading package lists...
+2026/10/25 18:23:06 + apt-get install -y --no-install-recommends gcc make libc6-dev strace git
+2026/10/25 18:23:07 Reading package lists...
+2026/10/25 18:23:08 Building dependency tree...
+2026/10/25 18:23:08 Reading state information...
+2026/10/25 18:23:08 gcc is already the newest version (4:11.2.0-1ubuntu1).
+2026/10/25 18:23:08 gcc set to manually installed.
+2026/10/25 18:23:08 make is already the newest version (4.3-4.1build1).
+2026/10/25 18:23:08 The following additional packages will be installed:
+2026/10/25 18:23:08   libc-dev-bin libc6 libunwind8
+2026/10/25 18:23:08 Suggested packages:
+2026/10/25 18:23:08   git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui gitk gitweb
+2026/10/25 18:23:08   git-cvs git-mediawiki git-svn glibc-doc manpages-dev
+2026/10/25 18:23:08 Recommended packages:
+2026/10/25 18:23:08   less manpages manpages-dev libc-devtools libnss-nis libnss-nisplus
+2026/10/25 18:23:08 The following NEW packages will be installed:
+2026/10/25 18:23:08   libunwind8 strace
+2026/10/25 18:23:08 The following packages will be upgraded:
+2026/10/25 18:23:08   git libc-dev-bin libc6 libc6-dev
+2026/10/25 18:23:08 4 upgraded, 2 newly installed, 0 to remove and 79 not upgraded.
+2026/10/25 18:23:08 Need to get 9,151 kB of archives.
+2026/10/25 18:23:08 After this operation, 2,257 kB of additional disk space will be used.
+2026/10/25 18:23:08 Get:1 https://mirrors.aliyun.com/ubuntu jammy-security/main amd64 libc6-dev amd64 2.35-0ubuntu3.15 [2,100 kB]
+2026/10/25 18:23:12 Get:2 https://mirrors.aliyun.com/ubuntu jammy-security/main amd64 libc-dev-bin amd64 2.35-0ubuntu3.15 [20.3 kB]
+2026/10/25 18:23:12 Get:3 https://mirrors.aliyun.com/ubuntu jammy-security/main amd64 libc6 amd64 2.35-0ubuntu3.15 [3,234 kB]
+2026/10/25 18:23:18 Get:4 https://mirrors.aliyun.com/ubuntu jammy-updates/main amd64 libunwind8 amd64 1.3.2-2build2.1 [54.5 kB]
+2026/10/25 18:23:18 Get:5 https://mirrors.aliyun.com/ubuntu jammy/main amd64 strace amd64 5.16-0ubuntu3 [567 kB]
+2026/10/25 18:23:19 Get:6 https://mirrors.aliyun.com/ubuntu jammy-security/main amd64 git amd64 1:2.34.1-1ubuntu1.18 [3,174 kB]
+2026/10/25 18:23:25 debconf: delaying package configuration, since apt-utils is not installed
+2026/10/25 18:23:25 Fetched 9,151 kB in 17s (544 kB/s)
+2026/10/25 18:23:25 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 21450 files and directories currently installed.)
+2026/10/25 18:23:25 Preparing to unpack .../libc6-dev_2.35-0ubuntu3.15_amd64.deb ...
+2026/10/25 18:23:25 Unpacking libc6-dev:amd64 (2.35-0ubuntu3.15) over (2.35-0ubuntu3.14) ...
+2026/10/25 18:23:27 Preparing to unpack .../libc-dev-bin_2.35-0ubuntu3.15_amd64.deb ...
+2026/10/25 18:23:27 Unpacking libc-dev-bin (2.35-0ubuntu3.15) over (2.35-0ubuntu3.14) ...
+2026/10/25 18:23:27 Preparing to unpack .../libc6_2.35-0ubuntu3.15_amd64.deb ...
+2026/10/25 18:23:27 debconf: unable to initialize frontend: Dialog
+2026/10/25 18:23:27 debconf: (TERM is not set, so the dialog frontend is not usable.)
+2026/10/25 18:23:27 debconf: falling back to frontend: Readline
+2026/10/25 18:23:27 Unpacking libc6:amd64 (2.35-0ubuntu3.15) over (2.35-0ubuntu3.14) ...
+2026/10/25 18:23:28 Setting up libc6:amd64 (2.35-0ubuntu3.15) ...
+2026/10/25 18:23:28 debconf: unable to initialize frontend: Dialog
+2026/10/25 18:23:28 debconf: (TERM is not set, so the dialog frontend is not usable.)
+2026/10/25 18:23:28 debconf: falling back to frontend: Readline
+2026/10/25 18:23:29 Selecting previously unselected package libunwind8:amd64.
+2026/10/25 18:23:29 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 21450 files and directories currently installed.)
+2026/10/25 18:23:29 Preparing to unpack .../libunwind8_1.3.2-2build2.1_amd64.deb ...
+2026/10/25 18:23:29 Unpacking libunwind8:amd64 (1.3.2-2build2.1) ...
+2026/10/25 18:23:30 Selecting previously unselected package strace.
+2026/10/25 18:23:30 Preparing to unpack .../strace_5.16-0ubuntu3_amd64.deb ...
+2026/10/25 18:23:30 Unpacking strace (5.16-0ubuntu3) ...
+2026/10/25 18:23:30 Preparing to unpack .../git_1%3a2.34.1-1ubuntu1.18_amd64.deb ...
+2026/10/25 18:23:30 Unpacking git (1:2.34.1-1ubuntu1.18) over (1:2.34.1-1ubuntu1.17) ...
+2026/10/25 18:23:33 Setting up libunwind8:amd64 (1.3.2-2build2.1) ...
+2026/10/25 18:23:34 Setting up strace (5.16-0ubuntu3) ...
+2026/10/25 18:23:34 Setting up git (1:2.34.1-1ubuntu1.18) ...
+2026/10/25 18:23:34 Setting up libc-dev-bin (2.35-0ubuntu3.15) ...
+2026/10/25 18:23:34 Setting up libc6-dev:amd64 (2.35-0ubuntu3.15) ...
+2026/10/25 18:23:34 Processing triggers for libc-bin (2.35-0ubuntu3.11) ...
+2026/10/25 18:23:34 + python3 -m venv work/e7-native-venv
+2026/10/25 18:23:37 + source work/e7-native-venv/bin/activate
+2026/10/25 18:23:37 ++ deactivate nondestructive
+2026/10/25 18:23:37 ++ '[' -n '' ']'
+2026/10/25 18:23:37 ++ '[' -n '' ']'
+2026/10/25 18:23:37 ++ hash -r
+2026/10/25 18:23:37 ++ '[' -n '' ']'
+2026/10/25 18:23:37 ++ unset VIRTUAL_ENV
+2026/10/25 18:23:37 ++ unset VIRTUAL_ENV_PROMPT
+2026/10/25 18:23:37 ++ '[' '!' nondestructive = nondestructive ']'
+2026/10/25 18:23:37 ++ case "$(uname)" in
+2026/10/25 18:23:37 +++ uname
+2026/10/25 18:23:37 ++ export VIRTUAL_ENV=/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv
+2026/10/25 18:23:37 ++ VIRTUAL_ENV=/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv
+2026/10/25 18:23:37 ++ _OLD_VIRTUAL_PATH=/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin:/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin:/mnt/pipeline-tools/standard/python/3.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026/10/25 18:23:37 ++ PATH=/root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv/bin:/mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/bin:/mnt/pipeline-tools/standard/python/3.13/tools/pytest/bin:/mnt/pipeline-tools/standard/python/3.13/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026/10/25 18:23:37 ++ export PATH
+2026/10/25 18:23:37 ++ VIRTUAL_ENV_PROMPT=e7-native-venv
+2026/10/25 18:23:37 ++ export VIRTUAL_ENV_PROMPT
+2026/10/25 18:23:37 ++ '[' -n '' ']'
+2026/10/25 18:23:37 ++ '[' -z '' ']'
+2026/10/25 18:23:37 ++ _OLD_VIRTUAL_PS1=
+2026/10/25 18:23:37 ++ PS1='(e7-native-venv) '
+2026/10/25 18:23:37 ++ export PS1
+2026/10/25 18:23:37 ++ hash -r
+2026/10/25 18:23:37 + python3 -m pip install --require-hashes -r requirements-dev.lock
+2026/10/25 18:23:37 Requirement already satisfied: iniconfig==2.3.0 in /mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/lib/python3.13/site-packages (from -r requirements-dev.lock (line 3)) (2.3.0)
+2026/10/25 18:23:39 Collecting packaging==26.3 (from -r requirements-dev.lock (line 7))
+2026/10/25 18:23:40   Downloading packaging-26.3-py3-none-any.whl (129 kB)
+2026/10/25 18:23:42 Requirement already satisfied: pluggy==1.6.0 in /mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/lib/python3.13/site-packages (from -r requirements-dev.lock (line 11)) (1.6.0)
+2026/10/25 18:23:42 Collecting pygments==2.21.0 (from -r requirements-dev.lock (line 15))
+2026/10/25 18:23:43   Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026/10/25 18:24:59      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 17.4 kB/s  0:01:15
+2026/10/25 18:25:00 Collecting pytest==8.4.2 (from -r requirements-dev.lock (line 19))
+2026/10/25 18:25:00   Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+2026/10/25 18:25:30 Installing collected packages: pygments, packaging, pytest
+2026/10/25 18:25:30   Attempting uninstall: pygments
+2026/10/25 18:25:30     Found existing installation: Pygments 2.19.2
+2026/10/25 18:25:30     Not uninstalling pygments at /mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/lib/python3.13/site-packages, outside environment /root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv
+2026/10/25 18:25:30     Can't uninstall 'Pygments'. No files were found to uninstall.
+2026/10/25 18:25:31   Attempting uninstall: packaging
+2026/10/25 18:25:31     Found existing installation: packaging 26.0
+2026/10/25 18:25:31     Not uninstalling packaging at /mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/lib/python3.13/site-packages, outside environment /root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv
+2026/10/25 18:25:31     Can't uninstall 'packaging'. No files were found to uninstall.
+2026/10/25 18:25:31   Attempting uninstall: pytest
+2026/10/25 18:25:31     Found existing installation: pytest 9.0.2
+2026/10/25 18:25:31     Not uninstalling pytest at /mnt/pipeline-tools/standard/python/3.13/tools/pytest-html/lib/python3.13/site-packages, outside environment /root/workspace/yuisawe/nju-devops-2026-a06/work/e7-native-venv
+2026/10/25 18:25:31     Can't uninstall 'pytest'. No files were found to uninstall.
+2026/10/25 18:25:31 
+2026/10/25 18:25:31 Successfully installed packaging-26.3 pygments-2.21.0 pytest-8.4.2
+2026/10/25 18:25:35 
+2026/10/25 18:25:35 [notice] A new release of pip is available: 25.3 -> 26.2.2
+2026/10/25 18:25:35 [notice] To update, run: pip install --upgrade pip
+2026/10/25 18:25:35 + export E7_RUNTIME=native
+2026/10/25 18:25:35 + E7_RUNTIME=native
+2026/10/25 18:25:35 + status=0
+2026/10/25 18:25:35 + bash ci/run_e7.sh work/e7-ci
+2026/10/25 18:25:35 test_clean_timeout_is_rejected_by_build_timeout_oracle (test_e7_a_gate.OracleTests.test_clean_timeout_is_rejected_by_build_timeout_oracle) ... ok
+2026/10/25 18:25:35 test_empty_broken_report_does_not_pass (test_e7_a_gate.OracleTests.test_empty_broken_report_does_not_pass) ... ok
+2026/10/25 18:25:35 test_exact_errors_rejected_by_cli (test_e7_a_gate.OracleTests.test_exact_errors_rejected_by_cli) ... ok
+2026/10/25 18:25:35 test_explicit_unsupported (test_e7_a_gate.OracleTests.test_explicit_unsupported) ... ok
+2026/10/25 18:25:35 test_failed_build_not_counted_as_fixed (test_e7_a_gate.OracleTests.test_failed_build_not_counted_as_fixed) ... ok
+2026/10/25 18:25:35 test_fixed_passes (test_e7_a_gate.OracleTests.test_fixed_passes) ... ok
+2026/10/25 18:25:35 test_timeout_requires_failure_exit (test_e7_a_gate.OracleTests.test_timeout_requires_failure_exit) ... ok
+2026/10/25 18:25:35 
+2026/10/25 18:25:35 ----------------------------------------------------------------------
+2026/10/25 18:25:35 Ran 7 tests in 0.001s
+2026/10/25 18:25:35 
+2026/10/25 18:25:35 OK
+2026/10/25 18:25:37 密钥检查：未发现问题（文件 1257 个，含 Git 历史）
+2026/10/25 18:25:37 [unit-tests] Running existing service tests...
+2026/10/25 18:25:37 {
+2026/10/25 18:25:37   "passed": false,
+2026/10/25 18:25:37   "runtime": "native",
+2026/10/25 18:25:37   "image": null,
+2026/10/25 18:25:37   "image_id": null,
+2026/10/25 18:25:37   "cases": [
+2026/10/25 18:25:37     {
+2026/10/25 18:25:37       "case": "unit-tests",
+2026/10/25 18:25:37       "passed": false,
+2026/10/25 18:25:37       "exit_code": 1
+2026/10/25 18:25:37     },
+2026/10/25 18:25:37     {
+2026/10/25 18:25:37       "case": "runner",
+2026/10/25 18:25:37       "passed": false,
+2026/10/25 18:25:37       "error": "Service unit tests failed"
+2026/10/25 18:25:37     }
+2026/10/25 18:25:37   ],
+2026/10/25 18:25:37   "oracle_scope": "Small explicit teaching fixtures; not full paper benchmark",
+2026/10/25 18:25:37   "repeated_original_cases": 3,
+2026/10/25 18:25:37   "intentional_failure": false
+2026/10/25 18:25:37 }
+2026/10/25 18:25:37 + status=1
+2026/10/25 18:25:37 + out -k E7_EVIDENCE -f work/e7-ci.tar.gz
+2026/10/25 18:25:37 + exit 1
+2026/10/25 18:25:37 fail to run command, exit code: 1
+

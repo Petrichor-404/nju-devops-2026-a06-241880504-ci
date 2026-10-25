@@ -1,0 +1,50 @@
+[
+  {
+    "name": "fetch",
+    "command": "git fetch origin feat/e7-quality-gate",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "preserve",
+    "command": "git stash push -u -m e7-before-native -- ci scripts/run_e7_a_gate.py tests/e7 services/buildchecker/tests/test_cli.py",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "sync",
+    "command": "git merge --ff-only FETCH_HEAD > /dev/null",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "prepare",
+    "command": "mkdir work/e7-native-20261025T101940Z",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "environment-image",
+    "command": "docker image inspect --format \"{{.Id}}\" e7-buildchecker:241880099",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "native",
+    "command": "docker run --rm --network none --user 0:0 --cap-add SYS_PTRACE --mount type=bind,src=/root/241880099/buildchecker,dst=/repo --workdir /repo sha256:98ae951d2e3acb6cafdd9bd09218da303a6eba13e5e0bc87a65af1de1ce9b88b bash -c \"E7_RUNTIME=native bash ci/run_e7.sh work/e7-native-20261025T101940Z/native\"",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "docker-regression",
+    "command": "python3 scripts/run_e7_a_gate.py --image sha256:98ae951d2e3acb6cafdd9bd09218da303a6eba13e5e0bc87a65af1de1ce9b88b --out work/e7-native-20261025T101940Z/docker",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "pack",
+    "command": "tar --exclude=\"*.tar.gz\" -czf work/e7-native-20261025T101940Z.tar.gz -C work/e7-native-20261025T101940Z .",
+    "exit_code": 0,
+    "expected": 0
+  }
+]

@@ -1,0 +1,11 @@
+[
+  "docker",
+  "run",
+  "--rm",
+  "--network",
+  "none",
+  "--cidfile",
+  "/root/241880099/buildchecker/work/e7-native-20261025T101940Z/docker/unit-tests/container-id.txt",
+  "sha256:98ae951d2e3acb6cafdd9bd09218da303a6eba13e5e0bc87a65af1de1ce9b88b",
+  "pytest"
+]

@@ -1,0 +1,9 @@
+case,passed,exit_code,detector_status,trace_id,error
+unit-tests,True,0,,,
+original-1,True,1,SUCCEEDED,e6-f898d81dbd1b4b4883e6cb31cee562f2,
+original-2,True,1,SUCCEEDED,e6-eb3b8ad43a50413f914393731c0f5918,
+original-3,True,1,SUCCEEDED,e6-6d4b1f3e739f40ea9a6ed8103b3a05da,
+fixed,True,0,SUCCEEDED,e6-25df647a713147c0ab6e46c6b0a5e610,
+build-failed,True,1,FAILED,e6-99489033f202406b865ed92461c697f2,
+unsupported,True,1,FAILED,e6-09198d2b9ff24f0e9e4fed53668ab115,
+timeout,True,1,TIMED_OUT,e6-38ca2b664e5c4572a614355aac193bab,

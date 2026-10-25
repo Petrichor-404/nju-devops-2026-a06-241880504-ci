@@ -40,6 +40,19 @@
 - [正常门禁](../../evidence/e7/20261025T094247Z/server/normal/gate/gate-result.json)、[故意失败](../../evidence/e7/20261025T094247Z/server/reject/gate/gate-result.json)、[恢复门禁](../../evidence/e7/20261025T094247Z/server/recover/gate/gate-result.json)。
 - 三轮完整结果、原始 trace、图、输入、源码快照与文件哈希保留在 [记录目录](../../evidence/e7/20261025T094247Z/)。
 
+## Gitee 云端运行
+
+| 构建 | 提交 | 结果 | 用例 |
+|---|---|---|---|
+| [#3](https://gitee.com/yuisawe/nju-devops-2026-a06/gitee_go/pipelines/builds/4749001/view) | `8c27b0e` | 成功，3m8s | 八项通过 |
+| [#5](https://gitee.com/yuisawe/nju-devops-2026-a06/gitee_go/pipelines/builds/4749735/view) | `99d20be` | 失败，3m45s | fixed 故意错误判定失败，其余七项通过 |
+
+云端采用 Python 3.13 虚拟环境、锁定依赖、gcc、make、strace。初始化后清除平台预装测试包的 PYTHONPATH，再安装项目依赖。正常与失败日志、结构化结果和截图见 [Gitee 记录](../../evidence/e7/gitee-20261025/)。
+
+native 执行器及原 Docker 执行器的八项回归记录见 [运行记录](../../evidence/e7/native-20261025T101940Z/)。native 回归在服务器工具镜像内执行，真实 Gitee 构建另按上表记录。
+
 ## 当前进度
 
-阶段 1–3 完成：方案、门禁实现与服务器集中验收。阶段 4 待接入 Gitee 流水线、强制合并检查及失败 PR 实验。平台页面操作因 Windows 浏览器自动化的 URL 安全检查中止，账号与权限按用户已确认的状态继续接入。
+阶段 1–3 完成。阶段 4 已接入真实 Gitee 构建，创建 [实验 PR !1](https://gitee.com/yuisawe/nju-devops-2026-a06/pulls/1)，并处理 main 模板合并冲突。
+
+下一项为通过本机可信控制端回写 check-runs、绑定主分支必需检查、验证失败拦截与恢复。回写使用仓库管理员短期 API 凭据；人工审查和测试各一人仍按现有规则执行。
