@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "status": "SUCCEEDED",
+  "findings_count": 2,
+  "evidence_directory": "/root/241880099/buildchecker/work/e06-review-20261025T091902Z/before/evidence"
+}

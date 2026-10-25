@@ -146,6 +146,15 @@
 - 产物：`experiments/e5/reproduce.sh`、`docs/e5/REPRODUCTION.md`、`evidence/e5/20261025T084436Z/`。
 - 追加测试与审查：修复新父目录首次运行，明确成功只读打开的观测方法；服务测试 3 passed，完整复跑和重复目录保护通过，29 个历史记录文件哈希一致。
 
+## 记录 015：2026-10-25 E06 自动检测
+
+- 使用者：王胜晟（241880099）；工具：OpenAI Codex，Astra 负责方案比较与设计检查，Sol 负责实现接入。
+- 参考：GitHub nandor/mkcheck 的构建进程和文件图思路；采用课程 A 轨道的 strace/Make 教学实现。
+- 修改：接入 full-check CLI、课程分析器与解析测试，新增 E06 运行入口、独立修复副本、版本与运行记录。
+- 验证：15 项服务测试通过；原始样例精确两条发现，修复后为空；仅 Makefile 哈希变化；图边与原始 trace、Make 数据库一致；构建失败返回 FAILED。
+- 产物：`docs/e6/IMPLEMENTATION.md`、`evidence/e6/20261025T090412Z/`；参考文件哈希见 `docs/e6/TEACHING_REFERENCE.json`。
+- 提交前审查：Astra 定位 make -C 路径基准误报；修正 recipe 启动目录、补充相关回归；最终 16 项服务测试及真实子目录、原始样例与修复副本回归通过。
+
 ## 后续记录模板
 
 每次使用 AI 产生或修改设计时补充：日期、使用者、任务、提示摘要、AI 建议、采纳/修改/拒绝理由、人工验证方式、关联提交 SHA。

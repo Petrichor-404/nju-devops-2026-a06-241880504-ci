@@ -79,6 +79,14 @@
 - 记录：`docs/e5/REPRODUCTION.md`、`docs/e5/REVIEW.md`、`evidence/e5/`。
 - 提交定位：`git log --format="%H %an <%ae> %s" -- experiments/e5/reproduce.sh`。
 
+## 2026-10-25：E06 自动检测
+
+- 负责人：王胜晟（241880099）。
+- 工作：基于课程参考接入 full-check CLI、进程与图分析、独立修复副本和 Docker 运行入口，补齐设计、运行与实施文档。
+- 验证：15 项服务测试通过；修复前两条发现、修复后为空；输入仅 Makefile 改变；原始图与日志逐项对应；构建失败状态符合预期。
+- 记录：`docs/e6/IMPLEMENTATION.md`、`evidence/e6/20261025T090412Z/`。
+- 提交前审查：修复 make -C 子目录误报，16 项服务测试与真实构建回归通过；记录见 `docs/e6/REVIEW.md`。
+
 ## 填写规则
 
 1. 使用 `git rev-parse HEAD` 获取完整提交 SHA。

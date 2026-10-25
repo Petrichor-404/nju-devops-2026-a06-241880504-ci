@@ -1,0 +1,56 @@
+[
+  {
+    "name": "image-id",
+    "command": "docker image inspect --format \"{{.Id}}\" e6-buildchecker:241880099",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "image-source",
+    "command": "docker run --rm --network none sha256:72dabf6f14333ac620b930e3293c0b0e54a718590a4ed8591c85c7cc8a1aa5eb python3 -c 'import hashlib,json,pathlib; print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in pathlib.Path(\"/app/buildchecker\").glob(\"*.py\")}))'",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "service-tests",
+    "command": "docker run --rm --network none sha256:72dabf6f14333ac620b930e3293c0b0e54a718590a4ed8591c85c7cc8a1aa5eb pytest",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "before",
+    "command": "python3 scripts/run_e6.py --image sha256:72dabf6f14333ac620b930e3293c0b0e54a718590a4ed8591c85c7cc8a1aa5eb --out work/e06-review-20261025T091902Z/before",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "after",
+    "command": "python3 scripts/run_e6.py --image sha256:72dabf6f14333ac620b930e3293c0b0e54a718590a4ed8591c85c7cc8a1aa5eb --fixed --out work/e06-review-20261025T091902Z/after",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "before-after",
+    "command": "python3 scripts/verify_e6_evidence.py --before work/e06-review-20261025T091902Z/before/evidence/findings.json --after work/e06-review-20261025T091902Z/after/evidence/findings.json",
+    "exit_code": 0,
+    "expected": 0
+  },
+  {
+    "name": "existing-output",
+    "command": "python3 scripts/run_e6.py --image sha256:72dabf6f14333ac620b930e3293c0b0e54a718590a4ed8591c85c7cc8a1aa5eb --out work/e06-review-20261025T091902Z/before",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "invalid-timeout",
+    "command": "docker run --rm --network none sha256:72dabf6f14333ac620b930e3293c0b0e54a718590a4ed8591c85c7cc8a1aa5eb python3 -m buildchecker full-check --out /tmp/e06-invalid --timeout 0",
+    "exit_code": 1,
+    "expected": 1
+  },
+  {
+    "name": "pack",
+    "command": "tar -czf work/e06-review-20261025T091902Z.tar.gz -C work/e06-review-20261025T091902Z .",
+    "exit_code": 0,
+    "expected": 0
+  }
+]

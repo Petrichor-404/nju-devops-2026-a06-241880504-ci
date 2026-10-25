@@ -1,0 +1,23 @@
+{
+  "package": "DevOps_20261020_Course\\02_学生实验\\DevOps_1020_Student_Cloud.zip",
+  "package_sha256": "4068d3bf98dc8218cc80c6a0f09674d9ed54289b3fcac5cb86eda327fb0cd688",
+  "files": {
+    "services/buildchecker/buildchecker/fullcheck.py": {
+      "archive_entry": "DevOps_1020_Student_Cloud/labs/A-buildchecker/services/buildchecker/buildchecker/fullcheck.py",
+      "sha256": "21a66422856be2d46a28db3569a9645864a83622d552841873e3c6a82fdea0e9",
+      "integration": "teaching reference plus Make recipe working-directory correction and regression",
+      "current_sha256": "a318c79dc291e2fc30b0774661e099b64b0ac179d2291e7edc4fdff5a98be8cf"
+    },
+    "services/buildchecker/tests/test_fullcheck.py": {
+      "archive_entry": "DevOps_1020_Student_Cloud/labs/A-buildchecker/services/buildchecker/tests/test_fullcheck.py",
+      "sha256": "c143d2f7ab2608284a3f5a575f593a0f66531f668c8271590d37a799ead46bac",
+      "integration": "teaching reference plus Make recipe working-directory correction and regression",
+      "current_sha256": "24e3ca3108c86a8411c45deb8f9d80572c5ee20702bc9d4dcd4a97ff31fbedf2"
+    },
+    "scripts/verify_e6_evidence.py": {
+      "archive_entry": "DevOps_1020_Student_Cloud/labs/A-buildchecker/scripts/verify_e6_evidence.py",
+      "sha256": "8583f3e077e5b1bfad399bee6d44d82c0ed03c97368a1413d2d34dca9dcaf948",
+      "integration": "verbatim teaching reference"
+    }
+  }
+}

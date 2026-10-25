@@ -1,0 +1,3 @@
+make: Entering directory '/results/after-fix/project/src'
+rm -f app main.o
+make: Leaving directory '/results/after-fix/project/src'
