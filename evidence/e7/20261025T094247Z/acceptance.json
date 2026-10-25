@@ -1,0 +1,25 @@
+{
+  "normal": {
+    "exit_code": 0,
+    "passed": true,
+    "cases": 8,
+    "failed_cases": [],
+    "image_id": "sha256:388ff5b1dc35abaa8585bf6f8f8d0e419202a36280fbb1c052f46abb8735ba86"
+  },
+  "reject": {
+    "exit_code": 1,
+    "passed": false,
+    "cases": 8,
+    "failed_cases": [
+      "fixed"
+    ],
+    "image_id": "sha256:5dc512a4b396c0829d3047ce816b43a9a6f1a26ac7fc55c0fa1a0979a34f2364"
+  },
+  "recover": {
+    "exit_code": 0,
+    "passed": true,
+    "cases": 8,
+    "failed_cases": [],
+    "image_id": "sha256:98ae951d2e3acb6cafdd9bd09218da303a6eba13e5e0bc87a65af1de1ce9b88b"
+  }
+}

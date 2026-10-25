@@ -49,12 +49,15 @@ python3 scripts/verify_e6_evidence.py \
 | E4 环境 | [运行与服务器记录](docs/e4/BUILDCHECKER_ENVIRONMENT.md) |
 | E5 原始复现 | [计划](docs/e5/PLAN.md)、[报告](docs/e5/REPRODUCTION.md)、[测试审查](docs/e5/REVIEW.md) |
 | E06 自动检测 | [计划](docs/e6/PLAN.md)、[设计](docs/e6/DESIGN.md)、[运行](docs/e6/RUN.md)、[实施报告](docs/e6/IMPLEMENTATION.md) |
+| E7 测试与 CI | [计划](docs/e7/PLAN.md)、[运行](docs/e7/RUN.md)、[实施报告](docs/e7/IMPLEMENTATION.md)、[Gitee 接入](docs/e7/GITEE.md) |
 | AI 使用记录 | [AI_USAGE](AI_USAGE.md) |
 
 ## 当前版本状态
 
 BuildChecker 教学版 `0.2.0` 已完成 E06 实现及提交前审查：16 项服务测试通过，修复前精确两条发现、修复后为空，输入仅 Makefile 变化；make -C 子目录构建使用统一路径基准。
 
-教学范围：单个 Make 进程、每个 recipe 一个最终输出、项目内文件，实际依赖按成功只读打开文件建模。下一阶段为 E7 扩展测试、重复检测和 CI 门禁。
+E7 门禁实现与服务器验证已完成：17 项服务测试、7 项独立判定测试通过，正常/故意失败/恢复的退出码为 0/1/0。下一项为 Gitee 流水线与强制合并检查接入。
+
+教学范围：单个 Make 进程、每个 recipe 一个最终输出、项目内文件，实际依赖按成功只读打开文件建模。
 
 E4 另一名组员重跑对照待完成。E2 配对基线采用 B06 `e2-contract-v1` 与 `e2-draft-contract-v3`，具体版本见 `contracts/baselines/`。

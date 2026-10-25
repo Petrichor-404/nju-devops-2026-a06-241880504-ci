@@ -1,0 +1,29 @@
+{
+  "package_sha256": "4068d3bf98dc8218cc80c6a0f09674d9ed54289b3fcac5cb86eda327fb0cd688",
+  "files": {
+    "scripts/run_e7_a_gate.py": {
+      "archive_entry": "DevOps_1020_Student_Cloud/labs/A-buildchecker/scripts/run_e7_a_gate.py",
+      "reference_sha256": "f18b2e60a8bf8f1eba0a957db9ec3a288e73bfbd956a782fe75223b0e340d455",
+      "current_sha256": "60192398ec00de12e4f8201dbc09fb67f2e560cd6ca6f10659a9db563c9214c9",
+      "integration": "teaching reference with fixed image ID and clean-stage oracle checks"
+    },
+    "tests/e7/test_e7_a_gate.py": {
+      "archive_entry": "DevOps_1020_Student_Cloud/labs/A-buildchecker/tests/e7/test_e7_a_gate.py",
+      "reference_sha256": "8a86c9467cebcc178de75c2ba8d76da6059fda54cab8264830141cf64e5bc76d",
+      "current_sha256": "8fe54a904977bd34dff88c2f5369449f488751d6cf5ded0ea4a19e111a456392",
+      "integration": "teaching reference with fixed image ID and clean-stage oracle checks"
+    },
+    "ci/reference/github-e7-quality-gate.yml": {
+      "archive_entry": "DevOps_1020_Student_Cloud/labs/A-buildchecker/.github/workflows/e7-quality-gate.yml",
+      "reference_sha256": "fb454545dbf885b56d2840a9854ca6cc0c62cdd2dab982b4aa8bc34dfeed1d33",
+      "current_sha256": "fb454545dbf885b56d2840a9854ca6cc0c62cdd2dab982b4aa8bc34dfeed1d33",
+      "integration": "reference for course comparison"
+    },
+    "ci/reference/github-A-main-protection.json": {
+      "archive_entry": "DevOps_1020_Student_Cloud/ci/A-main-protection.json",
+      "reference_sha256": "e21c49dbd10363e6c29f0e568614f1946bc3125e357b024e97ac686175cf321a",
+      "current_sha256": "e21c49dbd10363e6c29f0e568614f1946bc3125e357b024e97ac686175cf321a",
+      "integration": "reference for course comparison"
+    }
+  }
+}
