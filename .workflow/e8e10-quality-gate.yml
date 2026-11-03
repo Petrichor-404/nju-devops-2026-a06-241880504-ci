@@ -1,0 +1,44 @@
+version: "1.0"
+name: e8e10-quality-gate
+displayName: E8-E10 quality gate
+stages:
+- name: E8-E10 validation
+  displayName: E8-E10 validation
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: custom-build@custom
+    name: e8e10-native-validation
+    displayName: e8e10-quality-gate
+    upstreamArtifacts: []
+    commands:
+    - set -e
+    - source setup python 3.13
+    - apt-get update
+    - apt-get install -y --no-install-recommends gcc make libc6-dev strace git
+    - bash ci/run_e8e10.sh work/e8e10-ci
+    artifacts:
+    - name: E8E10_EVIDENCE
+      path:
+      - work/e8e10-ci.tar.gz
+    strategy:
+      retry: "0"
+      timeout: 15
+      resource:
+        cpu: "2"
+        memory: "4"
+triggers:
+  trigger: auto
+  push:
+    branches:
+      prefix:
+      - student/
+      precise:
+      - teaching/e8-e10-public
+      - main
+      include: []
+  pr:
+    branches:
+      precise:
+      - main
+notify: []
