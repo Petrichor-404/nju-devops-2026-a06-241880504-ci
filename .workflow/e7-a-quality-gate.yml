@@ -1,6 +1,6 @@
 version: "1.0"
 name: e7-a-quality-gate
-displayName: E7 A quality gate
+displayName: e7-a-quality-gate
 stages:
 - name: E7 quality gate
   displayName: E7 quality gate
