@@ -22,6 +22,10 @@ for track in A B; do
     python3 labs/e8e10/lab.py "$stage" --track "$track" --out "$OUT/$track-$stage" > "$OUT/$track-$stage.log" 2>&1
   done
 done
+for stage in e8 e9 e10; do
+  git -C "$OUT/A-$stage/project" bundle create \
+    "$PWD/$OUT/A-$stage/project.bundle" --all
+done
 if test -f labs/e8e10/student_241880538.py; then
   python3 labs/e8e10/student_241880538.py --out "$OUT/student-extension" > "$OUT/student-extension.log" 2>&1
 fi
