@@ -1,6 +1,7 @@
 """E8-E10 teaching profile: explicit C/Make rules, GCC dependency observation."""
 import argparse, csv, difflib, json, re, shutil, subprocess, time
 from pathlib import Path
+from statistics import median
 
 def save(p, data):
     p=Path(p); p.parent.mkdir(parents=True,exist_ok=True)
@@ -155,8 +156,10 @@ def demo(stage,out,track):
     if stage=='e9':
         if track=='A':
             (out/'C0-build.log').write_text(run(['make','app'],p))
+            time.sleep(1.05)
             (p/'main.c').write_text((p/'main.c').read_text().replace('VALUE+helper()','VALUE+helper()+0'))
             commit(p,'C1 body change'); (out/'C1-build.log').write_text(run(['make','app'],p)); one=scan(p,baseline);save(out/'C1.json',one)
+            time.sleep(1.05)
             (p/'main.c').write_text('#include "extra.h"\n'+(p/'main.c').read_text());commit(p,'C2 include change')
             (out/'C2-build.log').write_text(run(['make','app'],p)); two=scan(p,one); save(out/'C2.json',two)
             (p/'Makefile').write_text((p/'Makefile').read_text().replace('main.c unused.h','main.c unused.h config.h extra.h'))
@@ -180,10 +183,37 @@ def demo(stage,out,track):
             if case!='unchanged':commit(p,case)
             for repeat in range(5):
                 inc=scan(p,previous); full=scan(p)
+                save(out/f'{case}-r{repeat+1}-incremental.json',inc)
+                save(out/f'{case}-r{repeat+1}-full.json',full)
                 passed=all(inc[k]==full[k] for k in ['actual','declared','findings'])
                 rows.append({'case':case,'repeat':repeat+1,'equal':passed,'incremental_s':inc['elapsed_s'],'full_s':full['elapsed_s'],'reused':len(inc['reused']),'refreshed':len(inc['refreshed'])})
                 assert passed,case
             save(out/(case+'.json'),inc); previous=inc
+        # A macro-controlled include tests a configuration change that changes the graph.
+        (p/'mode.h').write_text('/* enabled by MODE */\n')
+        header = p/'config.h'
+        header.write_text(header.read_text()+'#if MODE\n#include "mode.h"\n#endif\n')
+        commit(p,'prepare conditional include')
+        previous = scan(p)
+        makefile = p/'Makefile'
+        makefile.write_text(makefile.read_text().replace('-O1','-O0 -DMODE=1'))
+        commit(p,'enable conditional include')
+        for repeat in range(5):
+            inc = scan(p,previous)
+            full = scan(p)
+            save(out/f'conditional-config-r{repeat+1}-incremental.json',inc)
+            save(out/f'conditional-config-r{repeat+1}-full.json',full)
+            passed = all(inc[k]==full[k] for k in ['actual','declared','findings'])
+            assert inc['actual']['main.o']==['config.h','extra.h','main.c','mode.h']
+            assert inc['actual']['helper.o']==['helper.c']
+            assert inc['added']==[['MISSING','main.o','mode.h']]
+            assert inc['resolved']==[]
+            assert inc['refreshed']==['main.o','helper.o'] and inc['reused']==[]
+            assert passed,'conditional-config'
+            rows.append({'case':'conditional-config','repeat':repeat+1,'equal':passed,
+                         'incremental_s':inc['elapsed_s'],'full_s':full['elapsed_s'],
+                         'reused':len(inc['reused']),'refreshed':len(inc['refreshed'])})
+        save(out/'conditional-config.json',inc)
         buildchecker(p,out/'final-buildchecker')
     else:
         diff,_=patch(p,baseline); candidate=out/'candidate.patch';candidate.write_text(diff)
@@ -197,6 +227,20 @@ def demo(stage,out,track):
         buildchecker(p,out/'recheck-buildchecker')
     with (out/'results.csv').open('w') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+    if track=='A':
+        with (out/'performance-summary.csv').open('w',newline='') as f:
+            writer=csv.writer(f)
+            writer.writerow(['case','n','inc_median_s','full_median_s',
+                             'inc_min_s','inc_max_s','full_over_inc'])
+            for case in cases+['conditional-config']:
+                group=[row for row in rows if row['case']==case]
+                inc_times=[row['incremental_s'] for row in group]
+                full_times=[row['full_s'] for row in group]
+                inc_median=median(inc_times)
+                full_median=median(full_times)
+                writer.writerow([case,len(group),inc_median,full_median,
+                                 min(inc_times),max(inc_times),
+                                 full_median/inc_median if inc_median>0 else None])
     save(out/'gate.json',{'track':track,'passed':True,'rows':len(rows)})
 
 def main():
