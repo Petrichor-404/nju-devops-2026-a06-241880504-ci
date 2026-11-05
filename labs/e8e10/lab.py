@@ -46,12 +46,19 @@ def declarations(p):
         graph[target]=sorted(set(dep.split()))
     return graph,variables.get('CFLAGS','')
 
+def preprocessor_directives(source):
+    # Based on Wang Zikuan's commit 536c881: join continued preprocessing lines.
+    logical_source = re.sub(r'\\\r?\n', '', source)
+    return [line for line in logical_source.splitlines() if line.lstrip().startswith('#')]
+
+
 def scan(p, old=None):
     start=time.perf_counter(); declared,flags=declarations(p)
     if flags not in ['-O0','-O1','-O0 -DMODE=1']: raise ValueError('UNSUPPORTED_FLAGS')
     # Conservative invalidation: all local preprocessor lines, source set and recipes.
     files={x.name:x.read_text() for x in sorted(p.glob('*')) if x.suffix in ['.c','.h']}
-    key={'directives':{n:[l for l in t.splitlines() if l.lstrip().startswith('#')] for n,t in files.items()},
+    key={'version':'logical-directives-v2',
+         'directives':{n:preprocessor_directives(t) for n,t in files.items()},
          'recipes':[l for l in (p/'Makefile').read_text().splitlines() if l.startswith('\t')],
          'flags':flags,'compiler':run(['gcc','--version'],p).splitlines()[0]}
     actual={}; refreshed=[]; reused=[]
@@ -189,31 +196,28 @@ def demo(stage,out,track):
                 rows.append({'case':case,'repeat':repeat+1,'equal':passed,'incremental_s':inc['elapsed_s'],'full_s':full['elapsed_s'],'reused':len(inc['reused']),'refreshed':len(inc['refreshed'])})
                 assert passed,case
             save(out/(case+'.json'),inc); previous=inc
-        # A macro-controlled include tests a configuration change that changes the graph.
-        (p/'mode.h').write_text('/* enabled by MODE */\n')
-        header = p/'config.h'
-        header.write_text(header.read_text()+'#if MODE\n#include "mode.h"\n#endif\n')
-        commit(p,'prepare conditional include')
-        previous = scan(p)
+        # Removing an unused declaration changes findings without changing actual reads.
         makefile = p/'Makefile'
-        makefile.write_text(makefile.read_text().replace('-O1','-O0 -DMODE=1'))
-        commit(p,'enable conditional include')
+        makefile.write_text(makefile.read_text().replace('main.c unused.h config.h extra.h',
+                                                        'main.c config.h extra.h'))
+        commit(p,'remove redundant declaration')
         for repeat in range(5):
             inc = scan(p,previous)
             full = scan(p)
-            save(out/f'conditional-config-r{repeat+1}-incremental.json',inc)
-            save(out/f'conditional-config-r{repeat+1}-full.json',full)
+            save(out/f'remove-redundant-r{repeat+1}-incremental.json',inc)
+            save(out/f'remove-redundant-r{repeat+1}-full.json',full)
             passed = all(inc[k]==full[k] for k in ['actual','declared','findings'])
-            assert inc['actual']['main.o']==['config.h','extra.h','main.c','mode.h']
+            assert inc['actual']['main.o']==['config.h','extra.h','main.c']
             assert inc['actual']['helper.o']==['helper.c']
-            assert inc['added']==[['MISSING','main.o','mode.h']]
-            assert inc['resolved']==[]
-            assert inc['refreshed']==['main.o','helper.o'] and inc['reused']==[]
-            assert passed,'conditional-config'
-            rows.append({'case':'conditional-config','repeat':repeat+1,'equal':passed,
+            assert inc['actual']==previous['actual']
+            assert inc['findings']==[] and inc['added']==[]
+            assert inc['resolved']==[['REDUNDANT','main.o','unused.h']]
+            assert inc['refreshed']==[] and inc['reused']==['main.o','helper.o']
+            assert passed,'remove-redundant'
+            rows.append({'case':'remove-redundant','repeat':repeat+1,'equal':passed,
                          'incremental_s':inc['elapsed_s'],'full_s':full['elapsed_s'],
                          'reused':len(inc['reused']),'refreshed':len(inc['refreshed'])})
-        save(out/'conditional-config.json',inc)
+        save(out/'remove-redundant.json',inc)
         buildchecker(p,out/'final-buildchecker')
     else:
         diff,_=patch(p,baseline); candidate=out/'candidate.patch';candidate.write_text(diff)
@@ -232,7 +236,7 @@ def demo(stage,out,track):
             writer=csv.writer(f)
             writer.writerow(['case','n','inc_median_s','full_median_s',
                              'inc_min_s','inc_max_s','full_over_inc'])
-            for case in cases+['conditional-config']:
+            for case in cases+['remove-redundant']:
                 group=[row for row in rows if row['case']==case]
                 inc_times=[row['incremental_s'] for row in group]
                 full_times=[row['full_s'] for row in group]

@@ -43,6 +43,24 @@ class ProfileTests(unittest.TestCase):
             },
         )
 
+    def test_continued_include_change_invalidates_old_graph(self):
+        # Regression for the continuation fix from Wang Zikuan's commit 536c881.
+        source = self.p / 'main.c'
+        source.write_text(source.read_text().replace(
+            '#include "config.h"', '#include \\\n"config.h"'
+        ))
+        commit(self.p, 'use continued include')
+        old = scan(self.p)
+        source.write_text(source.read_text().replace('"config.h"', '"extra.h"'))
+        commit(self.p, 'change continued include')
+
+        result = scan(self.p, old)
+        self.assertEqual(result['actual']['main.o'], ['extra.h', 'main.c'])
+        self.assertEqual(result['refreshed'], ['main.o', 'helper.o'])
+        self.assertEqual(result['reused'], [])
+        self.assertEqual(result['added'], [['MISSING', 'main.o', 'extra.h']])
+        self.assertEqual(result['resolved'], [['MISSING', 'main.o', 'config.h']])
+
     def test_patch_preserves_redundant_dependency(self):
         r=scan(self.p);diff,plan=patch(self.p,r)
         self.assertIn('+main.o: main.c unused.h config.h',diff)
