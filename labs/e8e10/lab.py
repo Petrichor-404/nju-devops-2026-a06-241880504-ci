@@ -1,6 +1,7 @@
 """E8-E10 teaching profile: explicit C/Make rules, GCC dependency observation."""
 import argparse, csv, difflib, json, re, shutil, subprocess, time
 from pathlib import Path
+from statistics import median
 
 def save(p, data):
     p=Path(p); p.parent.mkdir(parents=True,exist_ok=True)
@@ -45,12 +46,19 @@ def declarations(p):
         graph[target]=sorted(set(dep.split()))
     return graph,variables.get('CFLAGS','')
 
+def preprocessor_directives(source):
+    # Based on Wang Zikuan's commit 536c881: join continued preprocessing lines.
+    logical_source = re.sub(r'\\\r?\n', '', source)
+    return [line for line in logical_source.splitlines() if line.lstrip().startswith('#')]
+
+
 def scan(p, old=None):
     start=time.perf_counter(); declared,flags=declarations(p)
     if flags not in ['-O0','-O1','-O0 -DMODE=1']: raise ValueError('UNSUPPORTED_FLAGS')
     # Conservative invalidation: all local preprocessor lines, source set and recipes.
     files={x.name:x.read_text() for x in sorted(p.glob('*')) if x.suffix in ['.c','.h']}
-    key={'directives':{n:[l for l in t.splitlines() if l.lstrip().startswith('#')] for n,t in files.items()},
+    key={'version':'logical-directives-v2',
+         'directives':{n:preprocessor_directives(t) for n,t in files.items()},
          'recipes':[l for l in (p/'Makefile').read_text().splitlines() if l.startswith('\t')],
          'flags':flags,'compiler':run(['gcc','--version'],p).splitlines()[0]}
     actual={}; refreshed=[]; reused=[]
@@ -155,8 +163,10 @@ def demo(stage,out,track):
     if stage=='e9':
         if track=='A':
             (out/'C0-build.log').write_text(run(['make','app'],p))
+            time.sleep(1.05)
             (p/'main.c').write_text((p/'main.c').read_text().replace('VALUE+helper()','VALUE+helper()+0'))
             commit(p,'C1 body change'); (out/'C1-build.log').write_text(run(['make','app'],p)); one=scan(p,baseline);save(out/'C1.json',one)
+            time.sleep(1.05)
             (p/'main.c').write_text('#include "extra.h"\n'+(p/'main.c').read_text());commit(p,'C2 include change')
             (out/'C2-build.log').write_text(run(['make','app'],p)); two=scan(p,one); save(out/'C2.json',two)
             (p/'Makefile').write_text((p/'Makefile').read_text().replace('main.c unused.h','main.c unused.h config.h extra.h'))
@@ -180,10 +190,34 @@ def demo(stage,out,track):
             if case!='unchanged':commit(p,case)
             for repeat in range(5):
                 inc=scan(p,previous); full=scan(p)
+                save(out/f'{case}-r{repeat+1}-incremental.json',inc)
+                save(out/f'{case}-r{repeat+1}-full.json',full)
                 passed=all(inc[k]==full[k] for k in ['actual','declared','findings'])
                 rows.append({'case':case,'repeat':repeat+1,'equal':passed,'incremental_s':inc['elapsed_s'],'full_s':full['elapsed_s'],'reused':len(inc['reused']),'refreshed':len(inc['refreshed'])})
                 assert passed,case
             save(out/(case+'.json'),inc); previous=inc
+        # Removing an unused declaration changes findings without changing actual reads.
+        makefile = p/'Makefile'
+        makefile.write_text(makefile.read_text().replace('main.c unused.h config.h extra.h',
+                                                        'main.c config.h extra.h'))
+        commit(p,'remove redundant declaration')
+        for repeat in range(5):
+            inc = scan(p,previous)
+            full = scan(p)
+            save(out/f'remove-redundant-r{repeat+1}-incremental.json',inc)
+            save(out/f'remove-redundant-r{repeat+1}-full.json',full)
+            passed = all(inc[k]==full[k] for k in ['actual','declared','findings'])
+            assert inc['actual']['main.o']==['config.h','extra.h','main.c']
+            assert inc['actual']['helper.o']==['helper.c']
+            assert inc['actual']==previous['actual']
+            assert inc['findings']==[] and inc['added']==[]
+            assert inc['resolved']==[['REDUNDANT','main.o','unused.h']]
+            assert inc['refreshed']==[] and inc['reused']==['main.o','helper.o']
+            assert passed,'remove-redundant'
+            rows.append({'case':'remove-redundant','repeat':repeat+1,'equal':passed,
+                         'incremental_s':inc['elapsed_s'],'full_s':full['elapsed_s'],
+                         'reused':len(inc['reused']),'refreshed':len(inc['refreshed'])})
+        save(out/'remove-redundant.json',inc)
         buildchecker(p,out/'final-buildchecker')
     else:
         diff,_=patch(p,baseline); candidate=out/'candidate.patch';candidate.write_text(diff)
@@ -197,6 +231,20 @@ def demo(stage,out,track):
         buildchecker(p,out/'recheck-buildchecker')
     with (out/'results.csv').open('w') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+    if track=='A':
+        with (out/'performance-summary.csv').open('w',newline='') as f:
+            writer=csv.writer(f)
+            writer.writerow(['case','n','inc_median_s','full_median_s',
+                             'inc_min_s','inc_max_s','full_over_inc'])
+            for case in cases+['remove-redundant']:
+                group=[row for row in rows if row['case']==case]
+                inc_times=[row['incremental_s'] for row in group]
+                full_times=[row['full_s'] for row in group]
+                inc_median=median(inc_times)
+                full_median=median(full_times)
+                writer.writerow([case,len(group),inc_median,full_median,
+                                 min(inc_times),max(inc_times),
+                                 full_median/inc_median if inc_median>0 else None])
     save(out/'gate.json',{'track':track,'passed':True,'rows':len(rows)})
 
 def main():

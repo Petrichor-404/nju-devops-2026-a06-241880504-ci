@@ -13,16 +13,15 @@ stages:
     upstreamArtifacts: []
     commands:
     - set -e
-    - source setup python 3.13
     - unset PYTHONPATH
     - apt-get update
-    - apt-get install -y --no-install-recommends gcc make libc6-dev strace git
+    - apt-get install -y --no-install-recommends python3 python3-venv gcc make libc6-dev strace git
     - python3 -m venv work/e7-native-venv
     - source work/e7-native-venv/bin/activate
     - >-
       python3 -m pip install
       --index-url https://mirrors.aliyun.com/pypi/simple/
-      --timeout 60 --require-hashes -r requirements-dev.lock
+      --timeout 60 --require-hashes -r ci/requirements-e7-python310.lock
     - export E7_RUNTIME=native
     - status=0
     - bash ci/run_e7.sh work/e7-ci || status=$?
@@ -41,7 +40,8 @@ triggers:
   trigger: auto
   push:
     branches:
-      prefix: []
+      prefix:
+      - student/
       precise:
       - feat/e7-quality-gate
       - feat/e7-ci-reject
