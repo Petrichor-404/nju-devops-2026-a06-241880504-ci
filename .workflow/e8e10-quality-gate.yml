@@ -13,9 +13,8 @@ stages:
     upstreamArtifacts: []
     commands:
     - set -e
-    - source setup python 3.13
     - apt-get update
-    - apt-get install -y --no-install-recommends gcc make libc6-dev strace git
+    - apt-get install -y --no-install-recommends python3 gcc make libc6-dev strace git
     - bash ci/run_e8e10.sh work/e8e10-ci
     artifacts:
     - name: E8E10_EVIDENCE
@@ -33,6 +32,7 @@ triggers:
     branches:
       prefix:
       - student/
+      - submission/a06-e8-e10-
       precise:
       - teaching/e8-e10-public
       - main
