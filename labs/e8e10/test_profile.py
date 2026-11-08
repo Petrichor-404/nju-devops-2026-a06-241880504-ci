@@ -79,6 +79,4 @@ class ProfileTests(unittest.TestCase):
         (self.p/'Makefile').write_text((self.p/'Makefile').read_text().replace('-O0','-include unknown.h'))
         with self.assertRaisesRegex(ValueError,'UNSUPPORTED_FLAGS'):scan(self.p)
 
-from test_student_241880538 import Student241880538Tests
-
 if __name__=='__main__':unittest.main()
