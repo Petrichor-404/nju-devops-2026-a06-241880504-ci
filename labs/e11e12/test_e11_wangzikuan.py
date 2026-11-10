@@ -1,4 +1,7 @@
-"""241880504: verify the EChecker/MDFixer boundary against real Git projects."""
+"""241880504: verify the EChecker/MDFixer boundary against real Git projects.
+
+The distinct module name preserves unittest discovery alongside E8-E10 tests.
+"""
 import copy
 import json
 import tempfile
