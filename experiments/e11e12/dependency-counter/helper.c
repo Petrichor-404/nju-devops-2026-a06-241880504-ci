@@ -1,4 +1,6 @@
+#include "extra.h"
+
 int helper(void) {
-    /* Equivalent body edit: preprocessing dependencies must stay reusable. */
-    return 1 - 1;
+    /* This new local header must add a dependency edge and an MD finding. */
+    return OFFSET;
 }
