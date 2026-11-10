@@ -61,3 +61,9 @@ E7 服务器及 Gitee 云端已完成正常、故意失败与恢复验证，服�
 教学范围：单个 Make 进程、每个 recipe 一个最终输出、项目内文件，实际依赖按成功只读打开文件建模。
 
 E4 另一名组员重跑对照待完成。E2 配对基线采用 B06 `e2-contract-v1` 与 `e2-draft-contract-v3`，具体版本见 `contracts/baselines/`。
+
+## E11–E12 王自宽个人集成
+
+王自宽（241880504）在 `student/241880504/e11-e12` 接通 BuildChecker 动态基线、EChecker 增量/全量对照和当前提交 MD-only 交接，保留原 E8–E10。服务器实测 23 项 E11 测试、20 项原回归、6 条端到端链路、8 项错误消费场景全部通过；通过 SSH 转发完成真实 API 提交/轮询/下载及重启恢复验证，修复后 MD 为零。
+
+个人报告、接口契约、真实数据清单及来源记录见 [docs/students/241880504/e11-e12](docs/students/241880504/e11-e12/个人报告.md)，接口决策见 [ADR](docs/adr/0001-e11e12-current-missing-handoff.md)。完整提交材料位于工作区 `submission/e11-e12`。本组实际仓库接入采用有完整提交历史的小型教学 C/Make 子项目；B06 双方签收及平台 CI 未执行。Gitee 外部提交尚待明确授权，未将服务器运行写成平台流水线。
