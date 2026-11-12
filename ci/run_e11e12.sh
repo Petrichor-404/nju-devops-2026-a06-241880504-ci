@@ -12,7 +12,9 @@ case "$OUT_ABS" in "$ROOT"/work/*) ;; *) echo 'OUT must be below work/' >&2; exi
 test ! -e "$OUT_ABS" || { echo 'OUT must be new' >&2; exit 2; }
 mkdir -p "$OUT_ABS"
 OUT=${OUT_ABS#"$ROOT"/}
-IMAGE=${IMAGE:-course-e11e12:241880504}
+SID=$(git config --local user.name)
+[[ "$SID" =~ ^[0-9]{6,16}$ ]] || { echo 'Set numeric local Git user.name'; exit 2; }
+IMAGE=${IMAGE:-course-e11e12:$SID}
 IMAGE_ID=$(docker image inspect "$IMAGE" --format '{{.Id}}')
 git rev-parse HEAD > "$OUT/student-source-commit.txt"
 git status --short > "$OUT/source-status.txt"
@@ -28,13 +30,13 @@ docker run "${COMMON[@]}" --network none "$IMAGE_ID" python3 -m unittest discove
 cat "$OUT/e8e10-regression.log"
 docker run "${COMMON[@]}" --network bridge --group-add "$(stat -c %g /var/run/docker.sock)" -v /var/run/docker.sock:/var/run/docker.sock "$IMAGE_ID" python3 labs/e11e12/run_wangzikuan.py --out "$OUT/evidence" --real-base "$BASE" --real-body "$BODY" --real-target "$TARGET" > "$OUT/experiments.log" 2>&1
 cat "$OUT/experiments.log"
-python3 - "$OUT" <<'PY'
+python3 - "$OUT" "$SID" <<'PY'
 import json,sys
 from pathlib import Path
 p=Path(sys.argv[1])
 gate=json.loads((p/'evidence/gate.json').read_text())
 (p/'run-result.json').write_text(json.dumps({
-    'student':'241880504','track':'A','passed':gate['passed'],
+    'student':sys.argv[2],'track':'A','passed':gate['passed'],
     'source_commit':(p/'student-source-commit.txt').read_text().strip(),
     'image_id':(p/'environment-image-id.txt').read_text().strip(),
     'exit_code':0,'end_to_end_runs':len(gate['cases']),
