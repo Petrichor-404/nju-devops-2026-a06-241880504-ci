@@ -88,9 +88,9 @@ def full(project, folder):
 def normalized(findings):
     return sorted((f['type'],f['target'],f['dependency']) for f in findings if f['target'] in ('main.o','helper.o'))
 
-def execute(request, out, job_id=None):
+def execute(request, out, job_id=None, trace_id=None):
     job_id = job_id or 'job-'+uuid.uuid4().hex
-    trace_id = 'trace-'+uuid.uuid4().hex
+    trace_id = trace_id or 'trace-'+uuid.uuid4().hex
     if out.exists() and any(out.iterdir()):
         raise Failure('OUTPUT_EXISTS', 'Use a fresh output directory')
     out.mkdir(parents=True, exist_ok=True)
@@ -119,7 +119,8 @@ def execute(request, out, job_id=None):
             candidate=Path(request['candidate']).resolve()
             draft=auto_build(target,candidate,out/'draft-build',request.get('expected_output','1'),timeout=request.get('build_timeout',600))
             if draft['status']!='SUCCEEDED':
-                raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
+                code = 'DRAFT_TIMED_OUT' if draft['status']=='TIMED_OUT' else 'DRAFT_FAILED'
+                raise Failure(code,draft.get('error','Inspect draft-build logs'))
             stage('draft',target_sha,draft,[out/'draft-build/result.json'])
         if mode in ('e11-a','e12'):
             base_full=full(base,out/'baseline-full')
@@ -184,7 +185,8 @@ def execute(request, out, job_id=None):
             stage('recheck',target_sha,{'validation':verdict,'findings':final['findings'],'patched_makefile_sha256':hashlib.sha256((target/'Makefile').read_bytes()).hexdigest()},[out/'validation/validation.json',out/'final-full/findings.json'])
         result['status']='SUCCEEDED'
     except (Failure,ValueError,OSError,KeyError,subprocess.TimeoutExpired) as exc:
-        result.update(status='TIMED_OUT' if isinstance(exc,subprocess.TimeoutExpired) else 'FAILED',error={'code':getattr(exc,'code','EXECUTION_FAILED'),'message':str(exc)})
+        timed_out = isinstance(exc,subprocess.TimeoutExpired) or getattr(exc,'code',None)=='DRAFT_TIMED_OUT'
+        result.update(status='TIMED_OUT' if timed_out else 'FAILED',error={'code':getattr(exc,'code','EXECUTION_FAILED'),'message':str(exc)})
     result['artifacts']=[artifact(p,out,job_id) for p in sorted(out.rglob('*')) if p.is_file() and '.git' not in p.parts and not p.is_symlink()]
     save(out/'result.json',result)
     return result

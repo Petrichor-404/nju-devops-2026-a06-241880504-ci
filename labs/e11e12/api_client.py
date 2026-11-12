@@ -17,6 +17,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--key', required=True)
     parser.add_argument('--timeout', type=int, default=900)
+    parser.add_argument('--participant', default='A06 client over SSH forwarding')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     records = []
@@ -61,6 +62,7 @@ def main():
     status, first, _, _ = call('/v1/jobs', body)
     assert status == 202, first
     jid = first['job_id']
+    assert first['trace_id'].startswith('trace-')
     save('first-submit.json', first)
     status, repeated, _, _ = call('/v1/jobs', body)
     assert status == 202 and repeated['job_id'] == jid
@@ -83,7 +85,7 @@ def main():
     assert state['status'] == 'SUCCEEDED', state
     status, result, _, _ = call('/v1/jobs/'+jid+'/artifacts')
     assert status == 200 and result['status'] == 'SUCCEEDED'
-    assert result['trace_id'] == state['trace_id']
+    assert result['trace_id'] == state['trace_id'] == first['trace_id']
     save('result.json', result)
     downloaded = {}
 
@@ -121,7 +123,7 @@ def main():
                       'invalid_request_status': 400, 'traversal_status': 404,
                       'downloaded_files': len(downloaded), 'artifact_hashes_verified': True,
                       'initial_result_status': ready_status,
-                      'participant': 'Wang Zikuan client over SSH forwarding',
+                      'participant': args.participant,
                       'b06_remote_participant': 'NOT_RUN'})
     print('API_ACCEPTANCE_PASS', jid, state['trace_id'], len(downloaded), flush=True)
 
