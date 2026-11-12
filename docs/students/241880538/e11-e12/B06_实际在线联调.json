@@ -24,7 +24,12 @@
   "a06_student": "241880538",
   "a06_name": "蔡利扬",
   "b06_operator_identity": "Not provided; operator messages relayed by the user",
-  "b06_acknowledgement": "Awaiting return of job_id and trace_id to B06",
+  "b06_acknowledgement": "CONFIRMED_BY_B06_VIA_USER",
   "ssh_started_at_utc": "2026-11-12T07:25:39.449372+00:00",
-  "ssh_closed_at_utc": "2026-11-12T07:28:37.171636+00:00"
+  "ssh_closed_at_utc": "2026-11-12T07:28:37.171636+00:00",
+  "b06_confirmation_message": "收到，E12 联调通过了。我这边会用你们发的 job_id 和 trace_id 归档。麻烦你们也保存同一轮的检测报告、补丁和复验结果，保存好回我一声，我就关 API。谢谢！",
+  "a06_required_artifacts_saved": true,
+  "archival_reverification_at_utc": "2026-11-12T07:42:24.802745+00:00",
+  "archival_reverification_file_count": 15,
+  "api_shutdown_observed": false
 }
