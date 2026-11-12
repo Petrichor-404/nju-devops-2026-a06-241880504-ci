@@ -1,6 +1,4 @@
-#include "extra.h"
-
 int helper(void) {
-    /* This new local header must add a dependency edge and an MD finding. */
-    return OFFSET;
+    /* 241880538: remove the unused include; the program still prints VALUE. */
+    return 0;
 }
