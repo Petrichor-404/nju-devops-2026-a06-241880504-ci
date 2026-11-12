@@ -7,6 +7,11 @@ OUT=${1:-work/e11e12-native-ci}
 mkdir -p "$OUT"
 archive_evidence() {
   result=$?
+  if (( result != 0 )); then
+    for log in "$OUT/contracts.log" "$OUT/e8e10-regression.log"; do
+      if [[ -f "$log" ]]; then tail -80 "$log"; fi
+    done
+  fi
   tar --exclude=.git --exclude=__pycache__ -czf "${OUT}.tar.gz" "$OUT"
   exit "$result"
 }
@@ -18,6 +23,13 @@ python3 --version > "$OUT/toolchain.txt"
 gcc --version >> "$OUT/toolchain.txt"
 make --version >> "$OUT/toolchain.txt"
 strace --version >> "$OUT/toolchain.txt"
+# Gitee's checkout may be shallow. Integration uses real ancestor commits.
+if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
+  git fetch --unshallow origin
+fi
+for revision in 085fe6f3dbcdf75b7bad6d38f18abc635c90fd0f 7b0b556ddffaeb489b402ae30e1013da76665259 539407b9966eecb62e8898e03e6356b3b0c35f07 57bb30fc89456051d1eeca1eeeebc89c03845e8d; do
+  git cat-file -e "$revision^{commit}"
+done
 python3 -m unittest discover -s labs/e11e12 -p 'test_*.py' -v > "$OUT/contracts.log" 2>&1
 python3 -m unittest discover -s labs/e8e10 -p 'test_*.py' -v > "$OUT/e8e10-regression.log" 2>&1
 python3 - "$OUT" <<'PY'
@@ -33,6 +45,10 @@ for name,base,target in [
     ('removal',BASE,TARGET)]:
     result=pipeline.execute({'mode':'e11-a','repo':str(pipeline.ROOT),
         'base':base,'target':target,'project_subdir':'experiments/e11e12/dependency-counter'},out/name)
+    if result['status']!='SUCCEEDED':
+        print(json.dumps(result.get('error'),ensure_ascii=False),flush=True)
+        for log in sorted((out/name/'logs').glob('*.log')):
+            print(log.name,log.read_text(),flush=True)
     verify_result(out/name,['full-check','incremental-check'])
     current=json.loads((out/name/'incremental-report.json').read_text())
     if name=='body':assert current['reused']==['main.o','helper.o'] and current['refreshed']==[]
