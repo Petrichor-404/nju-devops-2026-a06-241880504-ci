@@ -24,8 +24,7 @@ python3 - "$OUT" <<'PY'
 import json,sys
 from pathlib import Path
 import pipeline
-from run_wangzikuan import verify_result
-from run_cailiyang import BASE,TARGET
+from run_cailiyang import BASE,TARGET,verify_result
 out=Path(sys.argv[1]).resolve()
 rows=[]
 for name,base,target in [

@@ -3,7 +3,10 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
 import pipeline
+# pipeline imports the E8 lab first; select the E11 acceptance module explicitly.
+sys.path.insert(0,str(pipeline.ROOT/'labs/e11e12'))
 from run_wangzikuan import verify_result
 
 BASE='539407b9966eecb62e8898e03e6356b3b0c35f07'
