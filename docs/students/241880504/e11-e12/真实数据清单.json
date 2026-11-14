@@ -1,0 +1,16 @@
+{
+  "source": "https://gitee.com/yuisawe/nju-devops-2026-a06",
+  "classification": "team-maintained teaching C/Make project in actual repository history",
+  "generated_by_prepare": false,
+  "project_subdir": "experiments/e11e12/dependency-counter",
+  "origin": "Adapted from existing team fixtures/md-rd; helper object added for the supported E8-E10 interface",
+  "base_commit": "085fe6f3dbcdf75b7bad6d38f18abc635c90fd0f",
+  "body_commit": "7b0b556ddffaeb489b402ae30e1013da76665259",
+  "target_commit": "539407b9966eecb62e8898e03e6356b3b0c35f07",
+  "changes": {
+    "body": "Equivalent helper expression; graph reused",
+    "target": "Read OFFSET from extra.h in helper.c; conservative graph refresh"
+  },
+  "candidate_source": "Recorded course dependency-install pattern replayed; no model/API call",
+  "candidate_sha256": "e774201925c443a66aba331485f644e6fbcf0bda9421f9073d926191e3b684dc"
+}

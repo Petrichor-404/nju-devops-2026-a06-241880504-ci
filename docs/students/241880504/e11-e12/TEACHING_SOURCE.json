@@ -1,0 +1,238 @@
+{
+  "package": "DevOps_E11_E12/03_实验包",
+  "package_manifest_sha256": "16f17349bba685848bffeec08f486009d1e8c2023702e8d15a8a697eb37def5d",
+  "student": "王自宽 / 241880504",
+  "files": [
+    {
+      "path": "run_e11e12.py",
+      "course_sha256": "70645538da0cfcdf4e35b2629b5303b6ed951a300ff74ab05888b943bec66e0c",
+      "submitted_sha256": "70645538da0cfcdf4e35b2629b5303b6ed951a300ff74ab05888b943bec66e0c",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": ".github/workflows/e11e12.yml",
+      "course_sha256": "812f46c9f4d7fcb8779e464b96e7960158efb8297d644987f432eb3931e13a67",
+      "submitted_sha256": "812f46c9f4d7fcb8779e464b96e7960158efb8297d644987f432eb3931e13a67",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/pipeline.py",
+      "course_sha256": "277ff226dce192ac5389a44e60c126f55ad2bba9d30f324be90018cb25350d3b",
+      "submitted_sha256": "0d464773f419057779bc6eb17d4565d92ef4f2e7e2918cce15d9ce551bed33cb",
+      "classification": "student adaptation"
+    },
+    {
+      "path": "labs/e11e12/prepare.py",
+      "course_sha256": "e7742783fe8b84246158d21cccbddb2deebd63417dc93bbed8d83afd21ba2c82",
+      "submitted_sha256": "3b5c82997c2cd3140b63ad14909649795913e6e2b8b5aa5ae6516fd14d55bfd2",
+      "classification": "student adaptation"
+    },
+    {
+      "path": "labs/e11e12/server.py",
+      "course_sha256": "719c89df41ad9624d290943a766498fc2dbc22c6843355fd0156bc4bf3b40a0c",
+      "submitted_sha256": "719c89df41ad9624d290943a766498fc2dbc22c6843355fd0156bc4bf3b40a0c",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/test_contract.py",
+      "course_sha256": "bbce560aba1ddabb66191652a3164e28d93c240b503344a3b28f4b2be69d72fe",
+      "submitted_sha256": "bbce560aba1ddabb66191652a3164e28d93c240b503344a3b28f4b2be69d72fe",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/.dockerignore",
+      "course_sha256": "fe49249345cb96bbbd2c982a935cc707d673d33e59d8bacb24917d59ccf37fd2",
+      "submitted_sha256": "fe49249345cb96bbbd2c982a935cc707d673d33e59d8bacb24917d59ccf37fd2",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/.env.example",
+      "course_sha256": "ce1d8c75e75bf50f1e5794d73ed87a8824e78d9f73ebe4f1f28afbf4108db3ee",
+      "submitted_sha256": "ce1d8c75e75bf50f1e5794d73ed87a8824e78d9f73ebe4f1f28afbf4108db3ee",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/.gitignore",
+      "course_sha256": "7f4b21a7294d8319fc04ef5904f9735408d5577a6cd9e74446ca1adda15e39a2",
+      "submitted_sha256": "7f4b21a7294d8319fc04ef5904f9735408d5577a6cd9e74446ca1adda15e39a2",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/compose.yaml",
+      "course_sha256": "cc9a1abf6135756e07d657232cbdb7255ae534003afccec62a5a84cafe671f80",
+      "submitted_sha256": "cc9a1abf6135756e07d657232cbdb7255ae534003afccec62a5a84cafe671f80",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/Makefile",
+      "course_sha256": "bf86bc7e1f62a7ace57c35261249ec263aea7c186879e9691c5267f463ad8d4a",
+      "submitted_sha256": "bf86bc7e1f62a7ace57c35261249ec263aea7c186879e9691c5267f463ad8d4a",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/README.md",
+      "course_sha256": "de234a0582aa07dee5bd16a103cb8202a1d9626f219ab5955c157d301c339c1a",
+      "submitted_sha256": "fe2b3c9c8d6f9187b8372eba2076c8318d2c3a7b7ceee2d7494b2b118d8f6948",
+      "classification": "course reference with LF normalization"
+    },
+    {
+      "path": "labs/e11e12/environment/requirements-dev.in",
+      "course_sha256": "40457296154aab4b3db2e2b9c25d2c6440ae9d9a0752b24f838450f64b1826ae",
+      "submitted_sha256": "40457296154aab4b3db2e2b9c25d2c6440ae9d9a0752b24f838450f64b1826ae",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/requirements-dev.lock",
+      "course_sha256": "24f54d917487599d98e13c5733a75ca4a86652fa11cdccaf863c08e1cc66f5df",
+      "submitted_sha256": "24f54d917487599d98e13c5733a75ca4a86652fa11cdccaf863c08e1cc66f5df",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/vendor/draft/autobuild.py",
+      "course_sha256": "46afe8c9016f78f217372e6cdfef70ed495f9577677806ee87712e49160ff6fd",
+      "submitted_sha256": "46afe8c9016f78f217372e6cdfef70ed495f9577677806ee87712e49160ff6fd",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/vendor/draft/cli.py",
+      "course_sha256": "5d7389655c01143a8428ba0a093ca1f0ad206ba34ea72e6f870df72eb5f92308",
+      "submitted_sha256": "5d7389655c01143a8428ba0a093ca1f0ad206ba34ea72e6f870df72eb5f92308",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/vendor/draft/__init__.py",
+      "course_sha256": "7c9b461c79148f28c89cc35ada2b7a07d1243fc16c1fe9d6809da3eac0449900",
+      "submitted_sha256": "7c9b461c79148f28c89cc35ada2b7a07d1243fc16c1fe9d6809da3eac0449900",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/scripts/doctor.py",
+      "course_sha256": "f2f545e66581cf4b860122941940a60d14daa9eccc628bdf58ad471ff406af47",
+      "submitted_sha256": "f2f545e66581cf4b860122941940a60d14daa9eccc628bdf58ad471ff406af47",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/scripts/lab_cloud.py",
+      "course_sha256": "7b18458810390a9ec267c071e99c117b806eb9d80d2c7f519f310ecc127fd4d1",
+      "submitted_sha256": "7b18458810390a9ec267c071e99c117b806eb9d80d2c7f519f310ecc127fd4d1",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/scripts/run_e7_a_gate.py",
+      "course_sha256": "f18b2e60a8bf8f1eba0a957db9ec3a288e73bfbd956a782fe75223b0e340d455",
+      "submitted_sha256": "f18b2e60a8bf8f1eba0a957db9ec3a288e73bfbd956a782fe75223b0e340d455",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/scripts/secret_scan.py",
+      "course_sha256": "e3aefad5e87201d684841b931b8586a3d81d2930968bfa02867eff41cfcfbc65",
+      "submitted_sha256": "e3aefad5e87201d684841b931b8586a3d81d2930968bfa02867eff41cfcfbc65",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/scripts/verify_e6_evidence.py",
+      "course_sha256": "8583f3e077e5b1bfad399bee6d44d82c0ed03c97368a1413d2d34dca9dcaf948",
+      "submitted_sha256": "8583f3e077e5b1bfad399bee6d44d82c0ed03c97368a1413d2d34dca9dcaf948",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/tests/e7/test_e7_a_gate.py",
+      "course_sha256": "8a86c9467cebcc178de75c2ba8d76da6059fda54cab8264830141cf64e5bc76d",
+      "submitted_sha256": "8a86c9467cebcc178de75c2ba8d76da6059fda54cab8264830141cf64e5bc76d",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/services/buildchecker/Dockerfile",
+      "course_sha256": "68a32b4bff2612b57ebe8611507ca728da9bbd7205af40faff15f1b3399092af",
+      "submitted_sha256": "68a32b4bff2612b57ebe8611507ca728da9bbd7205af40faff15f1b3399092af",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/services/buildchecker/pytest.ini",
+      "course_sha256": "f211820b112f706314629c1055868340301685733ea465af1151e0a92de620cc",
+      "submitted_sha256": "f211820b112f706314629c1055868340301685733ea465af1151e0a92de620cc",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/services/buildchecker/buildchecker/cli.py",
+      "course_sha256": "6c3663b1f39bf7ecfccebdc82a6235b317e71a6d1c1ce2aa9a9c8ac3e56114d9",
+      "submitted_sha256": "6c3663b1f39bf7ecfccebdc82a6235b317e71a6d1c1ce2aa9a9c8ac3e56114d9",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/services/buildchecker/buildchecker/fullcheck.py",
+      "course_sha256": "21a66422856be2d46a28db3569a9645864a83622d552841873e3c6a82fdea0e9",
+      "submitted_sha256": "21a66422856be2d46a28db3569a9645864a83622d552841873e3c6a82fdea0e9",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/services/buildchecker/buildchecker/smoke.py",
+      "course_sha256": "782d355fbf9013825778dff771d18eac5e84b558b6eee73966608755da288d08",
+      "submitted_sha256": "782d355fbf9013825778dff771d18eac5e84b558b6eee73966608755da288d08",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/services/buildchecker/buildchecker/__init__.py",
+      "course_sha256": "3e7097b3bd96f87c4c6962afa8a4cb3a8c3be1b4df775b57828ebd48a9a9d05c",
+      "submitted_sha256": "3e7097b3bd96f87c4c6962afa8a4cb3a8c3be1b4df775b57828ebd48a9a9d05c",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/services/buildchecker/buildchecker/__main__.py",
+      "course_sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "submitted_sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/services/buildchecker/tests/test_cli.py",
+      "course_sha256": "c9c1912e463f6b5e7496f802cb40f9b0e67ddec1fac4ba5651950088ffa0bffb",
+      "submitted_sha256": "c9c1912e463f6b5e7496f802cb40f9b0e67ddec1fac4ba5651950088ffa0bffb",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/services/buildchecker/tests/test_fullcheck.py",
+      "course_sha256": "c143d2f7ab2608284a3f5a575f593a0f66531f668c8271590d37a799ead46bac",
+      "submitted_sha256": "c143d2f7ab2608284a3f5a575f593a0f66531f668c8271590d37a799ead46bac",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/fixtures/md-rd/config.h",
+      "course_sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "submitted_sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/fixtures/md-rd/main.c",
+      "course_sha256": "bfa1c2d1abeb70ba92e60c414923265296dafa0cc98bee068251b0301e6da197",
+      "submitted_sha256": "bfa1c2d1abeb70ba92e60c414923265296dafa0cc98bee068251b0301e6da197",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/fixtures/md-rd/Makefile",
+      "course_sha256": "fd1dcd76a0bd9678351a1503941a5a875351455d4a6879e76af0af0b6c64772f",
+      "submitted_sha256": "fd1dcd76a0bd9678351a1503941a5a875351455d4a6879e76af0af0b6c64772f",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/fixtures/md-rd/unused.h",
+      "course_sha256": "1e4315549ec63325a22265e33a27e3cff8940d3ceec9756d7d193e9e51b966c9",
+      "submitted_sha256": "1e4315549ec63325a22265e33a27e3cff8940d3ceec9756d7d193e9e51b966c9",
+      "classification": "unchanged course reference"
+    },
+    {
+      "path": "labs/e11e12/environment/.github/workflows/e7-quality-gate.yml",
+      "course_sha256": "fb454545dbf885b56d2840a9854ca6cc0c62cdd2dab982b4aa8bc34dfeed1d33",
+      "submitted_sha256": "fb454545dbf885b56d2840a9854ca6cc0c62cdd2dab982b4aa8bc34dfeed1d33",
+      "classification": "unchanged course reference"
+    }
+  ],
+  "own_additions": [
+    "labs/e11e12/test_e11_wangzikuan.py",
+    "labs/e11e12/run_wangzikuan.py",
+    "labs/e11e12/api_client.py",
+    "ci/run_e11e12.sh",
+    "labs/e11e12/environment/Dockerfile.server",
+    "experiments/e11e12/"
+  ],
+  "retained_e8e10_source": true
+}
