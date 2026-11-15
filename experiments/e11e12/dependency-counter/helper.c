@@ -1,4 +1,6 @@
+#include "config.h"
+
 int helper(void) {
-    /* 241880538: remove the unused include; the program still prints VALUE. */
+    /* Exercise a shared header dependency without changing program output. */
     return 0;
 }
