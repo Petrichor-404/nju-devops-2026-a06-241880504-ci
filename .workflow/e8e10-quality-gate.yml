@@ -32,6 +32,7 @@ triggers:
     branches:
       prefix:
       - student/
+      - submission/a06-e8-e10-
       precise:
       - teaching/e8-e10-public
       - main

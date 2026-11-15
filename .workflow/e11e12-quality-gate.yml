@@ -1,0 +1,43 @@
+version: "1.0"
+name: e11e12-quality-gate
+displayName: e11e12-quality-gate
+stages:
+- name: E11-E12 contracts and E11-A
+  displayName: E11-E12 contracts and E11-A
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: custom-build@custom
+    name: e11e12-native-validation
+    displayName: e11e12-quality-gate
+    upstreamArtifacts: []
+    commands:
+    - set -e
+    - apt-get update
+    - apt-get install -y --no-install-recommends python3 gcc make libc6-dev strace git
+    - bash ci/run_e11e12_native.sh work/e11e12-native-ci
+    artifacts:
+    - name: E11E12_NATIVE_EVIDENCE
+      path:
+      - work/e11e12-native-ci.tar.gz
+    strategy:
+      retry: "0"
+      timeout: 15
+      resource:
+        cpu: "2"
+        memory: "4"
+triggers:
+  trigger: auto
+  push:
+    branches:
+      prefix:
+      - student/
+      - submission/a06-e11-e12-
+      precise:
+      - main
+      include: []
+  pr:
+    branches:
+      precise:
+      - main
+notify: []

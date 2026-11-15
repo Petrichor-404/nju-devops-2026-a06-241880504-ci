@@ -42,9 +42,11 @@ triggers:
     branches:
       prefix:
       - student/
+      - submission/a06-e8-e10-
       precise:
       - feat/e7-quality-gate
       - feat/e7-ci-reject
+      - main
       include: []
   pr:
     branches:

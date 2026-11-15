@@ -18,4 +18,4 @@ evidence/local/
 *.pem
 *.key
 
-/data/
+data/

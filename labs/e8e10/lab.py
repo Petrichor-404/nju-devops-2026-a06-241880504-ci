@@ -79,7 +79,24 @@ def scan(p, old=None):
             'commit':run(['git','rev-parse','HEAD'],p).strip(),'key':key,'actual':actual,'declared':declared,
             'findings':findings,'added':[list(x) for x in sorted(current-previous)],
             'resolved':[list(x) for x in sorted(previous-current)],'refreshed':refreshed,'reused':reused,
+            'unchanged':[list(x) for x in sorted(current & previous)],
             'elapsed_s':time.perf_counter()-start}
+
+def missing_handoff(p, report):
+    """Verify and export current MISSING findings for the local MDFixer handoff."""
+    if not isinstance(report,dict): raise ValueError('INVALID_REPORT')
+    if report.get('commit')!=run(['git','rev-parse','HEAD'],p).strip():
+        raise ValueError('STALE_REPORT')
+    if run(['git','status','--porcelain','--untracked-files=all'],p).strip():
+        raise ValueError('DIRTY_WORKTREE')
+    current=scan(p)
+    if any(report.get(k)!=current[k] for k in ['schema_version','profile','key','actual','declared','findings']):
+        raise ValueError('REPORT_MISMATCH')
+    return {'schema_version':'e8e10-md-handoff-1','kind':'MDFIXER_LOCAL_HANDOFF',
+            'source':'ECHECKER','profile':current['profile'],'commit':current['commit'],
+            'key':current['key'],
+            'findings':[dict(f) for f in current['findings'] if f['type']=='MISSING'],
+            'verification':'LOCAL_RESCAN_ONLY','b06_interop':'NOT_RUN'}
 
 def patch(p,report):
     if report['commit']!=run(['git','rev-parse','HEAD'],p).strip(): raise ValueError('STALE_REPORT')

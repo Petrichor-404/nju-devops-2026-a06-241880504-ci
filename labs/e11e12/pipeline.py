@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / 'labs/e8e10'), str(ROOT / 'labs/e11e12/vendor'), '/app']
-from lab import scan, patch, validate
+from lab import scan, patch, validate, missing_handoff
 
 class Failure(ValueError):
     def __init__(self, code, message):
@@ -25,7 +25,9 @@ def artifact(path, out, job_id):
     return {'uri': f'artifact://{job_id}/{path.relative_to(out).as_posix()}',
             'sha256': hashlib.sha256(path.read_bytes()).hexdigest(), 'bytes':path.stat().st_size}
 
-def check_envelope(report, commit, kind=None):
+def check_envelope(report, commit, kind=None, job_id=None, trace_id=None):
+    if not isinstance(report, dict):
+        raise Failure('SCHEMA_MISMATCH', 'Report must be an object')
     if report.get('schema_version') != 'e11e12-1':
         raise Failure('SCHEMA_MISMATCH', 'Expected e11e12-1')
     if report.get('commit') != commit:
@@ -34,6 +36,20 @@ def check_envelope(report, commit, kind=None):
         raise Failure('UPSTREAM_FAILED', 'Upstream stage did not succeed')
     if kind and report.get('kind') != kind:
         raise Failure('ARTIFACT_TYPE_MISMATCH', kind)
+    if ((job_id is not None and report.get('job_id') != job_id) or
+            (trace_id is not None and report.get('trace_id') != trace_id)):
+        raise Failure('TASK_MISMATCH', 'Report belongs to another job or trace')
+
+def repair_input(project, envelope, commit, kind, job_id, trace_id):
+    """Verify the complete current report before exporting only MISSING edges."""
+    check_envelope(envelope, commit, kind, job_id, trace_id)
+    payload = envelope.get('data')
+    if not isinstance(payload, dict) or payload.get('commit') != commit:
+        raise Failure('STALE_REPORT', 'Report data commit mismatch')
+    try:
+        return missing_handoff(project, payload)
+    except ValueError as exc:
+        raise Failure(str(exc), 'MDFixer input failed independent current-project verification') from exc
 
 def load_artifact(path, expected_sha256):
     data=path.read_bytes()
@@ -49,15 +65,18 @@ def command(argv, cwd, log):
         raise Failure('COMMAND_FAILED', f'{argv[0]} failed; see {log.name}')
     return p.stdout.strip()
 
-def snapshot(repo, revision, dest, logs):
+def snapshot(repo, revision, dest, logs, subdir='.'):
     sha = command(['git','rev-parse','--verify',revision+'^{commit}'], repo, logs/(dest.name+'-resolve.log'))
     command(['git','clone','--no-hardlinks','--no-checkout',str(repo),str(dest)], repo, logs/(dest.name+'-clone.log'))
     command(['git','checkout','--detach',sha], dest, logs/(dest.name+'-checkout.log'))
+    project = (dest / subdir).resolve()
+    if not project.is_relative_to(dest.resolve()) or not project.is_dir():
+        raise Failure('UNSUPPORTED_PROJECT', 'project_subdir must stay inside the Git snapshot')
     # E8-E10 profile; fail early instead of silently ignoring other targets.
-    names = {p.name for p in dest.glob('*.c')}
-    if names != {'main.c','helper.c'} or not (dest/'config.h').is_file():
+    names = {p.name for p in project.glob('*.c')}
+    if names != {'main.c','helper.c'} or not (project/'config.h').is_file():
         raise Failure('UNSUPPORTED_PROJECT', 'Expected main.c/helper.c/config.h and explicit Make rules')
-    return sha
+    return sha, project
 
 def full(project, folder):
     from buildchecker.fullcheck import full_check
@@ -69,9 +88,9 @@ def full(project, folder):
 def normalized(findings):
     return sorted((f['type'],f['target'],f['dependency']) for f in findings if f['target'] in ('main.o','helper.o'))
 
-def execute(request, out, job_id=None):
+def execute(request, out, job_id=None, trace_id=None):
     job_id = job_id or 'job-'+uuid.uuid4().hex
-    trace_id = 'trace-'+uuid.uuid4().hex
+    trace_id = trace_id or 'trace-'+uuid.uuid4().hex
     if out.exists() and any(out.iterdir()):
         raise Failure('OUTPUT_EXISTS', 'Use a fresh output directory')
     out.mkdir(parents=True, exist_ok=True)
@@ -92,15 +111,16 @@ def execute(request, out, job_id=None):
         if not repo.is_dir():
             raise Failure('INVALID_REQUEST','Repository missing')
         base=out/'base-project'; target=out/'target-project'
-        base_sha=snapshot(repo,request['base'],base,out/'logs')
-        target_sha=snapshot(repo,request['target'],target,out/'logs')
+        base_sha,base=snapshot(repo,request['base'],base,out/'logs',request.get('project_subdir','.'))
+        target_sha,target=snapshot(repo,request['target'],target,out/'logs',request.get('project_subdir','.'))
         result.update(base_commit=base_sha,target_commit=target_sha)
         if mode in ('e11-b','e12'):
             from draft.autobuild import auto_build
             candidate=Path(request['candidate']).resolve()
             draft=auto_build(target,candidate,out/'draft-build',request.get('expected_output','1'),timeout=request.get('build_timeout',600))
             if draft['status']!='SUCCEEDED':
-                raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
+                code = 'DRAFT_TIMED_OUT' if draft['status']=='TIMED_OUT' else 'DRAFT_FAILED'
+                raise Failure(code,draft.get('error','Inspect draft-build logs'))
             stage('draft',target_sha,draft,[out/'draft-build/result.json'])
         if mode in ('e11-a','e12'):
             base_full=full(base,out/'baseline-full')
@@ -110,6 +130,8 @@ def execute(request, out, job_id=None):
             if projected != old['actual']:
                 raise Failure('GRAPH_MISMATCH','BuildChecker baseline differs from GCC observations')
             old['actual']=projected
+            old['baseline_source']={'commit':base_sha,'graph':artifact(out/'baseline-full/actual-graph.json',out,job_id),
+                                    'verification':'BuildChecker strace graph equals GCC object projection'}
             save(out/'baseline-cache.json',old)
             baseline=stage('full-check',base_sha,base_full,[out/'baseline-full/actual-graph.json',out/'baseline-full/findings.json',out/'baseline-cache.json'])
             check_envelope(baseline,base_sha,'full-check')
@@ -118,6 +140,14 @@ def execute(request, out, job_id=None):
             reference=full(target,out/'target-full')
             if normalized(reference['findings']) != normalized(current['findings']):
                 raise Failure('FINDINGS_MISMATCH','Incremental/full object-target findings differ')
+            target_edges=json.loads((out/'target-full/actual-graph.json').read_text())
+            target_projection={t:sorted({e['dependency'] for e in target_edges if e['target']==t}) for t in ('main.o','helper.o')}
+            if target_projection != current['actual']:
+                raise Failure('GRAPH_MISMATCH','Incremental graph differs from target BuildChecker observations')
+            save(out/'comparison.json',{'passed':True,'base_commit':base_sha,'target_commit':target_sha,
+                                      'actual':target_projection,'findings':normalized(current['findings']),
+                                      'reused':current['reused'],'refreshed':current['refreshed'],
+                                      'added':current['added'],'resolved':current['resolved'],'unchanged':current['unchanged']})
             md_envelope=stage('incremental-check',target_sha,current,[out/'incremental-report.json',out/'target-full/findings.json'])
         else:
             # E11-B still consumes a fixed MD input, separately from A's live output.
@@ -132,15 +162,19 @@ def execute(request, out, job_id=None):
         if mode in ('e11-b','e12'):
             reference=result['stages'][-1]['artifact']
             md_envelope=load_artifact(out/(md_envelope['kind']+'.json'),reference['sha256'])
-            check_envelope(md_envelope,target_sha)
-            current=md_envelope['data']
+            expected_kind='incremental-check' if mode=='e12' else 'fixed-md'
+            current=repair_input(target,md_envelope,target_sha,expected_kind,job_id,trace_id)
+            input_path=out/'repair-input.json'
+            save(input_path,{'schema_version':'e11e12-1','job_id':job_id,'trace_id':trace_id,
+                             'kind':'missing-only','commit':target_sha,'status':'SUCCEEDED',
+                             'data':current,'source_report':reference})
             before=(target/'Makefile').read_bytes()
             diff,edits=patch(target,current)
             if not diff:
                 raise Failure('NO_MISSING_DEPENDENCY','No MD to repair')
             patchfile=out/'candidate.patch';patchfile.write_text(diff,encoding='utf-8')
             save(out/'repair-plan.json',edits)
-            stage('repair',target_sha,{'edits':edits,'input_report':artifact(out/(md_envelope['kind']+'.json'),out,job_id)},[patchfile,out/'repair-plan.json'])
+            stage('repair',target_sha,{'edits':edits,'input_report':reference,'input_md':artifact(input_path,out,job_id)},[patchfile,out/'repair-plan.json',input_path])
             verdict=validate(target,patchfile,out/'validation')
             if not verdict['accepted']:
                 raise Failure('REPAIR_REJECTED',str(verdict))
@@ -151,7 +185,8 @@ def execute(request, out, job_id=None):
             stage('recheck',target_sha,{'validation':verdict,'findings':final['findings'],'patched_makefile_sha256':hashlib.sha256((target/'Makefile').read_bytes()).hexdigest()},[out/'validation/validation.json',out/'final-full/findings.json'])
         result['status']='SUCCEEDED'
     except (Failure,ValueError,OSError,KeyError,subprocess.TimeoutExpired) as exc:
-        result.update(status='TIMED_OUT' if isinstance(exc,subprocess.TimeoutExpired) else 'FAILED',error={'code':getattr(exc,'code','EXECUTION_FAILED'),'message':str(exc)})
+        timed_out = isinstance(exc,subprocess.TimeoutExpired) or getattr(exc,'code',None)=='DRAFT_TIMED_OUT'
+        result.update(status='TIMED_OUT' if timed_out else 'FAILED',error={'code':getattr(exc,'code','EXECUTION_FAILED'),'message':str(exc)})
     result['artifacts']=[artifact(p,out,job_id) for p in sorted(out.rglob('*')) if p.is_file() and '.git' not in p.parts and not p.is_symlink()]
     save(out/'result.json',result)
     return result

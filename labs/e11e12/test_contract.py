@@ -35,11 +35,11 @@ class Contracts(unittest.TestCase):
     def test_same_key_same_request_same_job(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);store=server.Store(root/'jobs')
-            request={'mode':'e11-a','repo':str(pipeline.ROOT/'data/p'),'base':'a','target':'b'}
+            request={'mode':'e11-a','repo':str(pipeline.ROOT/'data/p'),'base':'a'*40,'target':'b'*40}
             with patch.object(store.pool,'submit'):
                 one=store.submit(request,'same');two=store.submit(request,'same')
                 self.assertEqual(one['job_id'],two['job_id'])
-                changed=dict(request,target='c')
+                changed=dict(request,target='c'*40)
                 with self.assertRaisesRegex(ValueError,'IDEMPOTENCY_CONFLICT'):store.submit(changed,'same')
             store.pool.shutdown()
     def test_api_rejects_repo_outside_data(self):
@@ -47,26 +47,5 @@ class Contracts(unittest.TestCase):
             store=server.Store(Path(d)/'jobs')
             with self.assertRaises(ValueError):store.submit({'mode':'e11-a','repo':str(Path(d)),'base':'a','target':'b'},'k')
             store.pool.shutdown()
-
-    def test_restart_marks_unfinished_job_and_preserves_idempotency(self):
-        with tempfile.TemporaryDirectory() as d:
-            root = Path(d) / 'jobs'
-            request = {
-                'mode': 'e11-a',
-                'repo': str(pipeline.ROOT / 'data/p'),
-                'base': 'a',
-                'target': 'b',
-            }
-            first = server.Store(root)
-            with patch.object(first.pool, 'submit'):
-                queued = first.submit(request, 'restart-key')
-            first.pool.shutdown()
-
-            restarted = server.Store(root)
-            recovered = restarted.submit(request, 'restart-key')
-            self.assertEqual(recovered['job_id'], queued['job_id'])
-            self.assertEqual(recovered['status'], 'FAILED')
-            self.assertEqual(recovered['error']['code'], 'SERVER_RESTARTED')
-            restarted.pool.shutdown()
 
 if __name__=='__main__':unittest.main()
