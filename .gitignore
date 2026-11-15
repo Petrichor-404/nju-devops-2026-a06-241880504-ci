@@ -17,3 +17,5 @@ evidence/local/
 !.env.example
 *.pem
 *.key
+
+/data/
