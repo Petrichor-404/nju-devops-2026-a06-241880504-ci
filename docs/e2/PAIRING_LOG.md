@@ -87,3 +87,18 @@ B06 的 `.gitattributes` 已固定 Patch、Artifact JSON 和日志使用 LF，`*
 B06 的 GitHub Actions 运行 `36227553388` 已记录匿名按 digest 拉取和运行。A06 对 Registry 全部 blob 的独立校验已经覆盖镜像可取得性与完整性。
 
 完整结论见 ADR-0005 与 `contracts/baselines/b06-draft-e2-contract-v3.json`。ADR-0004 作为上一轮请求修改记录保留；REPAIR 基线继续使用 `e2-contract-v1`。
+
+## 2026-11-12：E12 实际在线 API 联调
+
+B06 经用户转交 e11e12-1 接口契约、请求 JSON 和仅用于转发 API 的公钥账号授权。A06 蔡利扬通过自己的云服务器跳板，向 B06 实际共享编排服务提交请求；仅替换新的幂等键，input 不变。
+
+- job_id：`job-e161d049699a4a14b486612b6e3596e4`
+- trace_id：`trace-a2c181b49f344853ae5dfbdd632f1ec0`
+- 最终状态：`SUCCEEDED`，五阶段齐全。
+- base：`5c7dbf494b603b4679f05019a82aa1ea6fac2d95`
+- target：`8b5d274e0a3a81f3c33bb3358e20117265cb813a`
+- 15 个阶段/关联文件的 URI、SHA256、响应头及字节数校验通过；补丁 accepted=true，最终 MD=0。
+- 数据范围：B06 提供的受控集成样例。此记录不改变 E2 的版本基线，也不将本轮样例称作外部生产项目。
+- B06 已经用户转交消息确认 E12 联调通过，并表示按本轮 job_id/trace_id 归档；A06 再次离线校验同轮 15 个产物文件，检测报告、补丁和复验结果均已保存。B06 表示收到归档确认后将关闭 API，实际关闭状态未另行观测。对接人姓名/学号未提供，不代填。
+
+结果摘要及请求哈希见 `docs/students/241880538/e11-e12/B06_实际在线联调.json`。
