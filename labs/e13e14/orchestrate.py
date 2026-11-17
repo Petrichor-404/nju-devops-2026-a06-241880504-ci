@@ -45,7 +45,7 @@ def command(argv, cwd, log):
     return p.stdout.strip()
 
 
-def snapshot(repo, revision, target, logs):
+def snapshot(repo, revision, target, logs, subdir='.', config=None):
     if not re.fullmatch(r'[0-9a-f]{40}', revision):
         raise ValueError('Use a full Git commit SHA')
     head = command(['git', 'rev-parse', '--verify', revision + '^{commit}'], repo,
@@ -53,9 +53,16 @@ def snapshot(repo, revision, target, logs):
     command(['git', 'clone', '--no-hardlinks', '--no-checkout', str(repo), str(target)], repo,
             logs / (target.name + '-clone.log'))
     command(['git', 'checkout', '--detach', head], target, logs / (target.name + '-checkout.log'))
-    if {p.name for p in target.glob('*.c')} != {'main.c', 'helper.c'} or not (target / 'config.h').is_file():
+    project = (target / subdir).resolve()
+    if not project.is_relative_to(target.resolve()) or not project.is_dir():
+        raise ValueError('Project subdirectory escapes snapshot or is missing')
+    if config is not None:
+        sys.path[:0] = [str(ROOT / 'labs/e11e12'), str(ROOT / 'labs/e8e10')]
+        from real_project import Project
+        Project(config).directory(project)
+    elif {p.name for p in project.glob('*.c')} != {'main.c', 'helper.c'} or not (project / 'config.h').is_file():
         raise ValueError('Unsupported teaching project profile')
-    return head
+    return head, project
 
 
 def call(role, payload, evidence):
@@ -93,7 +100,7 @@ def execute(request, out):
 
     def payload(project, folder, **extra):
         return {'project': container_path(project), 'out': container_path(folder),
-                'job_id': job, 'trace_id': trace, **extra}
+                'job_id': job, 'trace_id': trace, 'project_config': request.get('project'), **extra}
 
     def stage(name, commit, data):
         item = {'name': name, 'commit': commit, 'job_id': job, 'trace_id': trace, 'status': 'SUCCEEDED', 'data': data}
@@ -105,13 +112,18 @@ def execute(request, out):
         base = out / 'base-project'
         target = out / 'target-project'
         logs = out / 'logs'
-        base_sha = snapshot(repo, request['base'], base, logs)
-        target_sha = snapshot(repo, request['target'], target, logs)
+        config = request.get('project')
+        subdir = config.get('subdirectory', '.') if config is not None else request.get('project_subdir', '.')
+        if config is not None and request.get('project_subdir', subdir) != subdir:
+            raise ValueError('Conflicting project subdirectories')
+        base_sha, base = snapshot(repo, request['base'], base, logs, subdir, config)
+        target_sha, target = snapshot(repo, request['target'], target, logs, subdir, config)
         result.update(base_commit=base_sha, target_commit=target_sha)
 
         drafted = call('draft', payload(target, out / 'draft-build',
                                         candidate=container_path(candidate),
                                         expected_output=request.get('expected_output', '1'),
+                                        candidate_sha256=request.get('candidate_sha256'),
                                         build_timeout=request.get('build_timeout', 600)),
                        out / 'draft-response.json')
         stage('draft', target_sha, drafted)
@@ -123,6 +135,7 @@ def execute(request, out):
         increment = call('echecker', payload(target, out / 'incremental', base=container_path(base),
                                             baseline_graph=container_path(out / 'baseline-full/actual-graph.json'),
                                             target_findings=container_path(out / 'target-full/findings.json'),
+                                            target_graph=container_path(out / 'target-full/actual-graph.json'),
                                             target_commit=target_sha), out / 'incremental-response.json')
         stage('incremental-check', target_sha, increment)
 

@@ -1,0 +1,43 @@
+{
+  "mode": "e11-a",
+  "repo": "/course/data/b06-project-e13",
+  "base": "37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1",
+  "target": "71ae2ffc4ce9fa99734c297f44c6e057f0df03cf",
+  "candidate": "/course/data/e13-b06/candidate.Dockerfile",
+  "expected_output": "1",
+  "build_timeout": 600,
+  "project": {
+    "subdirectory": "e3-baseline/mdfixer/fixed-input",
+    "makefile": "Makefile",
+    "object_sources": {
+      "main.o": "main.c"
+    },
+    "compiler": "gcc",
+    "flags": [
+      "-Wall",
+      "-Wextra"
+    ],
+    "clean": [
+      "make",
+      "clean"
+    ],
+    "build": [
+      "make",
+      "CC=gcc",
+      "app"
+    ],
+    "test": [
+      "python3",
+      "test_app.py"
+    ],
+    "header_probe": {
+      "path": "config.h",
+      "target": "main.o",
+      "replace": {
+        "old": "#define VALUE 1",
+        "new": "#define VALUE 2"
+      }
+    }
+  },
+  "project_subdir": "e3-baseline/mdfixer/fixed-input"
+}

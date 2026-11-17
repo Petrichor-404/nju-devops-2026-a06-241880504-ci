@@ -8,10 +8,11 @@ import traceback
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
-sys.path[:0] = ['/course/labs/e8e10', '/course/labs/e11e12/vendor', '/app']
+sys.path[:0] = ['/course/labs/e11e12', '/course/labs/e8e10', '/course/labs/e11e12/vendor', '/app']
 from lab import scan, patch, validate
 from draft.autobuild import auto_build
 from buildchecker.fullcheck import full_check
+from pipeline import full, repair_input
 
 ROOT = Path('/course').resolve()
 ROLE = os.environ['E14_ROLE']
@@ -37,17 +38,28 @@ def save(path, data):
 def run(data):
     project = local(data['project'])
     out = local(data['out'])
+    adapter = None
+    if data.get('project_config') is not None:
+        from real_project import Project
+        adapter = Project(data['project_config'])
+        adapter.directory(project)
+    scan_project = adapter.scan if adapter else scan
+    patch_project = adapter.patch if adapter else patch
+    validate_project = adapter.validate if adapter else validate
+    targets = tuple(adapter.sources) if adapter else ('main.o', 'helper.o')
     if out.exists():
         raise ValueError('Output already exists')
     if ROLE == 'draft':
         candidate = local(data['candidate'], 'data')
+        if data.get('candidate_sha256') and sha(candidate) != data['candidate_sha256']:
+            raise ValueError('CANDIDATE_HASH_MISMATCH')
         result = auto_build(project, candidate, out, data.get('expected_output', '1'),
                             timeout=float(data.get('build_timeout', 600)))
         if result['status'] != 'SUCCEEDED':
             raise ValueError('DRAFT_' + result['status'] + ': ' + str(result.get('error')))
         return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'result.json')}
     if ROLE == 'buildchecker':
-        result = full_check(project, out)
+        result = full(project, out, adapter)
         if result['status'] != 'SUCCEEDED':
             raise ValueError('BUILDCHECKER_' + result['status'] + ': ' + str(result.get('error')))
         return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'findings.json')}
@@ -55,19 +67,23 @@ def run(data):
         base = local(data['base'])
         baseline_graph = local(data['baseline_graph'])
         target_findings = local(data['target_findings'])
-        old = scan(base)
+        old = scan_project(base)
         graph = json.loads(baseline_graph.read_text())
         projected = {t: sorted({e['dependency'] for e in graph if e['target'] == t})
-                     for t in ('main.o', 'helper.o')}
+                     for t in targets}
         if old['actual'] != projected:
             raise ValueError('Baseline BuildChecker/GCC graph mismatch')
         old['actual'] = projected
-        current = scan(project, old)
+        current = scan_project(project, old)
         reference = json.loads(target_findings.read_text())
         normalize = lambda fs: sorted((x['type'], x['target'], x['dependency']) for x in fs
-                                      if x['target'] in ('main.o', 'helper.o'))
+                                      if x['target'] in targets)
         if reference['status'] != 'SUCCEEDED' or normalize(current['findings']) != normalize(reference['findings']):
             raise ValueError('Incremental/full findings mismatch')
+        target_graph = json.loads(local(data['target_graph']).read_text())
+        target_projection = {t: sorted({e['dependency'] for e in target_graph if e['target'] == t}) for t in targets}
+        if target_projection != current['actual']:
+            raise ValueError('Incremental/full target graph mismatch')
         out.mkdir(parents=True)
         save(out / 'baseline-cache.json', old)
         envelope = {'schema_version': 'e11e12-1', 'kind': 'incremental-check',
@@ -89,13 +105,15 @@ def run(data):
                 data['job_id'], data['trace_id']):
             raise ValueError('Report identity mismatch')
         out.mkdir(parents=True)
-        diff, edits = patch(project, envelope['data'])
+        current = repair_input(project, envelope, data['target_commit'], 'incremental-check',
+                               data['job_id'], data['trace_id'], adapter)
+        diff, edits = patch_project(project, current)
         if not diff:
             raise ValueError('No missing dependency to repair')
         candidate = out / 'candidate.patch'
         candidate.write_text(diff, encoding='utf-8')
         save(out / 'repair-plan.json', edits)
-        verdict = validate(project, candidate, out / 'validation')
+        verdict = validate_project(project, candidate, out / 'validation')
         if not verdict['accepted']:
             raise ValueError('Patch rejected: ' + str(verdict))
         return {'status': 'SUCCEEDED', 'patch': str(candidate),

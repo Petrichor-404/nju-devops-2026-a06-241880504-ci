@@ -1,0 +1,19 @@
+{
+  "provider": "B06",
+  "executor": "A06 / 241880538 / 蔡利扬",
+  "repository": "https://github.com/smwy-cj/DevOps-Pro.git",
+  "configuration_commit": "e4ef5310fada6a9d43965f07e1a1ab4c896f14f7",
+  "configuration_path": "students/241830179/e12",
+  "expected_missing": [
+    [
+      "main.o",
+      "config.h"
+    ]
+  ],
+  "functional_cases": [
+    "./app -> 1",
+    "./app --double -> 2",
+    "./app --invalid -> exit 2"
+  ],
+  "scope": "group-maintained small course C/Make project; not a production application"
+}
