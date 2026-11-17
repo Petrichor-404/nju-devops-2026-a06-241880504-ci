@@ -32,6 +32,10 @@ for revision in 085fe6f3dbcdf75b7bad6d38f18abc635c90fd0f 7b0b556ddffaeb489b402ae
 done
 python3 -m unittest discover -s labs/e11e12 -p 'test_*.py' -v > "$OUT/contracts.log" 2>&1
 python3 -m unittest discover -s labs/e8e10 -p 'test_*.py' -v > "$OUT/e8e10-regression.log" 2>&1
+if [[ -d labs/e13e14 ]]; then
+  python3 -m py_compile labs/e11e12/*.py labs/e13e14/*.py
+  python3 -m unittest discover -s labs/e13e14/tests -p 'test_*.py' -v > "$OUT/e13-handoff.log" 2>&1
+fi
 python3 - "$OUT" <<'PY'
 import json,sys
 from pathlib import Path
