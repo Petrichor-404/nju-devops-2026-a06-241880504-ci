@@ -37,6 +37,14 @@ def validate_request(request):
             raise ValueError('project_subdir must be a relative directory inside the snapshot')
     if 'expected_output' in request and not isinstance(request['expected_output'],str):
         raise ValueError('expected_output must be a string')
+    if 'project' in request:
+        from real_project import Project
+        project=Project(request['project'])
+        if request.get('project_subdir',project.subdir)!=project.subdir:
+            raise ValueError('Conflicting project subdirectories')
+    for field in ('fixed_report_sha256','candidate_sha256'):
+        if field in request and (not isinstance(request[field],str) or not re.fullmatch(r'[0-9a-f]{64}',request[field])):
+            raise ValueError(field+' must be a lowercase SHA256')
     timeout=request.get('build_timeout',600)
     if isinstance(timeout,bool) or not isinstance(timeout,int) or not 1<=timeout<=1800:
         raise ValueError('build_timeout must be an integer from 1 to 1800')
