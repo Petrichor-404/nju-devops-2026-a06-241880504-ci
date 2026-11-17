@@ -1,0 +1,325 @@
+{
+  "date": "2026-11-17",
+  "leader": {
+    "name": "蔡利扬",
+    "student_id": "241880538",
+    "role": "组长"
+  },
+  "group": "A06",
+  "peer": "B06",
+  "measured": {
+    "source_commit": "60e6af7f790d2f45bd1af52641d0ac1c48774ff2",
+    "native_test_counts": {
+      "contracts": 35,
+      "e8e10-regression": 26,
+      "e13-handoff": 3
+    },
+    "native_real_commit_cases": 3,
+    "a06_selfcheck": {
+      "status": "SUCCEEDED",
+      "job_id": "job-76edd583c67643769a0729d01dadf297",
+      "trace_id": "trace-cd1ec71357f64572bc461e73e09b5148",
+      "base_commit": "7b0b556ddffaeb489b402ae30e1013da76665259",
+      "target_commit": "539407b9966eecb62e8898e03e6356b3b0c35f07"
+    },
+    "a06_selfcheck_artifacts_verified": 3983,
+    "compose_configuration": "PASS",
+    "e14_four_services": "NOT_DEPLOYED_PENDING_E13_GATE",
+    "image_id": "sha256:ce13694827519e581620f84d7b5f94e6fb6482183c486b467096c7b33835822c"
+  },
+  "security": {
+    "source_commit": "60e6af7f790d2f45bd1af52641d0ac1c48774ff2",
+    "source_history_image_scan_exit": 0,
+    "runtime_scan_exit": 0
+  },
+  "local_cases": [
+    {
+      "case": "C1-B06-project-local-E12",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "scope": "A06 local integrated services on B06 actual project; not execution on B06 host",
+      "status": "SUCCEEDED",
+      "job_id": "job-ad7af8adf40a44b790e9563aad9f62a6",
+      "trace_id": "trace-88b8af73b0a741f58c2f148355de9aaf",
+      "base_commit": "37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1",
+      "target_commit": "71ae2ffc4ce9fa99734c297f44c6e057f0df03cf",
+      "error": null,
+      "artifacts_verified": 308
+    },
+    {
+      "case": "C1-A06-project-for-B06",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "scope": "A06 project detector run prepared for B06 confirmation and repair",
+      "handoff_sha256": "08e2291341188182d2844860c7e6da455f180bd7f77cfbfc8f2916516a3e2d4a",
+      "status": "SUCCEEDED",
+      "job_id": "job-4176885c497a4211b6576a88f41f9821",
+      "trace_id": "trace-2cc14c93644b4a3cb9ca915db14b10b5",
+      "base_commit": "7b0b556ddffaeb489b402ae30e1013da76665259",
+      "target_commit": "539407b9966eecb62e8898e03e6356b3b0c35f07",
+      "error": null,
+      "artifacts_verified": 3900
+    },
+    {
+      "case": "C1-live-handoff-local",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "scope": "A06 local A-to-B compatibility replay on B06 actual project",
+      "a": {
+        "status": "SUCCEEDED",
+        "job_id": "job-273fd1194817483dae6c9b999e35dce0",
+        "trace_id": "trace-32ee9138b03b4b42a65a3fdcd1fbb601",
+        "base_commit": "37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1",
+        "target_commit": "71ae2ffc4ce9fa99734c297f44c6e057f0df03cf",
+        "error": null,
+        "artifacts_verified": 236
+      },
+      "b": {
+        "status": "SUCCEEDED",
+        "job_id": "job-fd529f141e0043bbb1fbeeb310bb77b0",
+        "trace_id": "trace-b3f55f53828c4559b3c273ae278f53c1",
+        "base_commit": "37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1",
+        "target_commit": "71ae2ffc4ce9fa99734c297f44c6e057f0df03cf",
+        "error": null,
+        "artifacts_verified": 262
+      },
+      "source_report": {
+        "job_id": "job-273fd1194817483dae6c9b999e35dce0",
+        "trace_id": "trace-32ee9138b03b4b42a65a3fdcd1fbb601",
+        "uri": "artifact://job-273fd1194817483dae6c9b999e35dce0/incremental-check.json",
+        "sha256": "f69ca00e97c5246c4318ac63e89f61ca19adf141a97c89b3506e5fc9b6b30271"
+      }
+    },
+    {
+      "case": "C2-old-report",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "old_report": {
+        "status": "SUCCEEDED",
+        "job_id": "job-2b5a4aee108d406da1676cd216561a56",
+        "trace_id": "trace-d9384cb6989e4fd3b1efea7cb6dc9941",
+        "base_commit": "37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1",
+        "target_commit": "37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1",
+        "error": null,
+        "artifacts_verified": 230
+      },
+      "rejection": {
+        "status": "FAILED",
+        "job_id": "job-74c30401707f46acac7504be89d70337",
+        "trace_id": "trace-ce64f72b59264c1aa2e69de1fc3cfb37",
+        "base_commit": "37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1",
+        "target_commit": "71ae2ffc4ce9fa99734c297f44c6e057f0df03cf",
+        "error": {
+          "code": "STALE_REPORT",
+          "message": "Report belongs to another commit"
+        },
+        "artifacts_verified": 209
+      },
+      "report_sha256": "2ba9bfd94f413db0c0217e3c58fc0d606809210809b5298ce438578f4bf4e278"
+    },
+    {
+      "case": "C3-tampered-report",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "original_sha256": "8faa49a183b407dd40e51590831a1291ca63d555e34a0256f70bb565db8d4061",
+      "tampered_sha256": "dcdeabe1285d3cc8cd4d63d209d473a00ce35eee8c9556a50ffec59f85f79e02",
+      "rejection": {
+        "status": "FAILED",
+        "job_id": "job-4c1022b791b7493596e646c199955836",
+        "trace_id": "trace-8e6a52b6e82744c7920579d09b3229ba",
+        "base_commit": "37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1",
+        "target_commit": "71ae2ffc4ce9fa99734c297f44c6e057f0df03cf",
+        "error": {
+          "code": "ARTIFACT_HASH_MISMATCH",
+          "message": "Artifact content changed during transfer"
+        },
+        "artifacts_verified": 209
+      }
+    },
+    {
+      "case": "C4-timeout",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "result": {
+        "status": "TIMED_OUT",
+        "job_id": "job-15e82cc638c64a2299c3c1656396aa7e",
+        "trace_id": "trace-f66a01b12d9e4178b927825eb375143f",
+        "base_commit": "37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1",
+        "target_commit": "71ae2ffc4ce9fa99734c297f44c6e057f0df03cf",
+        "error": {
+          "code": "DRAFT_TIMED_OUT",
+          "message": "Docker client command exceeded 0.01s"
+        },
+        "artifacts_verified": 198
+      },
+      "inner_status": "TIMED_OUT",
+      "matching_docker_build_clients": [],
+      "verification_container_started": false,
+      "retest_of": "work/e13-matrix-01/C4-timeout"
+    },
+    {
+      "case": "C5-wrong-patch-rollback",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "before_commit": "71ae2ffc4ce9fa99734c297f44c6e057f0df03cf",
+      "after_commit": "71ae2ffc4ce9fa99734c297f44c6e057f0df03cf",
+      "validation": {
+        "accepted": false,
+        "checks": {
+          "patch_applies": true
+        },
+        "error": "COMMAND_FAILED ['make', 'CC=gcc', 'app']\ngcc -Wall -Wextra -c main.c -o main.o\nfalse\nmake: *** [Makefile:10: main.o] Error 1\n",
+        "source_unchanged": true,
+        "rollback": true
+      },
+      "patch_sha256": "ed4aedd240cc05673740c852c70ef82268bd606378a23fff316c3c6ea82e19cc"
+    },
+    {
+      "case": "C6-secret-probe",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "original_sha256": "eaa23e89f5ce97902e127ab7e3131d08c5752d43b0c760a178a7dbfb83a445a0",
+      "cleaned_sha256": "4149894cbf0da8022229bcd4b0587b0d3038606cecf175387568722155e778e7",
+      "hit_exit_code": 1,
+      "clean_exit_code": 0,
+      "scope": "isolated runtime-log fake-key probe; workspace/history/image scans recorded separately"
+    },
+    {
+      "case": "C7-failure-isolation",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "failure": {
+        "status": "FAILED",
+        "job_id": "job-4b51cadf5e684f48800c2fe76a80641b",
+        "trace_id": "trace-9045be2c001d4ba2b602b68db07029f7",
+        "base_commit": null,
+        "target_commit": null,
+        "error": {
+          "code": "COMMAND_FAILED",
+          "message": "git failed; see base-project-resolve.log"
+        },
+        "artifacts_verified": 2
+      },
+      "success": {
+        "status": "SUCCEEDED",
+        "job_id": "job-9de7a2b4137d4f11b2fb1b1982e217bd",
+        "trace_id": "trace-86cf89c38ebd4ee48ddbbd1e11cd5dea",
+        "base_commit": "37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1",
+        "target_commit": "71ae2ffc4ce9fa99734c297f44c6e057f0df03cf",
+        "error": null,
+        "artifacts_verified": 236
+      }
+    },
+    {
+      "case": "H1-jsmn",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "upstream": "Original project: https://github.com/zserge/jsmn\nPinned upstream commit: 25647e692c7906b96ffd2b05ca54c097948e879c\nThe course fixture retains the upstream core and license; main.c, Makefile, Dockerfile and the helper wrapper are course additions.\nUpstream file hashes: {\"jsmn.h\": \"c04533e9181e1e33baceb0f55ac449b05145bb936e8c68cc77dfe0d8277514fb\"}\n",
+      "status": "SUCCEEDED",
+      "job_id": "job-9ec6aa520c234a318a1dde161f719dde",
+      "trace_id": "trace-245a05ebf92a4090af3846b41d567197",
+      "base_commit": "66a6dafcc20cea76bf017923d3db725d78407845",
+      "target_commit": "948a1d30cd758d32d45a50f788e5a95fb1d89c69",
+      "error": null,
+      "artifacts_verified": 179
+    },
+    {
+      "case": "H2-inih",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "upstream": "Original project: https://github.com/benhoyt/inih\nPinned upstream commit: 611ab51f8dd7ec583543815b0de693495045fbf8\nThe course fixture retains the upstream core and license; main.c, Makefile, Dockerfile and the helper wrapper are course additions.\nUpstream file hashes: {\"helper.c\": \"49635826cc1ae71209ba88cdad0640d7d1a079779ee24c521efd1e06f4a60633\", \"ini.h\": \"db3995229183d50d42cb675bf048f04525aed857fe3e4e39a54a1d7dd2f0f2e9\"}\n",
+      "status": "SUCCEEDED",
+      "job_id": "job-98fa68c385324ccd9706f3c7acd1adb9",
+      "trace_id": "trace-1e23ca13545f4629880db0fe3d5657bd",
+      "base_commit": "aafc740a2cac05a74541abede93b7d59ed23b87f",
+      "target_commit": "3aadb81763c79651e4dfa99b725ba921ee2b8a39",
+      "error": null,
+      "artifacts_verified": 179
+    },
+    {
+      "case": "H3-tiny-aes",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "upstream": "Original project: https://github.com/kokke/tiny-AES-c\nPinned upstream commit: 23856752fbd139da0b8ca6e471a13d5bcc99a08d\nThe course fixture retains the upstream core and license; main.c, Makefile, Dockerfile and the helper wrapper are course additions.\nUpstream file hashes: {\"aes.h\": \"9f74a4de3bd11621ff6e8fb9b352b060f699e6c1c67f81a22d104aacad61a23b\", \"helper.c\": \"f7f78b44654efd3542b6886923dd05194286807ebcfeb078ea05d21fe901ee9e\"}\n",
+      "status": "SUCCEEDED",
+      "job_id": "job-d5257cf37d2649fdb3a88de1c1d372d7",
+      "trace_id": "trace-28ecfb5bbb1e42e29dbbcc68144e6be2",
+      "base_commit": "dc8099306d7023b7337328d718149973e7b17978",
+      "target_commit": "5640bb69a01e64559207e9f74d15a9ae71a4d0f3",
+      "error": null,
+      "artifacts_verified": 179
+    },
+    {
+      "case": "C8-live-api",
+      "local_result": "PASS",
+      "executor": "A06 / 241880538",
+      "job_id": "job-9d564743174a4568aadfe1a7de51cbae",
+      "trace_id": "trace-10f03e7c873c44bd92d81c9a9b5bc730",
+      "idempotency_key": "a06-e13-c8-db59950166414186a89abbd7c461f26d",
+      "same_key_statuses": [
+        202,
+        202
+      ],
+      "conflict_http": 409,
+      "final_status": "SUCCEEDED",
+      "downloaded_artifacts": [
+        {
+          "path": "full-check.json",
+          "sha256": "8d3dec7fff3d5379617bbc342ab867b36eaf0298e6d8d9a519ce609d35505b22",
+          "bytes": 2822,
+          "http_header_matches": true
+        },
+        {
+          "path": "baseline-full/actual-graph.json",
+          "sha256": "f0a1f13bef497ad5214dc2820943045e03570545b9f24404a08a9eff1a62cfe6",
+          "bytes": 720,
+          "http_header_matches": true
+        },
+        {
+          "path": "baseline-full/findings.json",
+          "sha256": "4618b21fad5c823e4086ecf052346b3d8aa3e94d244488147fcad52d1623ccc5",
+          "bytes": 1772,
+          "http_header_matches": true
+        },
+        {
+          "path": "baseline-cache.json",
+          "sha256": "f6258313367d9b0cbb5985899f263baccbe40ac3b439ce97bfa0fcdc21e8c36e",
+          "bytes": 2073,
+          "http_header_matches": true
+        },
+        {
+          "path": "incremental-check.json",
+          "sha256": "0dab9410ae4b246eb386d1adad9c78fa1dec2d56bbfa3bc0e90893c358b49369",
+          "bytes": 2593,
+          "http_header_matches": true
+        },
+        {
+          "path": "incremental-report.json",
+          "sha256": "33fef26c101604d0ee99716a65d2e136fb867d92432ce01a3db13e864cbd575c",
+          "bytes": 1720,
+          "http_header_matches": true
+        },
+        {
+          "path": "target-full/findings.json",
+          "sha256": "d3a48e1c21f7bb5b53539e6e8b73a387e65375b6a6e0399fee48cd829032fd3c",
+          "bytes": 2035,
+          "http_header_matches": true
+        }
+      ]
+    }
+  ],
+  "platform": {
+    "repository": "https://gitee.com/yuisawe/nju-devops-2026-a06",
+    "branch": "student/241880538/e13-e14",
+    "branch_pushed": true,
+    "issues": [],
+    "pull_request": null,
+    "ci": "PENDING_VERIFICATION",
+    "peer_review": "PENDING",
+    "main_merged": false
+  },
+  "b06_target_acknowledgement": "PENDING",
+  "b06_execution_and_signoff": "PENDING",
+  "e13_gate": "BLOCKED_PENDING_CROSS_GROUP_AND_REVIEW_REQUIREMENTS",
+  "e14": "CANDIDATE_PENDING; FOUR_SERVICES_NOT_DEPLOYED; NO_RC_TAG_CREATED_BY_THIS_RUN"
+}

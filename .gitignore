@@ -19,3 +19,6 @@ evidence/local/
 *.key
 
 data/
+
+# E13 temporary copies; canonical inputs are tracked in experiments/e13e14
+/materials/

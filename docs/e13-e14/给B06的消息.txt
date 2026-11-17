@@ -1,0 +1,28 @@
+B06 同学好，我是 A06 组长蔡利扬（241880538）。
+
+你们提供的项目已按原始 project 配置完成全量与增量检测，没有添加 helper.c，也没有改变 base/target。
+base：37ecb07a11cbc937da8f847e96dbb94d8d0eb6e1
+target：71ae2ffc4ce9fa99734c297f44c6e057f0df03cf
+结果：全量/增量一致，main.o → config.h 为 MISSING；该缺失在基线已存在，目标增量中保持不变。
+job_id：job-273fd1194817483dae6c9b999e35dce0
+trace_id：trace-32ee9138b03b4b42a65a3fdcd1fbb601
+包内 B06项目检测结果/ 为本轮完整结果目录，含实际请求、基线全量、目标全量、增量报告、原始 trace、日志与 comparison.json。
+
+A06 拟交接的维护项目如下，请先确认目标提交：
+仓库：https://gitee.com/yuisawe/nju-devops-2026-a06.git
+子目录：experiments/e11e12/dependency-counter
+base：7b0b556ddffaeb489b402ae30e1013da76665259
+target：539407b9966eecb62e8898e03e6356b3b0c35f07
+构建：在项目子目录执行 make clean && make app
+运行：./app，预期标准输出 1、退出码 0。
+目标对象范围：main.o、helper.o；预期 MISSING 为 main.o → config.h、helper.o → extra.h，REDUNDANT 为 main.o → unused.h。
+本次目标新增的 MISSING 是 helper.o → extra.h；主对象的 config.h 缺失来自已有项目。
+候选 Dockerfile：A06项目输入/candidate.Dockerfile
+候选 SHA256：e774201925c443a66aba331485f644e6fbcf0bda9421f9073d926191e3b684dc
+原始来源、完整 project 配置、功能测试和头文件重建探针见 A06项目输入/。
+
+如 Gitee 拉取不便，可执行 git clone A06-project.bundle a06-project，再切换上述目标 SHA；完整提交号保持不变。
+这是本组有独立维护记录的小型课程 C/Make 项目，来源于本组 fixtures/md-rd，不描述为外部生产项目。
+
+请回复是否确认上述 target。确认后我方交接该目标对应的本轮 E11-A 完整结果及带来源哈希的 fixed-md 信封；若目标变更，我方重新运行，不改写旧报告。
+你方实际修复后，请回传请求、job_id、trace_id、消费报告 SHA、candidate.patch、validation、recheck、原始日志及签收结论，便于双方完成 E13 门禁。
