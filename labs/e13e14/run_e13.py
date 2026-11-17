@@ -50,6 +50,10 @@ def execute(request, folder, succeeded=True):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--cases', nargs='+', choices=['C1-B06-project-local-E12', 'C1-A06-project-for-B06',
+                        'C1-live-handoff-local', 'C2-old-report', 'C3-tampered-report', 'C4-timeout',
+                        'C5-wrong-patch-rollback', 'C6-secret-probe', 'C7-failure-isolation',
+                        'H1-jsmn', 'H2-inih', 'H3-tiny-aes'])
     args = parser.parse_args()
     out = args.out.resolve()
     if not out.is_relative_to((ROOT / 'work').resolve()):
@@ -61,6 +65,8 @@ def main():
     a06 = json.loads((ROOT / 'experiments/e13e14/a06/request-e11-a.json').read_text())
 
     def case(name, action):
+        if args.cases and name not in args.cases:
+            return
         folder = out / name
         folder.mkdir()
         try:
@@ -135,9 +141,15 @@ def main():
         result, summary = execute(dict(b06, mode='e12', build_timeout=0.01), folder / 'job', False)
         inner = json.loads((folder / 'job/draft-build/result.json').read_text())
         assert result['status'] == 'TIMED_OUT' and inner['status'] == 'TIMED_OUT'
-        processes = subprocess.check_output(['ps', '-eo', 'pid,args'], text=True)
-        matches = [x for x in processes.splitlines() if 'docker build' in x and str(folder / 'job') in x]
-        (folder / 'processes-after.txt').write_text(processes)
+        processes = []
+        for path in sorted(Path('/proc').glob('[0-9]*/cmdline')):
+            try:
+                command = path.read_bytes().replace(b'\0', b' ').decode(errors='replace').strip()
+                processes.append({'pid': int(path.parent.name), 'command': command})
+            except (OSError, ValueError):
+                continue
+        matches = [x for x in processes if 'docker build' in x['command'] and str(folder / 'job') in x['command']]
+        pipeline.save(folder / 'processes-after.json', processes)
         containers = subprocess.check_output(['docker', 'ps', '--no-trunc', '--format', '{{.ID}} {{.Names}} {{.Image}}'], text=True)
         (folder / 'containers-after.txt').write_text(containers)
         assert not matches, matches
