@@ -54,6 +54,28 @@ class ConfiguredProjectTests(unittest.TestCase):
         self.assertEqual(changed['refreshed'], ['main.o'])
         self.assertIn('extra.h', changed['actual']['main.o'])
 
+    def test_transitive_include_in_nonstandard_header_invalidates_cache(self):
+        source = self.project / 'main.c'
+        source.write_text(source.read_text().replace('"config.h"', '"bridge.inc"'))
+        bridge = self.project / 'bridge.inc'
+        bridge.write_text('#include "config.h"\n')
+        commit(self.project, 'use a tracked transitive include')
+        baseline = self.adapter.scan(self.project)
+        self.assertNotIn('extra.h', baseline['actual']['main.o'])
+
+        bridge.write_text('#include "config.h"\n#include "extra.h"\n')
+        commit(self.project, 'change only the transitive include')
+        current = self.adapter.scan(self.project, baseline)
+        full = pipeline.full(self.project, self.root / 'transitive-full', self.adapter)
+        graph = json.loads((self.root / 'transitive-full/actual-graph.json').read_text())
+        observed = sorted({edge['dependency'] for edge in graph if edge['target'] == 'main.o'})
+        self.assertIn('extra.h', observed)
+        self.assertEqual(current['actual']['main.o'], observed)
+        self.assertEqual(current['refreshed'], ['main.o'])
+        self.assertIn(('MISSING', 'main.o', 'extra.h'), current['added'])
+        self.assertEqual(pipeline.normalized(current['findings'], self.adapter.sources),
+                         pipeline.normalized(full['findings'], self.adapter.sources))
+
     def test_current_report_cannot_hide_changed_findings(self):
         report = self.adapter.scan(self.project)
         report['findings'] = []

@@ -100,7 +100,16 @@ class Project:
         declared = {t: sorted(graph[t]['dependencies']) for t in self.sources}
         directives = {p.relative_to(project).as_posix(): preprocessor_directives(p.read_text())
                       for p in sorted(project.rglob('*')) if p.is_file() and p.suffix in ('.c', '.h')}
-        key = {'version': 'a06-configured-logical-directives-v1', 'directives': directives,
+        # A local include can have any extension. Use tracked contents so build
+        # outputs cannot invalidate the cache when comparing clean snapshots.
+        tracked = run(['git', 'ls-files', '-z', '--', '.'], project).split('\0')
+        other_inputs = {
+            name: hashlib.sha256((project / name).read_bytes()).hexdigest()
+            for name in tracked if name and name != 'Makefile'
+            and Path(name).suffix not in ('.c', '.h') and (project / name).is_file()
+        }
+        key = {'version': 'a06-configured-logical-directives-v2', 'directives': directives,
+               'other_inputs': other_inputs,
                'makefile_sha256': hashlib.sha256((project / 'Makefile').read_bytes()).hexdigest(),
                'project': self.config, 'compiler': run([self.compiler, '--version'], project).splitlines()[0]}
         actual, reused, refreshed = {}, [], []
@@ -134,7 +143,9 @@ class Project:
             raise ValueError('STALE_REPORT')
         if any(report.get(k) != current[k] for k in ('schema_version', 'profile', 'key', 'actual', 'declared', 'findings')):
             raise ValueError('REPORT_MISMATCH')
-        return dict(current, findings=[f for f in current['findings'] if f['type'] == 'MISSING'])
+        payload = {key: current[key] for key in ('schema_version', 'profile', 'commit', 'key')}
+        payload['findings'] = [f for f in current['findings'] if f['type'] == 'MISSING']
+        return payload
 
     def patch(self, project, report):
         return patch(project, report)

@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--url', default='http://127.0.0.1:18638')
     parser.add_argument('--request', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--executor', default='A06 / 241880538')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     request = json.loads(args.request.read_text())
@@ -81,7 +82,7 @@ def main():
         assert report['job_id'] == first['job_id'] and report['trace_id'] == first['trace_id']
         for item in report['artifacts']:
             download(item)
-    summary = {'case': 'C8-live-api', 'local_result': 'PASS', 'executor': 'A06 / 241880538',
+    summary = {'case': 'C8-live-api', 'local_result': 'PASS', 'executor': args.executor,
                'job_id': first['job_id'], 'trace_id': first['trace_id'], 'idempotency_key': key,
                'same_key_statuses': [first_status, second_status], 'conflict_http': conflict_status,
                'final_status': state['status'], 'downloaded_artifacts': verified}

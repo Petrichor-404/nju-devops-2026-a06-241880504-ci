@@ -128,23 +128,25 @@ def execute(request, out):
                        out / 'draft-response.json')
         stage('draft', target_sha, drafted)
 
-        base_full = call('buildchecker', payload(base, out / 'baseline-full'), out / 'baseline-response.json')
-        target_full = call('buildchecker', payload(target, out / 'target-full'), out / 'target-response.json')
+        base_full = call('buildchecker', payload(base, out / 'baseline-full', commit=base_sha),
+                         out / 'baseline-response.json')
+        target_full = call('buildchecker', payload(target, out / 'target-full', commit=target_sha),
+                           out / 'target-response.json')
         stage('full-check', base_sha, {'base': base_full, 'target': target_full})
 
         increment = call('echecker', payload(target, out / 'incremental', base=container_path(base),
-                                            baseline_graph=container_path(out / 'baseline-full/actual-graph.json'),
-                                            target_findings=container_path(out / 'target-full/findings.json'),
-                                            target_graph=container_path(out / 'target-full/actual-graph.json'),
+                                            baseline=base_full['observation'],
+                                            target_observation=target_full['observation'],
                                             target_commit=target_sha), out / 'incremental-response.json')
         stage('incremental-check', target_sha, increment)
 
         repair = call('mdfixer', payload(target, out / 'repair-work',
-                                        report=increment['report'], report_sha256=increment['sha256'],
+                                        report_artifact=increment['report_artifact'],
                                         target_commit=target_sha), out / 'repair-response.json')
         stage('repair', target_sha, repair)
 
-        final = call('buildchecker', payload(target, out / 'final-full'), out / 'recheck-response.json')
+        final = call('buildchecker', payload(target, out / 'final-full', commit=target_sha),
+                     out / 'recheck-response.json')
         missing = [x for x in final['result']['findings'] if x['type'] == 'MISSING']
         if missing:
             raise ValueError(f'Recheck has {len(missing)} missing dependencies')

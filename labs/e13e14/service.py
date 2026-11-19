@@ -9,10 +9,9 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 sys.path[:0] = ['/course/labs/e11e12', '/course/labs/e8e10', '/course/labs/e11e12/vendor', '/app']
-from lab import scan, patch, validate
+from lab import run as run_command, scan, patch, validate
 from draft.autobuild import auto_build
-from buildchecker.fullcheck import full_check
-from pipeline import full, repair_input
+from pipeline import Failure, artifact, full, load_artifact, normalized, repair_input
 
 ROOT = Path('/course').resolve()
 ROLE = os.environ['E14_ROLE']
@@ -33,6 +32,31 @@ def sha(path):
 def save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def read_run_artifact(item, job_dir, job_id):
+    prefix = f'artifact://{job_id}/'
+    if not item['uri'].startswith(prefix):
+        raise Failure('TASK_MISMATCH', 'Artifact belongs to another job')
+    path = (job_dir / item['uri'][len(prefix):]).resolve()
+    if not path.is_relative_to(job_dir) or not path.is_file():
+        raise Failure('ARTIFACT_PATH_MISMATCH', 'Artifact must be a file inside this job')
+    return load_artifact(path, item['sha256'])
+
+
+def full_observation(observation, job_dir, data, commit, targets):
+    job_id, trace_id = data['job_id'], data['trace_id']
+    if (observation['job_id'], observation['trace_id']) != (job_id, trace_id):
+        raise Failure('TASK_MISMATCH', 'Full-check observation belongs to another task')
+    if observation['commit'] != commit:
+        raise Failure('STALE_REPORT', 'Full-check observation belongs to another commit')
+    edges = read_run_artifact(observation['actual_graph'], job_dir, job_id)
+    findings = read_run_artifact(observation['findings'], job_dir, job_id)
+    if findings['status'] != 'SUCCEEDED':
+        raise Failure('UPSTREAM_FAILED', 'Full check did not succeed')
+    graph = {target: sorted({edge['dependency'] for edge in edges if edge['target'] == target})
+             for target in targets}
+    return graph, normalized(findings['findings'], targets)
 
 
 def run(data):
@@ -59,54 +83,54 @@ def run(data):
             raise ValueError('DRAFT_' + result['status'] + ': ' + str(result.get('error')))
         return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'result.json')}
     if ROLE == 'buildchecker':
+        commit = run_command(['git', 'rev-parse', 'HEAD'], project).strip()
+        if commit != data['commit']:
+            raise Failure('STALE_REPORT', 'Full-check snapshot has the wrong commit')
         result = full(project, out, adapter)
-        if result['status'] != 'SUCCEEDED':
-            raise ValueError('BUILDCHECKER_' + result['status'] + ': ' + str(result.get('error')))
-        return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'findings.json')}
+        job_id = data['job_id']
+        observation = {'commit': commit, 'job_id': job_id, 'trace_id': data['trace_id'],
+                       'actual_graph': artifact(out / 'actual-graph.json', out.parent, job_id),
+                       'findings': artifact(out / 'findings.json', out.parent, job_id)}
+        return {'status': 'SUCCEEDED', 'result': result, 'artifact': str(out / 'findings.json'),
+                'observation': observation}
     if ROLE == 'echecker':
         base = local(data['base'])
-        baseline_graph = local(data['baseline_graph'])
-        target_findings = local(data['target_findings'])
         old = scan_project(base)
-        graph = json.loads(baseline_graph.read_text())
-        projected = {t: sorted({e['dependency'] for e in graph if e['target'] == t})
-                     for t in targets}
-        if old['actual'] != projected:
-            raise ValueError('Baseline BuildChecker/GCC graph mismatch')
-        old['actual'] = projected
+        baseline = data['baseline']
+        base_graph, base_findings = full_observation(baseline, out.parent, data, old['commit'], targets)
+        if old['actual'] != base_graph or normalized(old['findings'], targets) != base_findings:
+            raise Failure('BASELINE_MISMATCH', 'Baseline full check and EChecker disagree')
+        old['actual'] = base_graph
+        old['baseline_source'] = baseline
         current = scan_project(project, old)
-        reference = json.loads(target_findings.read_text())
-        normalize = lambda fs: sorted((x['type'], x['target'], x['dependency']) for x in fs
-                                      if x['target'] in targets)
-        if reference['status'] != 'SUCCEEDED' or normalize(current['findings']) != normalize(reference['findings']):
-            raise ValueError('Incremental/full findings mismatch')
-        target_graph = json.loads(local(data['target_graph']).read_text())
-        target_projection = {t: sorted({e['dependency'] for e in target_graph if e['target'] == t}) for t in targets}
-        if target_projection != current['actual']:
-            raise ValueError('Incremental/full target graph mismatch')
+        if current['commit'] != data['target_commit']:
+            raise Failure('STALE_REPORT', 'Incremental snapshot has the wrong commit')
+        target = data['target_observation']
+        target_graph, target_findings = full_observation(target, out.parent, data, current['commit'], targets)
+        if current['actual'] != target_graph or normalized(current['findings'], targets) != target_findings:
+            raise Failure('FINDINGS_MISMATCH', 'Incremental and target full check disagree')
         out.mkdir(parents=True)
         save(out / 'baseline-cache.json', old)
+        save(out / 'comparison.json', {'passed': True, 'baseline': baseline, 'target': target,
+                                       'reused': current['reused'], 'refreshed': current['refreshed']})
         envelope = {'schema_version': 'e11e12-1', 'kind': 'incremental-check',
                     'status': 'SUCCEEDED', 'commit': data['target_commit'],
                     'job_id': data['job_id'], 'trace_id': data['trace_id'], 'data': current}
-        if current['commit'] != data['target_commit']:
-            raise ValueError('Target commit mismatch')
-        save(out / 'incremental-check.json', envelope)
-        return {'status': 'SUCCEEDED', 'report': str(out / 'incremental-check.json'),
-                'sha256': sha(out / 'incremental-check.json'), 'findings': current['findings']}
+        report = out / 'incremental-check.json'
+        save(report, envelope)
+        reference = artifact(report, out.parent, data['job_id'])
+        return {'status': 'SUCCEEDED', 'report': str(report), 'sha256': reference['sha256'],
+                'report_artifact': reference, 'findings': current['findings']}
     if ROLE == 'mdfixer':
-        report = local(data['report'])
-        if sha(report) != data['report_sha256']:
-            raise ValueError('Report transfer hash mismatch')
-        envelope = json.loads(report.read_text())
-        if (envelope['schema_version'], envelope['kind'], envelope['status'],
-            envelope['commit'], envelope['job_id'], envelope['trace_id']) != (
-                'e11e12-1', 'incremental-check', 'SUCCEEDED', data['target_commit'],
-                data['job_id'], data['trace_id']):
-            raise ValueError('Report identity mismatch')
-        out.mkdir(parents=True)
+        reference = data['report_artifact']
+        envelope = read_run_artifact(reference, out.parent, data['job_id'])
         current = repair_input(project, envelope, data['target_commit'], 'incremental-check',
                                data['job_id'], data['trace_id'], adapter)
+        out.mkdir(parents=True)
+        handoff = out / 'repair-input.json'
+        save(handoff, {'schema_version': 'e11e12-1', 'kind': 'missing-only', 'status': 'SUCCEEDED',
+                       'commit': data['target_commit'], 'job_id': data['job_id'],
+                       'trace_id': data['trace_id'], 'data': current, 'source_report': reference})
         diff, edits = patch_project(project, current)
         if not diff:
             raise ValueError('No missing dependency to repair')
@@ -116,8 +140,9 @@ def run(data):
         verdict = validate_project(project, candidate, out / 'validation')
         if not verdict['accepted']:
             raise ValueError('Patch rejected: ' + str(verdict))
-        return {'status': 'SUCCEEDED', 'patch': str(candidate),
-                'sha256': sha(candidate), 'validation': verdict}
+        return {'status': 'SUCCEEDED', 'patch': str(candidate), 'sha256': sha(candidate),
+                'input_report': reference, 'input_md': artifact(handoff, out.parent, data['job_id']),
+                'validation': verdict}
     raise ValueError('Unknown role')
 
 
@@ -154,7 +179,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, result)
         except Exception as exc:
             traceback.print_exc()
-            code = 'TIMEOUT' if 'TIMED_OUT' in str(exc) else type(exc).__name__.upper()
+            code = 'TIMEOUT' if 'TIMED_OUT' in str(exc) else getattr(exc, 'code', type(exc).__name__.upper())
             print(json.dumps({'role': ROLE, 'job_id': data.get('job_id'),
                               'trace_id': data.get('trace_id'), 'status': 'FAILED',
                               'error_code': code, 'elapsed_ms': round((time.monotonic()-start)*1000)}), flush=True)

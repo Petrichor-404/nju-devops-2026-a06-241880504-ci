@@ -45,15 +45,29 @@ jobs:
             -f labs/e11e12/environment/services/buildchecker/Dockerfile \
             -t course-e11e12:999999999 labs/e11e12/environment
           python3 run_e11e12.py prepare
+          mkdir -p work
+          git rev-parse HEAD > work/ci-source-commit.txt
+          docker image inspect course-e11e12:999999999 --format '{{.Id}}' > work/ci-image-id.txt
+          python3 run_e11e12.py test 2>&1 | tee work/e11e12-regression.log
+          python3 scripts/secret_scan.py . --history --image course-e11e12:999999999 | tee work/image-scan.log
       - name: Start four services and run E2E fixture
         run: |
           set -euo pipefail
           export E14_ROOT="$PWD" E14_IMAGE=course-e11e12:999999999
           docker compose -f labs/e13e14/compose.yaml -p e14-ci up -d --wait
           python3 labs/e13e14/orchestrate.py --request data/integration-sample/e12.json --out work/ci-e14
+          python3 labs/e13e14/verify_e14.py work/ci-e14 | tee work/e14-verification.json
           python3 labs/e13e14/scan_runtime_logs.py work/ci-e14
+      - name: Capture and scan service logs
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          export E14_ROOT="$PWD" E14_IMAGE=course-e11e12:999999999
           docker compose -f labs/e13e14/compose.yaml -p e14-ci logs --no-color > work/ci-e14-services.log
-          python3 labs/e13e14/scan_runtime_logs.py work/ci-e14-services.log
+          if test -s work/ci-e14-services.log; then
+            python3 labs/e13e14/scan_runtime_logs.py work/ci-e14-services.log
+          fi
       - name: Stop only this Compose project
         if: always()
         run: |
@@ -63,6 +77,9 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: e13e14-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: work/
+          path: |
+            work/
+            !work/**/.git/**
+          include-hidden-files: true
           if-no-files-found: warn
           retention-days: 14

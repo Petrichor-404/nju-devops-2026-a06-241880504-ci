@@ -50,6 +50,7 @@ def execute(request, folder, succeeded=True):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--executor', default='A06 / 241880538')
     parser.add_argument('--cases', nargs='+', choices=['C1-B06-project-local-E12', 'C1-A06-project-for-B06',
                         'C1-live-handoff-local', 'C2-old-report', 'C3-tampered-report', 'C4-timeout',
                         'C5-wrong-patch-rollback', 'C6-secret-probe', 'C7-failure-isolation',
@@ -71,9 +72,9 @@ def main():
         folder.mkdir()
         try:
             value = action(folder)
-            row = {'case': name, 'local_result': 'PASS', 'executor': 'A06 / 241880538', **value}
+            row = {'case': name, 'local_result': 'PASS', 'executor': args.executor, **value}
         except Exception as exc:
-            row = {'case': name, 'local_result': 'FAIL', 'executor': 'A06 / 241880538',
+            row = {'case': name, 'local_result': 'FAIL', 'executor': args.executor,
                    'error': type(exc).__name__ + ': ' + str(exc)}
         pipeline.save(folder / 'case.json', row)
         rows.append(row)
